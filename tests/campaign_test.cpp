@@ -1,4 +1,5 @@
 #include "campaign.h"
+#include "i18n.h"
 #include "temp_dir.h"
 
 #include <doctest/doctest.h>
@@ -286,7 +287,7 @@ TEST_CASE("store: create, list, current, delete to the deleted folder") {
     Random random(3);
 
     auto first = store.open_current(kNow, random);
-    CHECK(first.name == "My campaign");
+    CHECK(first.name == i18n::tr("My campaign"));
     CHECK(store.current_id() == first.id);
 
     auto second = store.create("Second Wind", kNow + 1, random);
@@ -296,7 +297,7 @@ TEST_CASE("store: create, list, current, delete to the deleted folder") {
 
     auto all = store.list();
     REQUIRE(all.size() == 2);
-    CHECK(all[0].name == "My campaign");
+    CHECK(all[0].name == i18n::tr("My campaign"));
     CHECK(all[1].entries == 1);
 
     store.set_current(second.id);
@@ -322,7 +323,7 @@ TEST_CASE("store: other tools add entries and log lines") {
     std::string campaign_name;
     const auto id = store.add_to_current(npc, kNow, random, &campaign_name);
     REQUIRE(id.has_value());
-    CHECK(campaign_name == "My campaign");
+    CHECK(campaign_name == i18n::tr("My campaign"));
 
     const auto session = store.log_to_current("Rolled: a storm", kNow, random);
     REQUIRE(session.has_value());
