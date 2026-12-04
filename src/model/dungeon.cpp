@@ -1015,7 +1015,7 @@ campaign::Entry Engine::to_entry(const Dungeon& dungeon) const {
                                 choice_name("layout", dungeon.pick("layout")) + i18n::tr(")"));
     std::string tags = "dungeon";
     if (const auto theme = dungeon.pick("theme"); !theme.empty()) {
-        tags += i18n::tr(", ") + campaign::slugify(choice_name("theme", theme));
+        tags += i18n::tr(", ") + campaign::slugify(theme);  // the id, so the tag survives translation
     }
     entry.tags = campaign::parse_tags(tags);
     entry.notes = to_text(dungeon);

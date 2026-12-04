@@ -365,6 +365,13 @@ std::string slugify(const std::string& text) {
             }
             dash = false;
             slug += static_cast<char>(std::tolower(ch));
+        } else if (ch >= 0x80) {
+            // Keep UTF-8 text (Chinese names and tags) instead of dropping it.
+            if (dash && !slug.empty()) {
+                slug += '-';
+            }
+            dash = false;
+            slug += raw;
         } else {
             dash = true;
         }

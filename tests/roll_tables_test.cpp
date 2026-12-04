@@ -74,14 +74,14 @@ TEST_CASE("valid weighted and dice tables pass the schema") {
 TEST_CASE("schema reports clear problems") {
     const auto base = std::string(R"({"id":"t.a","type":"roll_table","version":1,"name":"A",)");
     CHECK(mentions(check(base + R"("entries":[]})"), "entries must be a non-empty list"));
-    CHECK(mentions(check(base + R"("entries":["a {oops"]})"), "without a matching }"));
-    CHECK(mentions(check(base + R"("entries":["a {} b"]})"), "empty {}"));
-    CHECK(mentions(check(base + R"("entries":["a {3q7} b"]})"), "is not dice"));
+    CHECK(mentions(check(base + R"("entries":["a {oops"]})"), i18n::tr("has a } without a matching {")));
+    CHECK(mentions(check(base + R"("entries":["a {} b"]})"), i18n::tr("has an empty {}")));
+    CHECK(mentions(check(base + R"("entries":["a {3q7} b"]})"), i18n::tr("} is not dice (")));
     CHECK(mentions(check(base + R"("entries":[{"text":"x","range":"1-2"}]})"), "only works when the table has"));
-    CHECK(mentions(check(base + R"("entries":[{"text":"","roll_again":2}]})"), "not roll_again"));
-    CHECK(mentions(check(base + R"("entries":[{"text":"x","roll_again":9}]})"), "at most 5"));
+    CHECK(mentions(check(base + R"("entries":[{"text":"","roll_again":2}]})"), i18n::tr("needs at least one entry that is not roll_again")));
+    CHECK(mentions(check(base + R"("entries":[{"text":"x","roll_again":9}]})"), i18n::tr("can be at most ") + "5"));
     CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-3","text":"a"},{"range":"5-6","text":"b"}]})"),
-                   "no entry covers a roll of 4"));
+                   i18n::tr("no entry covers a roll of ") + "4"));
     CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-4","text":"a"},{"range":"4-6","text":"b"}]})"),
                    "overlaps entries[0] at 4"));
     CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-7","text":"a"}]})"), "goes outside 1-6"));

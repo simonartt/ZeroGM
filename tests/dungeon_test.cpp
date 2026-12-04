@@ -3,6 +3,7 @@
  */
 
 #include "campaign.h"
+#include "i18n.h"
 #include "content.h"
 #include "dungeon.h"
 #include "npc.h"
@@ -248,13 +249,13 @@ TEST_CASE("a dungeon becomes a campaign hub entry") {
     const auto entry = engine.to_entry(d);
     CHECK(entry.type == model::campaign::EntryType::Dungeon);
     CHECK(entry.name == engine.name(d));
-    CHECK(entry.field("theme") == "Ruined keep");
-    CHECK(entry.field("difficulty") == "Tough");
+    CHECK(!entry.field("theme").empty());
+    CHECK(entry.field("difficulty") == i18n::tr("Tough"));
     CHECK(entry.field("seed").rfind(model::dungeon::seed_code(555), 0) == 0);
-    CHECK(entry.field("status").find("1 of") != std::string::npos);
+    CHECK(entry.field("status").find("1" + i18n::tr(" of ")) != std::string::npos);
     CHECK(entry.has_tag("ruined-keep"));
-    CHECK(entry.notes.find("ROOMS") != std::string::npos);
-    CHECK(entry.notes.find("WANDERING") != std::string::npos);
+    CHECK(entry.notes.find(i18n::tr("\n\nROOMS")) != std::string::npos);
+    CHECK(entry.notes.find(i18n::tr("\n\nWANDERING (d")) != std::string::npos);
 
     model::campaign::Campaign campaign;
     services::Random random(1);

@@ -1,4 +1,5 @@
 #include "dice.h"
+#include "i18n.h"
 #include "dice_book.h"
 
 #include <doctest/doctest.h>
@@ -224,7 +225,7 @@ TEST_CASE("breakdown marks dropped, exploded and successes") {
         dropped = text.find('~') != std::string::npos;
     }
     CHECK(dropped);
-    CHECK(must_roll("3d10>=1", random).breakdown().find("3 hits") != std::string::npos);
+    CHECK(must_roll("3d10>=1", random).breakdown().find("3" + i18n::tr(" hits")) != std::string::npos);
 }
 
 TEST_CASE("natural max and min ignore d2 and dropped dice") {
