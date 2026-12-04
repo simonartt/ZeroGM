@@ -2,19 +2,19 @@
   "id": "npc.looks.people.elf",
   "type": "roll_table",
   "version": 1,
-  "name": "People: elf",
-  "category": "NPCs",
+  "name": "族类：精灵",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Pointed ears decorated with silver cuffs",
-    "Eyes the green of deep water",
-    "Hair so pale it looks silver",
-    "Moves without a sound",
-    "Features too perfect to trust",
-    "A faint scent of crushed leaves",
-    "Long fingers and an unhurried way of moving",
-    "Ears notched, which elves consider a great shame",
-    "Eyes that catch the light like a cat's",
-    "Wears flowers that never wilt in their hair"
+    "尖耳上缀着银环",
+    "深水般的绿眼睛",
+    "头发浅得近乎银色",
+    "走路没有声音",
+    "五官完美得让人不敢信",
+    "一丝碾碎的叶子气味",
+    "手指细长，动作从容",
+    "耳朵有缺口，精灵视之为奇耻",
+    "眼睛像猫一样反光",
+    "发间戴着永不凋谢的花"
   ]
 }

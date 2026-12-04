@@ -8,6 +8,7 @@
 #include "bindings.h"
 #include "logger.h"
 #include "theme.h"
+#include "i18n.h"
 
 #include <cstdio>
 
@@ -22,7 +23,7 @@ std::vector<std::string> options_from(const services::ContentLibrary& content,
     const auto* file = content.find(id);
     if (!file) {
         label = id;
-        return {"(missing content)"};
+        return {i18n::tr("(missing content)")};
     }
     label = file->data.value("label", std::string(id));
     return services::option_names(*file);
@@ -96,22 +97,22 @@ void GalleryScreen::build_content(lv_obj_t* content) {
 
     name_ = std::make_unique<view::widgets::TextInput>(column_, view_model(), assets());
     name_->build();
-    name_->set_label("Name");
-    name_->set_placeholder("Type a name");
+    name_->set_label(i18n::tr("Name"));
+    name_->set_placeholder(i18n::tr("Type a name"));
     name_->set_max_length(40);
 
-    notes_row_ = make_value_row(column_, "Notes");
-    roll_row_ = make_value_row(column_, "Roll d20");
-    content_row_ = make_value_row(column_, "Content");
+    notes_row_ = make_value_row(column_, i18n::tr("Notes"));
+    roll_row_ = make_value_row(column_, i18n::tr("Roll d20"));
+    content_row_ = make_value_row(column_, i18n::tr("Content"));
 
     char content_text[64];
     std::snprintf(content_text,
                   sizeof(content_text),
-                  "%zu files, %zu problems",
+                  i18n::tr("%zu files, %zu problems"),
                   library.size(),
                   library.issues().size());
     lv_label_set_text(content_row_.value, content_text);
-    lv_label_set_text(roll_row_.value, "ENTER to roll");
+    lv_label_set_text(roll_row_.value, i18n::tr("ENTER to roll"));
 
     load_state();
 
@@ -160,9 +161,9 @@ void GalleryScreen::set_focus(std::size_t row) {
 void GalleryScreen::activate(std::size_t row) {
     if (row == Notes) {
         view::widgets::TextPromptOptions options;
-        options.title = "Notes";
+        options.title = i18n::tr("Notes");
         options.text = notes_;
-        options.placeholder = "Anything worth remembering...";
+        options.placeholder = i18n::tr("Anything worth remembering...");
         options.multi_line = true;
         options.max_length = 1000;
         prompt_->open(options, [this](const std::string& text) {
@@ -174,7 +175,7 @@ void GalleryScreen::activate(std::size_t row) {
     else if (row == Roll) {
         auto& random = services().random;
         char text[64];
-        std::snprintf(text, sizeof(text), "%d   (seed %llx)", random.roll(20),
+        std::snprintf(text, sizeof(text), i18n::tr("%d   (seed %llx)"), random.roll(20),
                       static_cast<unsigned long long>(random.seed()) & 0xffffULL);
         lv_label_set_text(roll_row_.value, text);
     }
@@ -241,7 +242,7 @@ void GalleryScreen::update_notes_preview() {
     for (auto& c : preview) {
         if (c == '\n') c = ' ';
     }
-    lv_label_set_text(notes_row_.value, preview.empty() ? "ENTER to edit" : preview.c_str());
+    lv_label_set_text(notes_row_.value, preview.empty() ? i18n::tr("ENTER to edit") : preview.c_str());
 }
 
 void GalleryScreen::load_state() {
@@ -279,16 +280,16 @@ void GalleryScreen::theme_cb(lv_observer_t* observer, lv_subject_t*) {
 }
 
 view::KeyHints GalleryScreen::hints() const {
-    return {{"Z/C", "Change"}, {"ENT", "Edit / Roll"}, {"ESC", "Home"}};
+    return {{"Z/C", i18n::tr("Change")}, {"ENT", i18n::tr("Edit / Roll")}, {"ESC", i18n::tr("Home")}};
 }
 
 view::KeyHints GalleryScreen::help() const {
     return {
-        {"F / X  UP / DN", "Move between rows"},
-        {"Z / C  L / R", "Change option"},
-        {"ENTER", "Edit notes, roll, next field"},
-        {"FN + arrows", "Move while typing"},
-        {"ESC", "Cancel editor / back home"},
+        {"F / X  UP / DN", i18n::tr("Move between rows")},
+        {"Z / C  L / R", i18n::tr("Change option")},
+        {"ENTER", i18n::tr("Edit notes, roll, next field")},
+        {"FN + arrows", i18n::tr("Move while typing")},
+        {"ESC", i18n::tr("Cancel editor / back home")},
     };
 }
 

@@ -2,9 +2,9 @@
   "id": "npc.carries.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Pocket contents",
-  "category": "NPCs",
-  "description": "What they carry",
+  "name": "随身物品",
+  "category": "NPC",
+  "description": "身上带着什么",
   "entries": [
     "{@npc.carries.commoner}",
     "{@npc.carries.trade}",

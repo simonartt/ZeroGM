@@ -2,32 +2,32 @@
   "id": "npc.options.tone",
   "type": "option_list",
   "version": 1,
-  "label": "Tone",
+  "label": "语气",
   "options": [
     {
       "id": "mixed",
-      "name": "Mixed",
-      "description": "A bit of everything."
+      "name": "混杂",
+      "description": "什么都来一点。"
     },
     {
       "id": "everyday",
-      "name": "Everyday",
-      "description": "Grounded, human-sized wants and secrets."
+      "name": "日常",
+      "description": "踏实的、在凡人尺度内的欲望与秘密。"
     },
     {
       "id": "grim",
-      "name": "Grim",
-      "description": "Dark pasts, desperate needs, ugly secrets."
+      "name": "阴郁",
+      "description": "阴暗的过去、走投无路的需求、见不得光的秘密。"
     },
     {
       "id": "light",
-      "name": "Light-hearted",
-      "description": "Comic troubles and harmless secrets."
+      "name": "轻松",
+      "description": "滑稽的麻烦与无害的秘密。"
     },
     {
       "id": "strange",
-      "name": "Strange",
-      "description": "Uncanny, magical and otherworldly."
+      "name": "诡异",
+      "description": "超乎常理、带魔力、非人间。"
     }
   ]
 }

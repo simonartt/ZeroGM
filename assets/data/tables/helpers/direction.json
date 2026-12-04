@@ -2,18 +2,18 @@
   "id": "tables.helper.direction",
   "type": "roll_table",
   "version": 1,
-  "name": "Direction",
-  "category": "Helpers",
-  "description": "Where something comes from.",
+  "name": "方向",
+  "category": "辅助",
+  "description": "某样东西来自哪个方向。",
   "hidden": true,
   "entries": [
-    "from the north",
-    "from the south",
-    "from the east",
-    "from the west",
-    "from somewhere above",
-    "from underground",
-    "from the water",
-    "from the direction you just came"
+    "从北面",
+    "从南面",
+    "从东面",
+    "从西面",
+    "从头顶上方",
+    "从地底",
+    "从水里",
+    "从你们刚来的方向"
   ]
 }

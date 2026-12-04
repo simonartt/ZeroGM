@@ -25,6 +25,7 @@
 #include "list_view.h"
 #include "text_prompt.h"
 #include "toast.h"
+#include "i18n.h"
 
 #include <memory>
 #include <optional>
@@ -41,7 +42,7 @@ public:
     bool text_entry_active() const override;
     view::KeyHints hints() const override;
     view::KeyHints help() const override;
-    std::string help_badge() const override { return "DUNGEON"; }
+    std::string help_badge() const override { return tr(i18n::tr("DUNGEON")); }
 
 private:
     enum class Mode { Map, Room, Rooms, Overview, Wander, Options, Choices, Earlier, Help };

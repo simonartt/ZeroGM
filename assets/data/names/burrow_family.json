@@ -2,10 +2,10 @@
   "id": "names.burrow.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Burrow family names",
-  "category": "Names",
+  "name": "穴居姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
-    "{Under|Bramble|Butter|Honey|Green|Tea|Apple|Barley|Good|Long|Hearth|Mug|Puddle|Copper|Plum|Fair}{hill|bottom|bank|foot|wort|bough|kettle|burrow|bury|leaf|pot|bottle|field|brook}"
+    "{下|荆棘|黄油|蜂蜜|绿|茶|苹果|大麦|好|长|炉边|酒杯|水洼|铜|李|美}{山丘|洼地|河岸|山脚|草|枝|壶|穴|冢|叶|罐|瓶|田|溪}"
   ]
 }

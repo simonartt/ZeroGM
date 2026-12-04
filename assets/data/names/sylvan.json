@@ -2,15 +2,15 @@
   "id": "names.sylvan",
   "type": "roll_table",
   "version": 1,
-  "name": "Sylvan names",
-  "category": "Names",
-  "description": "Elvish-sounding names, e.g. Aelith Mistweave, Silandir Starbough",
+  "name": "森语人名",
+  "category": "人名",
+  "description": "带精灵腔的名字，如 Aelith Mistweave、Silandir Starbough",
   "entries": [
     {
       "text": "{@names.sylvan.given.$gender} {@names.sylvan.family}",
       "weight": 6
     },
     "{@names.sylvan.given.$gender}",
-    "{@names.sylvan.given.$gender} of {the Silver Wood|the Last Glade|the Fallen Tower|the Seventh Spring|the Western Shore|the Moonwell}"
+    "{@names.sylvan.given.$gender} of {银林|最后的林间空地|倾颓之塔|第七泉|西岸|月泉}"
   ]
 }

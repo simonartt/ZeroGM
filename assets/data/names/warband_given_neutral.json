@@ -2,8 +2,8 @@
   "id": "names.warband.given.neutral",
   "type": "roll_table",
   "version": 1,
-  "name": "Warband neutral given names",
-  "category": "Names",
+  "name": "战团中性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     "{Ash|Brakk|Ember|Grit|Krag|Rend|Scar|Skarn|Tusk|Vex|Cinder|Ruin|Thorn|Howl}"

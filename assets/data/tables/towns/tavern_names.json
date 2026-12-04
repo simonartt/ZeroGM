@@ -2,23 +2,23 @@
   "id": "tables.towns.tavern_names",
   "type": "roll_table",
   "version": 1,
-  "name": "Tavern names",
-  "category": "Towns",
-  "description": "Name an inn or tavern on the spot.",
+  "name": "酒馆名",
+  "category": "城镇",
+  "description": "随手给客栈或酒馆起个名字。",
   "entries": [
     {
-      "text": "The {Gilded|Drowned|Laughing|Rusty|Sleeping|Silver|Crooked|Black|Wandering|Jolly|Broken|Lucky|Weeping|Golden|Merry|Howling} {Goose|Anchor|Lantern|Stag|Kettle|Barrel|Crown|Dragon|Boar|Swan|Hound|Tankard|Fiddle|Rose|Owl|Wheel}",
+      "text": "{鎏金的|溺死的|哄笑的|锈迹斑斑的|沉睡的|银铸的|歪斜的|乌黑的|游荡的|快活的|破碎的|走运的|哭泣的|黄金的|欢闹的|嚎叫的}{鹅|铁锚|提灯|雄鹿|水壶|酒桶|王冠|龙|野猪|天鹅|猎犬|大酒杯|提琴|玫瑰|猫头鹰|车轮}",
       "weight": 5
     },
     {
-      "text": "The {Fox|Goat|Crow|Badger|Hare|Ferret|Magpie|Owl} and {Crown|Barrel|Lantern|Kettle|Plough|Sword|Bell|Moon}",
+      "text": "{狐狸|山羊|乌鸦|獾|野兔|白鼬|喜鹊|猫头鹰}与{王冠|酒桶|提灯|水壶|犁|长剑|钟|月亮}",
       "weight": 3
     },
     {
-      "text": "The {Third|Last|First|Seventh|Hundredth} {Step|Stop|Mile|Cup|Chance|Bell}",
+      "text": "{第三|最后一|第一|第七|第一百}{站|个驿站|个里程碑|杯酒|次机会|口钟}",
       "weight": 2
     },
-    "{Old|Mother|Uncle|Widow|Captain} {Marrow|Bracken|Pike|Thistle|Hobb|Grimsby}'s {Rest|Kitchen|Cellar|Hearth|Place}",
-    "The {Hanged|Headless|Honest|Thirsty|Fat} {Man|Monk|Knight|Merchant|Wizard|Farmer}"
+    "{马罗|布拉肯|派克|蓟草|霍布|格林斯比}{老爹|大娘|大叔|寡妇|队长}的{歇脚处|厨房|地窖|火塘|地盘}",
+    "{吊死的|无头的|诚实的|口渴的|肥胖的}{男人|修士|骑士|商人|巫师|农夫}"
   ]
 }

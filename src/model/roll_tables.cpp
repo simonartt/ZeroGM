@@ -5,6 +5,7 @@
 #include "roll_tables.h"
 
 #include "dice.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -18,10 +19,13 @@ using services::Json;
 using services::JsonKind;
 using services::Validator;
 
-// Categories in the order the tables screen shows them.
+// Categories in the order the tables screen shows them. Translated, because
+// the category names come from the content files and those are localised too.
 const std::vector<std::string>& category_order() {
     static const std::vector<std::string> order = {
-        "Encounters", "Events", "Travel", "Towns", "Rumours", "Loot", "NPCs", "Names", "Dungeons",
+        i18n::tr("Encounters"), i18n::tr("Events"),       i18n::tr("Travel"), i18n::tr("Towns"),
+        i18n::tr("Rumours"),    i18n::tr("Loot"),         i18n::tr("NPCs"),   i18n::tr("Names"),
+        i18n::tr("Dungeons"),
     };
     return order;
 }
@@ -106,7 +110,7 @@ bool tokens(const std::string& text, std::vector<Token>& out, std::string* error
     std::size_t i = 0;
     while (i < text.size()) {
         if (text[i] == '}') {
-            if (error) *error = "has a } without a matching {";
+            if (error) *error = i18n::tr("has a } without a matching {");
             return false;
         }
         if (text[i] != '{') {
@@ -116,7 +120,7 @@ bool tokens(const std::string& text, std::vector<Token>& out, std::string* error
         const auto close = text.find('}', i + 1);
         const auto next_open = text.find('{', i + 1);
         if (close == std::string::npos || (next_open != std::string::npos && next_open < close)) {
-            if (error) *error = "has a { without a matching }";
+            if (error) *error = i18n::tr("has a { without a matching }");
             return false;
         }
         out.push_back({i, close + 1, text.substr(i + 1, close - i - 1)});
@@ -136,17 +140,17 @@ void check_text(const std::string& text, const std::string& path, Validator& v) 
     for (const auto& token : found) {
         const auto body = trim(token.body);
         if (body.empty()) {
-            v.fail(path, "has an empty {}");
+            v.fail(path, i18n::tr("has an empty {}"));
         } else if (body[0] == '@') {
             const auto id = trim(body.substr(1));
             if (id.empty()) {
-                v.fail(path, "has {@} without a table id");
+                v.fail(path, i18n::tr("has {@} without a table id"));
             }
         } else if (body.find('|') == std::string::npos) {
             const auto parsed = dice::parse(body);
             if (!parsed.ok()) {
-                v.fail(path, "{" + body + "} is not dice (" + parsed.error +
-                                 "); use {a|b} for choices or {@id} for another table");
+                v.fail(path, "{" + body + i18n::tr("} is not dice (") + parsed.error +
+                                 i18n::tr("); use {a|b} for choices or {@id} for another table"));
             }
         }
     }
@@ -170,7 +174,7 @@ std::string Table::summary() const {
     if (uses_dice()) {
         return dice;
     }
-    return std::to_string(entries.size()) + (entries.size() == 1 ? " entry" : " entries");
+    return std::to_string(entries.size()) + (entries.size() == 1 ? i18n::tr(" entry") : i18n::tr(" entries"));
 }
 
 std::optional<std::pair<int, int>> dice_bounds(const std::string& formula, std::string* error) {
@@ -187,7 +191,7 @@ std::optional<std::pair<int, int>> dice_bounds(const std::string& formula, std::
         if (term.dice) {
             const auto& group = *term.dice;
             if (group.explode.active() || group.success.active() || group.reroll.active()) {
-                if (error) *error = "only plain dice work for a table, like d20, 2d6 or d100";
+                if (error) *error = i18n::tr("only plain dice work for a table, like d20, 2d6 or d100");
                 return std::nullopt;
             }
             int kept = group.count;
@@ -215,7 +219,7 @@ std::optional<std::pair<int, int>> dice_bounds(const std::string& formula, std::
         }
     }
     if (high - low > 10000) {
-        if (error) *error = "has too many possible results for a table";
+        if (error) *error = i18n::tr("has too many possible results for a table");
         return std::nullopt;
     }
     return std::make_pair(static_cast<int>(low), static_cast<int>(high));
@@ -315,7 +319,7 @@ void register_schema(services::ContentLibrary& library) {
             bounds = dice_bounds(dice_field->get<std::string>(), &error);
             if (!bounds) {
                 v.fail("dice", "\"" + dice_field->get<std::string>() + "\" " +
-                                   (error.empty() ? "is not usable dice" : error));
+                                   (error.empty() ? i18n::tr("is not usable dice") : error));
             }
         }
         const bool dice_table = is_dice_table(root);
@@ -335,18 +339,18 @@ void register_schema(services::ContentLibrary& library) {
                     check_text(entry.get<std::string>(), path, v);
                 }
                 if (dice_table) {
-                    v.fail(path, "needs a range because the table uses dice; write {\"range\": \"1-3\", \"text\": ...}");
+                    v.fail(path, i18n::tr("needs a range because the table uses dice; write {\"range\": \"1-3\", \"text\": ...}"));
                 }
                 any_plain = true;
                 continue;
             }
             if (!entry.is_object()) {
-                v.fail(path, "must be a string or an object with text");
+                v.fail(path, i18n::tr("must be a string or an object with text"));
                 continue;
             }
             const auto* again = v.optional(entry, path, "roll_again", JsonKind::PositiveInteger);
             if (again && again->get<int>() > kMaxRollAgain) {
-                v.fail(Validator::join(path, "roll_again"), "can be at most " + std::to_string(kMaxRollAgain));
+                v.fail(Validator::join(path, "roll_again"), i18n::tr("can be at most ") + std::to_string(kMaxRollAgain));
             }
             const auto* text = again ? v.optional(entry, path, "text", JsonKind::String)
                                      : v.require(entry, path, "text", JsonKind::NonEmptyString);
@@ -357,16 +361,16 @@ void register_schema(services::ContentLibrary& library) {
 
             if (dice_table) {
                 if (entry.contains("weight")) {
-                    v.fail(Validator::join(path, "weight"), "does nothing on a dice table; use range");
+                    v.fail(Validator::join(path, "weight"), i18n::tr("does nothing on a dice table; use range"));
                 }
                 if (!entry.contains("range")) {
-                    v.fail(path, "needs a range because the table uses dice, e.g. \"range\": \"4-6\"");
+                    v.fail(path, i18n::tr("needs a range because the table uses dice, e.g. \"range\": \"4-6\""));
                     continue;
                 }
                 int low = 0;
                 int high = 0;
                 if (!parse_range(entry["range"], low, high)) {
-                    v.fail(Validator::join(path, "range"), "must look like \"4-6\" or 7");
+                    v.fail(Validator::join(path, "range"), i18n::tr("must look like \"4-6\" or 7"));
                     continue;
                 }
                 if (!bounds) {
@@ -374,29 +378,29 @@ void register_schema(services::ContentLibrary& library) {
                 }
                 if (low < bounds->first || high > bounds->second) {
                     v.fail(Validator::join(path, "range"),
-                           "goes outside " + std::to_string(bounds->first) + "-" + std::to_string(bounds->second) +
-                               ", what " + root["dice"].get<std::string>() + " can roll");
+                           i18n::tr("goes outside ") + std::to_string(bounds->first) + "-" + std::to_string(bounds->second) +
+                               i18n::tr(", what ") + root["dice"].get<std::string>() + i18n::tr(" can roll"));
                     continue;
                 }
                 for (int r = low; r <= high; ++r) {
                     const auto [it, inserted] = covered.emplace(r, i);
                     if (!inserted) {
                         v.fail(Validator::join(path, "range"),
-                               "overlaps entries[" + std::to_string(it->second) + "] at " + std::to_string(r));
+                               i18n::tr("overlaps entries[") + std::to_string(it->second) + i18n::tr("] at ") + std::to_string(r));
                         break;
                     }
                 }
             } else {
                 any_plain = true;
                 if (entry.contains("range")) {
-                    v.fail(Validator::join(path, "range"), "only works when the table has \"dice\"");
+                    v.fail(Validator::join(path, "range"), i18n::tr("only works when the table has \"dice\""));
                 }
             }
         }
         if (dice_table && bounds && v.ok()) {
             for (int r = bounds->first; r <= bounds->second; ++r) {
                 if (!covered.count(r)) {
-                    v.fail("entries", "no entry covers a roll of " + std::to_string(r));
+                    v.fail("entries", i18n::tr("no entry covers a roll of ") + std::to_string(r));
                     break;
                 }
             }
@@ -410,7 +414,7 @@ void register_schema(services::ContentLibrary& library) {
                 }
             }
             if (!has_result) {
-                v.fail("entries", "needs at least one entry that is not roll_again");
+                v.fail("entries", i18n::tr("needs at least one entry that is not roll_again"));
             }
         }
     });
@@ -507,7 +511,7 @@ Result roll_at(const Table& table, services::Random& random, const Lookup& looku
     int rolled = 0;
     const auto index = pick_entry(table, random, true, rolled);
     if (table.uses_dice()) {
-        result.roll = table.dice + ": " + std::to_string(rolled);
+        result.roll = table.dice + i18n::tr(": ") + std::to_string(rolled);
     }
     const auto& entry = table.entries[index];
     if (entry.roll_again == 0) {
@@ -537,7 +541,7 @@ Result roll_at(const Table& table, services::Random& random, const Lookup& looku
     }
     if (table.uses_dice()) {
         for (const int value : rolls) {
-            result.roll += ", " + std::to_string(value);
+            result.roll += i18n::tr(", ") + std::to_string(value);
         }
     }
     for (std::size_t i = 0; i < lines.size(); ++i) {
@@ -569,7 +573,7 @@ std::string expand(const std::string& text, services::Random& random, const Look
             const auto id = trim(body.substr(1));
             const Table* nested = lookup ? lookup(id) : nullptr;
             if (!nested) {
-                out += "(no table " + id + ")";
+                out += i18n::tr("(no table ") + id + i18n::tr(")");
             } else if (depth >= kMaxDepth) {
                 out += nested->name;
             } else {
@@ -714,12 +718,12 @@ void Library::load(const services::ContentLibrary& content) {
                 if (has_vars(id)) {
                     if (!find(any_id(id))) {
                         issues_.push_back({label, "entries[" + std::to_string(i) + "]",
-                                           "rolls on {@" + id + "}, but there is no " + any_id(id) +
-                                               " table to fall back on"});
+                                           i18n::tr("rolls on {@") + id + i18n::tr("}, but there is no ") + any_id(id) +
+                                               i18n::tr(" table to fall back on")});
                     }
                 } else if (!find(id)) {
                     issues_.push_back({label, "entries[" + std::to_string(i) + "]",
-                                       "rolls on {@" + id + "}, but no table has that id"});
+                                       i18n::tr("rolls on {@") + id + i18n::tr("}, but no table has that id")});
                 }
             }
         }

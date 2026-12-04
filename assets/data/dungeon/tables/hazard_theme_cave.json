@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.cave",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: cave",
-  "category": "Dungeons",
+  "name": "地下城危险：洞穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a slick slope down into deep water",
-    "a pocket of bad air low to the floor",
-    "a rockfall waiting to happen",
-    "a flash flood when it rains outside",
+    "一段滑向深水的斜坡",
+    "贴地的一团浊气",
+    "一场迟早要来的落石",
+    "外面一下雨就灌进来的山洪",
     "{@dungeon.hazard.common}"
   ]
 }

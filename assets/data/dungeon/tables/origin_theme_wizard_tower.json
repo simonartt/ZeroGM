@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.wizard_tower",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: wizard tower",
-  "category": "Dungeons",
+  "name": "地下城来历：法师塔",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the home and workshop of a reclusive mage",
-    "a school for apprentices, closed after an accident",
-    "an observatory built to watch a particular star",
-    "a prison for a creature that could not be killed",
-    "a tower raised in a single night by a spell",
-    "the retreat of a mage who feared old age"
+    "一位隐居法师的家兼工坊",
+    "学徒的学堂，一场事故后关闭",
+    "为观测某颗特定星辰而建的观星台",
+    "关押一只杀不死的生物的牢笼",
+    "靠法术在一夜之间立起的高塔",
+    "一位畏惧衰老的法师的隐居之所"
   ]
 }

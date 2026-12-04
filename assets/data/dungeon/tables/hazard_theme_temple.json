@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.temple",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: temple",
-  "category": "Dungeons",
+  "name": "地下城危险：神殿",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "holy ground that burns the unbelieving",
-    "a censer smoke that brings visions",
-    "a floor mosaic that is also a trap",
-    "a collapsing dome",
+    "灼烧不敬者的圣地",
+    "引人看见幻象的香炉烟",
+    "同时也是陷阱的地面镶嵌画",
+    "正在崩塌的穹顶",
     "{@dungeon.hazard.common}"
   ]
 }

@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.mine",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: mine",
-  "category": "Dungeons",
+  "name": "地下城入口：矿井",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A timbered adit with a faded company sign.",
-    "A headframe over a vertical shaft, the cage still working.",
-    "A collapsed entrance with a crawl gap at the top.",
-    "A spoil heap with a tunnel mouth half buried in it.",
-    "An old drainage tunnel coming out by the river."
+    "一处木支护的平硐，挂着褪色的公司招牌。",
+    "竖井上方的井架，罐笼还能开动。",
+    "塌掉的入口，顶端留着一道能爬的缝。",
+    "一堆矿渣，半埋着一个坑口。",
+    "一条老排水道，从河边露头。"
   ]
 }

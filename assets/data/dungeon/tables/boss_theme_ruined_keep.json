@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.ruined_keep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: ruined keep",
-  "category": "Dungeons",
+  "name": "地下城守卫者：废墟要塞",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the self-made lord of the keep and his best fighters",
-    "the goblin warlord on a throne of shields",
-    "the ghost of the old lord, still defending his walls",
-    "the mercenary captain, who would rather talk terms",
-    "a young dragon testing its new lair"
+    "白手起家的要塞之主和他最好的战士",
+    "盾牌王座上的地精军阀",
+    "老领主的鬼魂，仍在守卫他的城墙",
+    "佣兵队长，更愿意谈条件",
+    "一条试住新巢的年轻巨龙"
   ]
 }

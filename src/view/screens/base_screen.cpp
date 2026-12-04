@@ -9,6 +9,7 @@
 #include "asset_manager.h"
 #include "bindings.h"
 #include "theme.h"
+#include "i18n.h"
 
 namespace screen {
 
@@ -64,7 +65,7 @@ bool BaseScreen::handle_key(uint32_t, bool) {
 }
 
 view::KeyHints BaseScreen::hints() const {
-    return {{"ESC", "Home"}};
+    return {{"ESC", i18n::tr("Home")}};
 }
 
 view::KeyHints BaseScreen::help() const {

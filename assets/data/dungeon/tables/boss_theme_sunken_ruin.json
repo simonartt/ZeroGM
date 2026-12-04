@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.sunken_ruin",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: sunken ruin",
-  "category": "Dungeons",
+  "name": "地下城守卫者：沉没遗迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the drowned king on his coral throne",
-    "the sea witch in her bubble of air",
-    "a kraken's child, already huge",
-    "the fish-folk high priest",
-    "a sea serpent coiled in the great hall"
+    "溺亡之王坐在珊瑚王座上",
+    "气泡中的海巫",
+    "海妖之子，已经长得巨大",
+    "鱼人高阶祭司",
+    "盘绕在大厅里的海蛇"
   ]
 }

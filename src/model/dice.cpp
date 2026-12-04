@@ -3,6 +3,7 @@
  */
 
 #include "dice.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -147,7 +148,7 @@ public:
         ParseResult result;
         Formula formula;
         if (chars_.empty()) {
-            return fail("Type a formula, e.g. 2d6+3");
+            return fail(i18n::tr("Type a formula, e.g. 2d6+3"));
         }
         bool first = true;
         while (pos_ < chars_.size()) {
@@ -156,7 +157,7 @@ public:
                 term.sign = peek() == '-' ? -1 : 1;
                 ++pos_;
             } else if (!first) {
-                return fail(std::string("Unexpected '") + peek() + "'");
+                return fail(std::string(i18n::tr("Unexpected '")) + peek() + "'");
             }
             first = false;
             if (!parse_term(term)) {
@@ -166,7 +167,7 @@ public:
         }
         if (formula.dice_count() > kMaxTotalDice) {
             pos_ = 0;
-            return fail("Too many dice (max " + std::to_string(kMaxTotalDice) + ")");
+            return fail(i18n::tr("Too many dice (max ") + std::to_string(kMaxTotalDice) + i18n::tr(")"));
         }
         result.formula = std::move(formula);
         return result;
@@ -195,7 +196,7 @@ private:
     // value is too large.
     bool number(int& out, int limit, const char* what) {
         if (!is_digit(peek())) {
-            return fail_bool(std::string("Expected a number for ") + what);
+            return fail_bool(std::string(i18n::tr("Expected a number for ")) + what);
         }
         long long value = 0;
         const std::size_t start = pos_;
@@ -203,7 +204,7 @@ private:
             value = value * 10 + (peek() - '0');
             if (value > limit) {
                 pos_ = start;
-                return fail_bool(std::string("Too big: ") + what + " max " + std::to_string(limit));
+                return fail_bool(std::string(i18n::tr("Too big: ")) + what + i18n::tr(" max ") + std::to_string(limit));
             }
             ++pos_;
         }
@@ -242,27 +243,27 @@ private:
         const std::size_t start = pos_;
         int count = -1;
         if (is_digit(peek())) {
-            if (!number(count, kMaxConstant, "the number")) {
+            if (!number(count, kMaxConstant, i18n::tr("the number"))) {
                 return false;
             }
         }
         if (peek() != 'd') {
             if (count < 0) {
                 if (peek() == '\0') {
-                    return fail_bool("Formula ends too early");
+                    return fail_bool(i18n::tr("Formula ends too early"));
                 }
-                return fail_bool(std::string("Unexpected '") + peek() + "'");
+                return fail_bool(std::string(i18n::tr("Unexpected '")) + peek() + "'");
             }
             term.constant = count;
             return true;
         }
         if (count > kMaxCount) {
             pos_ = start;
-            return fail_bool("Too many dice in one group (max " + std::to_string(kMaxCount) + ")");
+            return fail_bool(i18n::tr("Too many dice in one group (max ") + std::to_string(kMaxCount) + i18n::tr(")"));
         }
         if (count == 0) {
             pos_ = start;
-            return fail_bool("Roll at least one die");
+            return fail_bool(i18n::tr("Roll at least one die"));
         }
         ++pos_;  // 'd'
 
@@ -277,12 +278,12 @@ private:
             group.fudge = true;
             ++pos_;
         } else {
-            if (!number(group.sides, kMaxSides, "the sides")) {
+            if (!number(group.sides, kMaxSides, i18n::tr("the sides"))) {
                 return false;
             }
             if (group.sides < 1) {
                 --pos_;
-                return fail_bool("A die needs at least one side");
+                return fail_bool(i18n::tr("A die needs at least one side"));
             }
         }
 
@@ -291,7 +292,7 @@ private:
             const std::size_t at = pos_;
             if (c == 'k' || (c == 'd' && (peek(1) == 'h' || peek(1) == 'l'))) {
                 if (group.keep != KeepRule::All) {
-                    return fail_bool("Only one keep or drop per group");
+                    return fail_bool(i18n::tr("Only one keep or drop per group"));
                 }
                 ++pos_;
                 char which = 'h';
@@ -304,22 +305,22 @@ private:
                 } else {
                     group.keep = which == 'h' ? KeepRule::DropHighest : KeepRule::DropLowest;
                 }
-                if (!number(group.keep_count, kMaxCount, c == 'k' ? "keep" : "drop")) {
+                if (!number(group.keep_count, kMaxCount, c == 'k' ? i18n::tr("keep") : i18n::tr("drop"))) {
                     return false;
                 }
                 if (group.keep_count == 0 && c == 'k') {
                     pos_ = at;
-                    return fail_bool("Keep at least one die");
+                    return fail_bool(i18n::tr("Keep at least one die"));
                 }
                 group.keep_count = std::min(group.keep_count, group.count);
             } else if (c == '!') {
                 if (group.explode.active()) {
-                    return fail_bool("Only one ! per group");
+                    return fail_bool(i18n::tr("Only one ! per group"));
                 }
                 ++pos_;
                 const char n = peek();
                 if (n == '>' || n == '<' || n == '=' || is_digit(n)) {
-                    if (!condition(group.explode, "explode")) {
+                    if (!condition(group.explode, i18n::tr("explode"))) {
                         return false;
                     }
                 } else {
@@ -332,24 +333,24 @@ private:
                 }
                 if (all) {
                     pos_ = at;
-                    return fail_bool("Those dice would explode forever");
+                    return fail_bool(i18n::tr("Those dice would explode forever"));
                 }
             } else if (c == 'r') {
                 if (group.reroll.active()) {
-                    return fail_bool("Only one reroll per group");
+                    return fail_bool(i18n::tr("Only one reroll per group"));
                 }
                 ++pos_;
                 if (peek() == 'o') {
                     ++pos_;  // "ro" is accepted as "reroll once", the only kind
                 }
-                if (!condition(group.reroll, "reroll")) {
+                if (!condition(group.reroll, i18n::tr("reroll"))) {
                     return false;
                 }
             } else if (c == '>' || c == '<' || c == '=') {
                 if (group.success.active()) {
-                    return fail_bool("Only one target per group");
+                    return fail_bool(i18n::tr("Only one target per group"));
                 }
-                if (!condition(group.success, "the target")) {
+                if (!condition(group.success, i18n::tr("the target"))) {
                     return false;
                 }
             } else {
@@ -520,7 +521,7 @@ std::string RollResult::breakdown() const {
         for (std::size_t d = 0; d < term.dice.size(); ++d) {
             const auto& die = term.dice[d];
             if (d > 0) {
-                text += ", ";
+                text += i18n::tr(", ");
             }
             if (!die.kept) {
                 text += "~";
@@ -539,7 +540,7 @@ std::string RollResult::breakdown() const {
         text += "]";
         if (term.counts_successes) {
             const int hits = term.sign * term.value;
-            text += " " + std::to_string(hits) + (hits == 1 ? " hit" : " hits");
+            text += " " + std::to_string(hits) + (hits == 1 ? i18n::tr(" hit") : i18n::tr(" hits"));
         }
     }
     return text;

@@ -2,30 +2,30 @@
   "id": "tables.travel.harsh_weather",
   "type": "roll_table",
   "version": 1,
-  "name": "Harsh weather",
-  "category": "Travel",
-  "description": "Weather for deserts, high mountains, the far north or stormy seas.",
+  "name": "恶劣天气",
+  "category": "旅行",
+  "description": "沙漠、高山、极北之地或风暴海域的天气。",
   "entries": [
     {
-      "text": "Bitter cold. Exposed skin hurts and fires burn low.",
+      "text": "刺骨的严寒。裸露的皮肤生疼，火堆也烧不旺。",
       "weight": 2
     },
     {
-      "text": "Blinding snow. Visibility drops to a few paces for {1d4} hours.",
+      "text": "遮眼的暴雪。能见度降到几步之内，持续{1d4}小时。",
       "weight": 2
     },
     {
-      "text": "Scorching heat. Metal burns to the touch and water goes fast.",
+      "text": "灼人的酷热。金属一碰就烫手，水消耗得飞快。",
       "weight": 2
     },
-    "A sandstorm or blizzard rolls in. Shelter is needed within the hour.",
-    "Freezing fog covers everything in frost.",
-    "Howling wind makes talking impossible and tents useless.",
-    "Calm and clear, a rare and welcome break.",
-    "Ice storm: every surface is slick, branches snap under the weight.",
-    "Dust devils dance across the land, one of them carrying something shiny.",
-    "A whiteout. The party must rope together or risk losing someone.",
-    "Sudden thaw: melting snow causes slides and floods.",
-    "A night so cold that the stars seem to crackle."
+    "沙暴或暴风雪卷来。一小时内必须找到掩蔽。",
+    "冻雾把一切都裹上一层白霜。",
+    "狂风呼啸，喊话听不见，帐篷也支不住。",
+    "风平气清，难得让人松一口气。",
+    "冰暴：每处地面都滑得站不住，树枝被冰压断。",
+    "尘卷风在原野上打转，其中一个卷着件闪亮的东西。",
+    "白毛风，天地一片白。队伍必须用绳子彼此系住，否则可能走失一人。",
+    "骤然的回暖：融雪引发塌方和洪水。",
+    "一夜冷得星星都像在噼啪作响。"
   ]
 }

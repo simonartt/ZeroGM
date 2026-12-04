@@ -8,6 +8,7 @@
 #include "bindings.h"
 #include "keys.h"
 #include "theme.h"
+#include "i18n.h"
 
 namespace view::widgets {
 namespace {
@@ -119,7 +120,7 @@ void NoteEditor::build() {
     lv_label_set_long_mode(hint_, LV_LABEL_LONG_CLIP);
     lv_obj_set_style_text_font(hint_, small, 0);
     lv_obj_set_pos(hint_, 6, view::kScreenHeight - kBottomHeight + 2);
-    lv_label_set_text(hint_, "TAB Save    ESC Close    [[ Link    Fn+K/N Line start/end");
+    lv_label_set_text(hint_, i18n::tr("TAB Save    ESC Close    [[ Link    Fn+K/N Line start/end"));
 
     reactive::observe_obj(core_obj_, view_model_.dark_mode_subject(), theme_cb, this);
     apply_theme();
@@ -202,13 +203,13 @@ void NoteEditor::update_status() {
             }
         }
     }
-    std::string status = "Ln " + std::to_string(line) + "/" + std::to_string(lines) + "   " +
-                         std::to_string(char_count(current)) + " chars";
+    std::string status = i18n::tr("Ln ") + std::to_string(line) + "/" + std::to_string(lines) + "   " +
+                         std::to_string(char_count(current)) + i18n::tr(" chars");
     if (current != original_) {
-        status += "   edited";
+        status += i18n::tr("   edited");
     }
     if (discard_armed_) {
-        status = "ESC again discards changes";
+        status = i18n::tr("ESC again discards changes");
     }
     lv_label_set_text(status_, status.c_str());
     apply_theme();

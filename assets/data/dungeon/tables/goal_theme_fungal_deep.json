@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.fungal_deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: fungal deep",
-  "category": "Dungeons",
+  "name": "地下城目标：真菌深窟",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "burn out the heart of the fungus before it spreads",
-    "find a cure for the spore sickness in the village",
-    "harvest a rare mushroom for an alchemist",
-    "rescue the villagers walking into the caves in their sleep",
-    "make peace with the mushroom-folk",
-    "find the druid who planted it"
+    "在真菌蔓延之前烧掉它的心",
+    "为村里的孢子病找到解药",
+    "为炼金术士采一株稀有蘑菇",
+    "救下那些梦游着走进洞穴的村民",
+    "与蘑菇人议和",
+    "找出种下它的那位德鲁伊"
   ]
 }

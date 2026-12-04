@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.mine",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: mine",
-  "category": "Dungeons",
+  "name": "地下城危险：矿井",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "firedamp: one spark and the tunnel burns",
-    "props that will give way if touched",
-    "a shaft hidden under loose boards",
-    "rising water from a breached seam",
+    "瓦斯：一点火星整条巷道就烧起来",
+    "一碰就垮的支柱",
+    "被松木板盖住的竖井",
+    "从破开矿层涌上来的水",
     "{@dungeon.hazard.common}"
   ]
 }

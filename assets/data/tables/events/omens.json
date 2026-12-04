@@ -2,54 +2,54 @@
   "id": "tables.events.omens",
   "type": "roll_table",
   "version": 1,
-  "name": "Omens and portents",
-  "category": "Events",
-  "description": "Signs that something is coming. Roll 2d6: low is dire, high is hopeful.",
+  "name": "征兆与预兆",
+  "category": "事件",
+  "description": "有东西正在逼近的种种迹象。掷2d6：点数低是凶险，点数高是希望。",
   "dice": "2d6",
   "entries": [
     {
       "range": "2",
-      "text": "A red comet crosses the sky. Wars are said to follow it."
+      "text": "血色彗星横过天空。据说它后面跟着战争。"
     },
     {
       "range": "3",
-      "text": "A raven lands on the door and refuses to leave. Someone in this house will not see the new moon."
+      "text": "一只渡鸦落在门上不肯走。这屋里有人见不到新月了。"
     },
     {
       "range": "4",
-      "text": "Blood in the well. The old folk lock their doors early."
+      "text": "井里有血。老人们早早锁了门。"
     },
     {
       "range": "5",
-      "text": "A stillborn lamb with strange markings. The priest burns it quickly."
+      "text": "一只死产的羔羊，身上有奇怪的斑纹。祭司赶紧把它烧了。"
     },
     {
       "range": "6",
-      "text": "An owl calls three times at noon. A secret will soon come out."
+      "text": "正午时分猫头鹰叫了三声。有个秘密很快就要露出来。"
     },
     {
       "range": "7",
-      "text": "A broken mirror, a spilled salt cellar, a crossed path. Mixed signs, uncertain times."
+      "text": "破镜、翻盐、路遇黑猫。征兆混杂，时局未明。"
     },
     {
       "range": "8",
-      "text": "Swallows return early. Travel will go well."
+      "text": "燕子早早归来。出行会顺利。"
     },
     {
       "range": "9",
-      "text": "A white hart is seen at the edge of the woods. Someone pure of heart is near."
+      "text": "林缘出现一头白鹿。近处有心地纯正之人。"
     },
     {
       "range": "10",
-      "text": "A child is born with a caul. They will have the sight."
+      "text": "一个孩子带着胎膜出生。他会有天眼。"
     },
     {
       "range": "11",
-      "text": "A double rainbow over the road ahead. A long-lost thing will be found."
+      "text": "前路之上双虹。失散已久之物将被寻回。"
     },
     {
       "range": "12",
-      "text": "The sun breaks through on a stormy day, lighting only the party. Great deeds lie ahead."
+      "text": "暴风雨之日阳光破云，只照着队伍。前方有大事业。"
     }
   ]
 }

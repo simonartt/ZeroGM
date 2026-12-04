@@ -2,10 +2,10 @@
   "id": "names.wild.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Wild family names",
-  "category": "Names",
+  "name": "荒野姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
-    "of the {Long Grass|Red Hills|Cedar|Riverbend|Standing Stones|Hollow Oak|Salt Flats|Burnt Forest|High Pass} {pack|herd|clan|den|pride|sounder}"
+    "of the {长草|赤丘|雪松|河湾|立石|中空橡树|盐滩|焚林|高隘} {狼群|兽群|氏族|巢穴|狮群|猪群}"
   ]
 }

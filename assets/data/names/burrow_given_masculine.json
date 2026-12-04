@@ -2,8 +2,8 @@
   "id": "names.burrow.given.masculine",
   "type": "roll_table",
   "version": 1,
-  "name": "Burrow masculine given names",
-  "category": "Names",
+  "name": "穴居男性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

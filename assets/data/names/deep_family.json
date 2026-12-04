@@ -2,12 +2,12 @@
   "id": "names.deep.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Deep family names",
-  "category": "Names",
+  "name": "深岩姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {
-      "text": "{Iron|Stone|Copper|Coal|Granite|Anvil|Deep|Gold|Flint|Black|Bronze|Ember|Silver|Rune}{fist|beard|vein|hammer|delve|forge|shield|brow|mantle|hold|braid|heart}",
+      "text": "{铁|石|铜|煤|花岗|砧|深|金|燧石|黑|青铜|余烬|银|符文}{拳|须|脉|锤|坑道|炉|盾|额|披风|堡|辫|心}",
       "weight": 5
     },
     {

@@ -2,34 +2,34 @@
   "id": "tables.rumours.truth",
   "type": "roll_table",
   "version": 1,
-  "name": "Is it true?",
-  "category": "Rumours",
-  "description": "How much of a rumour is true. Roll d6.",
+  "name": "是真的吗？",
+  "category": "传闻",
+  "description": "传闻有多少是真的。掷d6。",
   "dice": "d6",
   "entries": [
     {
       "range": "1",
-      "text": "Completely false, and spread on purpose by someone with a reason."
+      "text": "完全是假的，而且是有人出于某种目的有意放出去的。"
     },
     {
       "range": "2",
-      "text": "False. An honest misunderstanding that grew in the telling."
+      "text": "假的。只是一场在传话中越滚越大的误会。"
     },
     {
       "range": "3",
-      "text": "Half true: the facts are right but the reasons are wrong."
+      "text": "半真：事实没错，缘由是错的。"
     },
     {
       "range": "4",
-      "text": "Mostly true, with one important detail wrong."
+      "text": "大体为真，但有一处要紧的细节不对。"
     },
     {
       "range": "5",
-      "text": "True, but there is much more to it."
+      "text": "真的，但背后的事还多得很。"
     },
     {
       "range": "6",
-      "text": "Entirely true, and worse than anyone says."
+      "text": "完全为真，而且比谁说的都更糟。"
     }
   ]
 }

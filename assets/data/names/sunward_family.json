@@ -2,14 +2,14 @@
   "id": "names.sunward.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Sunward family names",
-  "category": "Names",
+  "name": "向阳姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {
       "text": "{Am|Bar|Dal|Es|Har|Kel|Mir|Nas|Sar|Tar|Vel|Zan|Qas|Ord}{adi|arim|esh|ouri|ani|edi|azar|umi}",
       "weight": 4
     },
-    "of the {Salt Wells|Red Dunes|Copper Gate|Nine Palms|Lantern Market|Glass Road|Amber Coast}"
+    "of the {盐井|赤丘|铜门|九棕榈|灯市|玻璃路|琥珀海岸}"
   ]
 }

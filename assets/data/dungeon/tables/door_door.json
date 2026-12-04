@@ -2,15 +2,15 @@
   "id": "dungeon.door.door",
   "type": "roll_table",
   "version": 1,
-  "name": "Doors",
-  "category": "Dungeons",
+  "name": "门",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a wooden door",
-    "a stout oak door",
-    "a stuck door",
-    "a door on squeaking hinges",
-    "a heavy stone door",
-    "a door with a peephole"
+    "一扇木门",
+    "一扇厚重的橡木门",
+    "一扇卡住的门",
+    "一扇合页吱呀作响的门",
+    "一扇沉重的石门",
+    "一扇带窥视孔的门"
   ]
 }

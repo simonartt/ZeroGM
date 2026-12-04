@@ -2,19 +2,19 @@
   "id": "npc.looks.people.orc",
   "type": "roll_table",
   "version": 1,
-  "name": "People: orc",
-  "category": "NPCs",
+  "name": "族类：兽人战士",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Tusks capped with brass",
-    "Green-grey skin crossed with scars",
-    "Heavy brow and a gentle gaze",
-    "One tusk broken short",
-    "Ritual scars on both cheeks",
-    "Shoulders like a door frame",
-    "Ears pierced all the way up",
-    "A war paint stripe across the eyes",
-    "Black hair in a topknot",
-    "Moves carefully, used to being feared"
+    "镶了黄铜的獠牙",
+    "绿灰色的皮肤上横着疤",
+    "沉重的眉骨，温和的目光",
+    "一根断短的獠牙",
+    "两颊的仪式疤痕",
+    "肩膀宽得像门框",
+    "耳朵一路穿到耳尖",
+    "横过眼睛的一道战纹",
+    "高高挽成顶髻的黑发",
+    "动作小心，习惯了被人害怕"
   ]
 }

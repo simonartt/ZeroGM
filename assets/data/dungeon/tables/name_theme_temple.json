@@ -2,13 +2,13 @@
   "id": "dungeon.name.theme.temple",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: temple",
-  "category": "Dungeons",
+  "name": "地下城名：神殿",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The Temple of the {Sleeping|Hidden|Drowned|Burning|Hungry} {God|Star|Mother|King}",
-    "The {Sunken|Lost|Black|Golden} {Sanctum|Shrine|Fane|Cloister}",
-    "{Saint|Prophet} {@dungeon.founder}'s {Refuge|House|Rest}",
-    "The {House|Halls|Mysteries} of {the Moon|Silence|the Serpent|Ash}"
+    "{沉睡|隐匿|沉没|燃烧|饥饿}{神|星辰|母亲|王}的神殿",
+    "{沉没|失落|漆黑|黄金}的{圣所|神龛|圣殿|回廊}",
+    "{圣徒|先知}{@dungeon.founder}的{避难所|居所|安息处}",
+    "{殿堂|厅堂|秘仪}，皆奉{明月|寂静|巨蛇|灰烬}"
   ]
 }

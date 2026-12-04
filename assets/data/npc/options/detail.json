@@ -2,22 +2,22 @@
   "id": "npc.options.detail",
   "type": "option_list",
   "version": 1,
-  "label": "Detail",
+  "label": "细节",
   "options": [
     {
       "id": "quick",
-      "name": "Quick",
-      "description": "Name, who they are, looks, personality and wants."
+      "name": "简要",
+      "description": "名字、身份、外貌、性格与欲望。"
     },
     {
       "id": "standard",
-      "name": "Standard",
-      "description": "Adds voice and a secret."
+      "name": "标准",
+      "description": "再加上嗓音与一个秘密。"
     },
     {
       "id": "full",
-      "name": "Full",
-      "description": "Adds a hook for the party, what they carry and their ties."
+      "name": "完整",
+      "description": "再加上给队伍的引子、随身物品与人际关系。"
     }
   ]
 }

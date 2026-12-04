@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.cave",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: cave",
-  "category": "Dungeons",
+  "name": "地下城守卫者：洞穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the great beast the farmers fear",
-    "a cave troll matriarch",
-    "a brood mother spider in a cavern of webs",
-    "a blind wyrm that hunts by sound",
-    "the chieftain of the cave raiders, wearing a bear's skull"
+    "农夫们惧怕的巨兽",
+    "一头洞穴巨魔女族长",
+    "蛛网洞窟里的母蛛",
+    "靠声音狩猎的盲龙",
+    "洞穴劫掠者的首领，头戴熊颅"
   ]
 }

@@ -2,12 +2,12 @@
   "id": "dungeon.options.size",
   "type": "option_list",
   "version": 1,
-  "label": "Size",
+  "label": "大小",
   "options": [
     {
       "id": "small",
-      "name": "Small",
-      "description": "5 to 7 rooms. One evening's delve.",
+      "name": "小型",
+      "description": "5 到 7 间房。一个晚上探得完。",
       "rooms": [
         5,
         7
@@ -19,8 +19,8 @@
     },
     {
       "id": "medium",
-      "name": "Medium",
-      "description": "8 to 11 rooms.",
+      "name": "中型",
+      "description": "8 到 11 间房。",
       "rooms": [
         8,
         11
@@ -33,8 +33,8 @@
     },
     {
       "id": "large",
-      "name": "Large",
-      "description": "12 to 16 rooms. A session or two.",
+      "name": "大型",
+      "description": "12 到 16 间房。一两场跑团。",
       "rooms": [
         12,
         16
@@ -46,8 +46,8 @@
     },
     {
       "id": "sprawling",
-      "name": "Sprawling",
-      "description": "17 to 24 rooms. A small campaign.",
+      "name": "庞大",
+      "description": "17 到 24 间房。够撑起一个小战役。",
       "rooms": [
         17,
         24

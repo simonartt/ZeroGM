@@ -2,15 +2,15 @@
   "id": "dungeon.door.open",
   "type": "roll_table",
   "version": 1,
-  "name": "Open ways",
-  "category": "Dungeons",
+  "name": "敞开的通路",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "an open archway",
-    "a passage",
-    "a broken door",
-    "a curtain of {leather|beads|cobwebs}",
-    "a gap in the wall",
-    "a short stair"
+    "一个敞开的拱门",
+    "一条通道",
+    "一扇破门",
+    "一道用 {皮革|珠串|蛛网} 编成的帘子",
+    "墙上的一个豁口",
+    "一小段台阶"
   ]
 }

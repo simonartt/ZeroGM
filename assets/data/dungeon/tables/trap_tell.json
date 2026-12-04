@@ -2,19 +2,19 @@
   "id": "dungeon.trap.tell",
   "type": "roll_table",
   "version": 1,
-  "name": "Trap tells",
-  "category": "Dungeons",
+  "name": "陷阱破绽",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a faint line in the dust where the floor shifts",
-    "tiny holes in the walls at chest height",
-    "a smell of oil",
-    "scratches on the floor in an arc",
-    "a stone that is cleaner than the rest",
-    "a bone wedged in a crack, as if left by someone who knew",
-    "a draught from a gap that should not be there",
-    "an old skeleton right in front of it",
-    "rust stains running down from the ceiling",
-    "a thread glinting at ankle height"
+    "灰尘里一道浅浅的痕，地板在那里错动",
+    "墙上齐胸高的一排小孔",
+    "一股油味",
+    "地板上弧形的刮痕",
+    "一块比周围干净的石砖",
+    "卡在裂缝里的一根骨头，像是知情人留下的",
+    "一道本不该存在的缝隙透出的风",
+    "就在它前面的一具旧骷髅",
+    "从顶上流下的锈迹",
+    "脚踝高处一闪的细线"
   ]
 }

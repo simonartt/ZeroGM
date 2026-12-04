@@ -2,8 +2,8 @@
   "id": "names.imperial.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Imperial family names",
-  "category": "Names",
+  "name": "帝国姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

@@ -13,6 +13,7 @@
 #endif
 
 #include <algorithm>
+#include <cstdlib>
 #include <utility>
 
 #ifndef APP_NAME
@@ -30,12 +31,34 @@
 namespace app {
 namespace {
 
-#if !USE_DESKTOP
-constexpr const char* kNotoSansCjkRegular =
-    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc";
-constexpr const char* kNotoSansCjkBold =
-    "/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc";
-#endif
+// Fonts with CJK coverage, in the order we look for them. The device ships Noto
+// Sans CJK; desktop builds borrow whatever the host has so Chinese labels are
+// not drawn as empty boxes. ZEROGM_FONT overrides the lot.
+const char* const kCjkFontsRegular[] = {
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Regular.otf",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansSC-Regular.otf",
+    "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+    "/System/Library/Fonts/PingFang.ttc",
+    "/Library/Fonts/Arial Unicode.ttf",
+    "/Library/Fonts/NotoSansCJK-Regular.ttc",
+    "C:/Windows/Fonts/msyh.ttc",
+    "C:/Windows/Fonts/simhei.ttf",
+    "C:/Windows/Fonts/simsun.ttc",
+};
+
+const char* const kCjkFontsBold[] = {
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJKsc-Medium.otf",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Medium.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansSC-Medium.otf",
+    "/System/Library/Fonts/PingFang.ttc",
+    "/Library/Fonts/Arial Unicode.ttf",
+    "C:/Windows/Fonts/msyhbd.ttc",
+    "C:/Windows/Fonts/msyh.ttc",
+    "C:/Windows/Fonts/simhei.ttf",
+};
 
 bool path_exists(const std::filesystem::path& path) {
     std::error_code ec;
@@ -48,7 +71,7 @@ std::filesystem::path weakly_canonical_path(const std::filesystem::path& path) {
     return ec ? path.lexically_normal() : canonical;
 }
 
-#if !USE_DESKTOP
+#if LV_USE_FREETYPE
 const lv_font_t* fallback_font(uint32_t size) {
     if (size <= 10) {
         return &lv_font_montserrat_10;
@@ -168,19 +191,37 @@ lv_font_t* AssetManager::load_font(const std::filesystem::path& file_name, uint3
 }
 
 lv_font_t* AssetManager::load_standard_font(uint32_t size, StandardFontWeight weight) {
-#if USE_DESKTOP
-    LV_UNUSED(size);
-    LV_UNUSED(weight);
-    return nullptr;
-#else
-    const char* path = weight == StandardFontWeight::Regular
-                           ? kNotoSansCjkRegular
-                           : kNotoSansCjkBold;
+#if LV_USE_FREETYPE
+    std::filesystem::path path;
+    if (const char* env_font = std::getenv("ZEROGM_FONT"); env_font && *env_font) {
+        path = env_font;
+    }
+    if (path.empty() || !path_exists(path)) {
+        const bool bold = weight != StandardFontWeight::Regular;
+        const char* const* candidates = bold ? kCjkFontsBold : kCjkFontsRegular;
+        const std::size_t count = bold ? sizeof(kCjkFontsBold) / sizeof(kCjkFontsBold[0])
+                                       : sizeof(kCjkFontsRegular) / sizeof(kCjkFontsRegular[0]);
+        for (std::size_t i = 0; i < count; ++i) {
+            if (path_exists(candidates[i])) {
+                path = candidates[i];
+                break;
+            }
+        }
+    }
+    if (path.empty()) {
+        LOG_WARN("no CJK font found; labels fall back to the built-in Montserrat fonts");
+        return nullptr;
+    }
+
     auto* font = load_font(path, size);
     if (font) {
         font->fallback = fallback_font(size);
     }
     return font;
+#else
+    LV_UNUSED(size);
+    LV_UNUSED(weight);
+    return nullptr;
 #endif
 }
 

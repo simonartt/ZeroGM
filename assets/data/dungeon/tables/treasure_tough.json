@@ -2,17 +2,17 @@
   "id": "dungeon.treasure.tough",
   "type": "roll_table",
   "version": 1,
-  "name": "Treasure: tough",
-  "category": "Dungeons",
+  "name": "财宝：艰难",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{4d6} gold coins in a locked strongbox",
-    "a gem the size of a thumbnail",
-    "a magic {ring|cloak|amulet|pair of boots} with one small power",
-    "a suit of fine armour",
-    "{1d4} potions of different colours, unlabelled",
-    "a golden idol that someone will want back",
-    "{@tables.loot.minor}, and a pouch of {1d6} gems",
-    "a weapon that glows near danger"
+    "上锁铁箱里的{4d6}枚金币",
+    "一颗拇指指甲大的宝石",
+    "一件带小法力的魔法{戒指|斗篷|护符|靴子}",
+    "一套精良的盔甲",
+    "{1d4}瓶颜色各异、没有标签的药水",
+    "一尊有人一定会来讨回的金神像",
+    "{@tables.loot.minor}，还有一小袋{1d6}颗宝石",
+    "靠近危险就会发光的兵器"
   ]
 }

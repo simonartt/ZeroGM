@@ -2,18 +2,18 @@
   "id": "dungeon.creature.theme.fungal_deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: fungal deep",
-  "category": "Dungeons",
+  "name": "地下城生物：真菌深窟",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{1d6+2} mushroom-folk",
-    "{2d4} spore-ridden villagers",
-    "a giant beetle",
-    "a shambling mound of fungus",
-    "{1d4} spore-ridden wolves",
-    "a cloud of stinging spores that moves",
-    "{2d6} glowing grubs",
-    "a mushroom-folk elder who speaks with thoughts",
-    "a giant slug"
+    "{1d6+2} 个蘑菇人",
+    "{2d4} 名染满孢子的村民",
+    "一只巨甲虫",
+    "一团蹒跚挪动的真菌堆",
+    "{1d4} 只染满孢子的狼",
+    "一团会移动的刺人孢云",
+    "{2d6} 条发光的幼虫",
+    "一位用思想说话的蘑菇人长者",
+    "一只巨蛞蝓"
   ]
 }

@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.sunken_ruin",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: sunken ruin",
-  "category": "Dungeons",
+  "name": "地下城危险：沉没遗迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the tide coming in fast",
-    "a strong current through a gap",
-    "slippery seaweed over a drop",
-    "air running out in a flooded passage",
+    "迅速上涨的潮水",
+    "穿过缺口的急流",
+    "断口上滑脚的海草",
+    "淹水通道里越来越少的空气",
     "{@dungeon.hazard.common}"
   ]
 }

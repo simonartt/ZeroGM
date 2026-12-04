@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.mine",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: mine",
-  "category": "Dungeons",
+  "name": "地下城居民：矿坑",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the miners' ghosts, still working",
-    "kobolds who have claimed the tunnels",
-    "claim jumpers guarding a new seam",
-    "something the miners dug up",
-    "a band of outlaws using it as a base",
-    "deep things that came up the shafts"
+    "矿工们的鬼魂，还在劳作",
+    "占据隧道的狗头人",
+    "守着新矿层的抢矿者",
+    "矿工们挖出来的某样东西",
+    "把这里当据点的一伙亡命徒",
+    "顺着竖井爬上来的深处之物"
   ]
 }

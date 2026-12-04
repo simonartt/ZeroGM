@@ -11,6 +11,7 @@
 #include "table_tools.h"
 #include "theme.h"
 #include "ui_const.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -102,7 +103,7 @@ std::string first_name(const std::string& name) {
 }
 
 const char* kGuide =
-    "Each press of N makes a new NPC from your options. Lock the fields you like "
+    i18n::tr("Each press of N makes a new NPC from your options. Lock the fields you like "
     "and N keeps them while it rolls the rest. When you are happy, S saves the "
     "NPC to the campaign hub.\n"
     "\n"
@@ -153,7 +154,7 @@ const char* kGuide =
     "add tables such as npc.looks.people.<id> or npc.role.<id>. Table ids can hold "
     "$people, $role, $age, $gender, $disposition, $style and $tone; when a table "
     "for the pick is missing the .any table is used. Full details are in "
-    "assets/data/README.md.";
+    "assets/data/README.md.");
 
 } // namespace
 
@@ -396,7 +397,7 @@ std::string NpcScreen::setting(const std::string& key) const {
 
 std::string NpcScreen::choice_name(const std::string& option_key, const std::string& id) const {
     if (id.empty() || id == model::npc::kAny) {
-        return "Any";
+        return i18n::tr("Any");
     }
     const auto* option = engine_.ready() ? engine_.generator().option(option_key) : nullptr;
     const auto* choice = option ? option->find(id) : nullptr;
@@ -431,11 +432,11 @@ void NpcScreen::set_mode(Mode mode) {
 void NpcScreen::show_sheet() {
     if (!engine_.ready()) {
         set_mode(Mode::Sheet);
-        set_line(header_, "No NPC generator");
+        set_line(header_, i18n::tr("No NPC generator"));
         set_line(header_badge_, "");
         for (auto& row : rows_) show(row.obj, false);
         show(scroll_hint_, false);
-        message("NPC content is missing. H shows the problems", ToastTone::Error);
+        message(i18n::tr("NPC content is missing. H shows the problems"), ToastTone::Error);
         return;
     }
     set_mode(Mode::Sheet);
@@ -445,14 +446,14 @@ void NpcScreen::show_sheet() {
 void NpcScreen::refresh_header() {
     const auto* npc = current();
     if (!npc) {
-        set_line(header_, "No NPC yet");
-        set_line(header_badge_, "N makes one");
+        set_line(header_, i18n::tr("No NPC yet"));
+        set_line(header_badge_, i18n::tr("N makes one"));
         return;
     }
     const auto name = engine_.name(*npc);
     std::string badge = engine_.summary(*npc);
     if (!npc->saved_id.empty()) {
-        badge = "Saved  " + badge;
+        badge = i18n::tr("Saved  ") + badge;
     }
     // The name gets the room it needs (up to 200 px), the badge the rest.
     const int32_t total = view::kScreenWidth - 2 * kPad - 8;
@@ -544,11 +545,11 @@ void NpcScreen::show_field(std::size_t index) {
     g_selected = index;
     const auto* field = list[index];
     set_text(field_title_, field->label + "  -  " + engine_.name(*npc));
-    set_text(field_badge_, npc->is_locked(field->key) ? "Locked" : "");
+    set_text(field_badge_, npc->is_locked(field->key) ? i18n::tr("Locked") : "");
     set_text(field_text_, engine_.display(*npc, *field));
     lv_obj_scroll_to_y(field_scroll_, 0, LV_ANIM_OFF);
-    set_text(field_footer_, std::to_string(index + 1) + " of " + std::to_string(list.size()) +
-                                "   Z / C other fields");
+    set_text(field_footer_, std::to_string(index + 1) + i18n::tr(" of ") + std::to_string(list.size()) +
+                                i18n::tr("   Z / C other fields"));
     if (mode_ != Mode::Field) {
         set_mode(Mode::Field);
     }
@@ -560,7 +561,7 @@ void NpcScreen::show_read() {
     guide_->set_title(engine_.name(*npc));
     std::string text = engine_.to_text(*npc);
     if (!npc->saved_id.empty()) {
-        text += "\n\nSaved to " + (npc->saved_campaign.empty() ? std::string("the campaign") : npc->saved_campaign) + ".";
+        text += i18n::tr("\n\nSaved to ") + (npc->saved_campaign.empty() ? std::string(i18n::tr("the campaign")) : npc->saved_campaign) + ".";
     }
     guide_->set_body(text);
     set_mode(Mode::Read);
@@ -574,7 +575,7 @@ void NpcScreen::show_options(std::size_t select) {
         const auto id = setting(option.key);
         item.title = option.label + ":  " + choice_name(option.key, id);
         if (id == model::npc::kAny) {
-            item.subtitle = "Picked at random";
+            item.subtitle = i18n::tr("Picked at random");
         } else if (const auto* choice = option.find(id)) {
             item.subtitle = choice->description;
         }
@@ -582,12 +583,12 @@ void NpcScreen::show_options(std::size_t select) {
         item.dimmed = id == model::npc::kAny;
         items.push_back(std::move(item));
     }
-    list_->set_empty_text("No options.");
+    list_->set_empty_text(i18n::tr("No options."));
     list_->set_items(std::move(items));
     list_->set_selected(std::min(select, engine_.generator().options.size() - 1));
     set_mode(Mode::Options);
-    set_line(header_, "Options");
-    set_line(header_badge_, "N new NPC");
+    set_line(header_, i18n::tr("Options"));
+    set_line(header_badge_, i18n::tr("N new NPC"));
 }
 
 void NpcScreen::show_choices(ChoiceTarget target, const std::string& option_key) {
@@ -607,9 +608,9 @@ void NpcScreen::show_choices(ChoiceTarget target, const std::string& option_key)
     std::size_t select = 0;
     if (option->any) {
         view::widgets::ListItem item;
-        item.title = "Any";
-        item.subtitle = "Picked at random";
-        item.badge = current_id == model::npc::kAny ? "now" : "";
+        item.title = i18n::tr("Any");
+        item.subtitle = i18n::tr("Picked at random");
+        item.badge = current_id == model::npc::kAny ? i18n::tr("now") : "";
         items.push_back(std::move(item));
     }
     for (const auto& choice : option->choices) {
@@ -617,14 +618,14 @@ void NpcScreen::show_choices(ChoiceTarget target, const std::string& option_key)
         view::widgets::ListItem item;
         item.title = choice.name;
         item.subtitle = choice.description;
-        item.badge = choice.id == current_id ? "now" : "";
+        item.badge = choice.id == current_id ? i18n::tr("now") : "";
         items.push_back(std::move(item));
     }
     list_->set_items(std::move(items));
     list_->set_selected(select);
     set_mode(Mode::Choices);
     set_line(header_, option->label);
-    set_line(header_badge_, "ENTER picks");
+    set_line(header_badge_, i18n::tr("ENTER picks"));
 }
 
 void NpcScreen::show_names(bool new_batch) {
@@ -638,13 +639,13 @@ void NpcScreen::show_names(bool new_batch) {
     {
         view::widgets::ListItem item;
         item.icon = view::ICON_BOOK;
-        item.title = "Style:  " + choice_name("style", style);
+        item.title = i18n::tr("Style:  ") + choice_name("style", style);
         items.push_back(std::move(item));
     }
     {
         view::widgets::ListItem item;
         item.icon = view::ICON_USER_CIRCLE;
-        item.title = "Gender:  " + choice_name("gender", gender);
+        item.title = i18n::tr("Gender:  ") + choice_name("gender", gender);
         items.push_back(std::move(item));
     }
     for (const auto& name : names_) {
@@ -653,27 +654,27 @@ void NpcScreen::show_names(bool new_batch) {
         items.push_back(std::move(item));
     }
     const auto keep = mode_ == Mode::Names ? list_->selected() : 2;
-    list_->set_empty_text("No names.");
+    list_->set_empty_text(i18n::tr("No names."));
     list_->set_items(std::move(items));
     list_->set_selected(0);
     list_->set_selected(std::min<std::size_t>(keep, names_.size() + 1));
     set_mode(Mode::Names);
-    set_line(header_, "Name generator");
-    set_line(header_badge_, "N more names");
+    set_line(header_, i18n::tr("Name generator"));
+    set_line(header_badge_, i18n::tr("N more names"));
 }
 
 void NpcScreen::show_help() {
     if (mode_ != Mode::Help) {
         before_help_ = mode_;
     }
-    guide_->set_title("NPC generator");
+    guide_->set_title(i18n::tr("NPC generator"));
     std::string text = kGuide;
-    text += "\n\nCONTENT FOLDER\n" + (services().store.root() / "content").string();
+    text += i18n::tr("\n\nCONTENT FOLDER\n") + (services().store.root() / "content").string();
     std::vector<services::ContentIssue> problems = services().content.issues();
     problems.insert(problems.end(), engine_.issues().begin(), engine_.issues().end());
     problems.insert(problems.end(), engine_.tables().issues().begin(), engine_.tables().issues().end());
     if (!problems.empty()) {
-        text += "\n\nPROBLEMS IN CONTENT FILES\n";
+        text += i18n::tr("\n\nPROBLEMS IN CONTENT FILES\n");
         for (const auto& issue : problems) {
             text += "- " + issue.to_string() + "\n";
         }
@@ -710,7 +711,7 @@ void NpcScreen::back_from_help() {
 
 void NpcScreen::new_npc() {
     if (!engine_.ready()) {
-        message("NPC content is missing. H shows the problems", ToastTone::Error);
+        message(i18n::tr("NPC content is missing. H shows the problems"), ToastTone::Error);
         return;
     }
     const auto* keep = current();
@@ -722,7 +723,7 @@ void NpcScreen::new_npc() {
         const auto wanted = setting(field.option);
         const auto it = npc.picks.find(field.option);
         if (wanted != model::npc::kAny && it != npc.picks.end() && it->second != wanted) {
-            note = field.label + " is locked as " + choice_name(field.option, it->second) + ". L unlocks it";
+            note = field.label + i18n::tr(" is locked as ") + choice_name(field.option, it->second) + i18n::tr(". L unlocks it");
             break;
         }
     }
@@ -750,12 +751,12 @@ void NpcScreen::reroll_selected() {
     const auto* field = selected_field();
     if (!npc || !field) return;
     if (npc->is_locked(field->key)) {
-        message(field->label + " is locked. L unlocks it");
+        message(field->label + i18n::tr(" is locked. L unlocks it"));
         return;
     }
     const auto before = npc->values;
     if (!engine_.reroll(*npc, field->key, state_.settings, services().random)) {
-        message(field->label + " is set in the options (O)");
+        message(field->label + i18n::tr(" is set in the options (O)"));
         return;
     }
     anim_changed_ = ",";
@@ -780,10 +781,10 @@ void NpcScreen::toggle_lock() {
     if (!npc || !field) return;
     if (npc->is_locked(field->key)) {
         npc->locked.erase(field->key);
-        message(field->label + " unlocked");
+        message(field->label + i18n::tr(" unlocked"));
     } else {
         npc->locked.insert(field->key);
-        message(field->label + " locked: N keeps it");
+        message(field->label + i18n::tr(" locked: N keeps it"));
     }
     save_state();
     if (mode_ == Mode::Field) {
@@ -798,11 +799,11 @@ void NpcScreen::edit_selected() {
     const auto* field = selected_field();
     if (!npc || !field) return;
     if (field->shows_option()) {
-        message(field->label + " is picked from a list: R rerolls it, O sets it");
+        message(field->label + i18n::tr(" is picked from a list: R rerolls it, O sets it"));
         return;
     }
     view::widgets::TextPromptOptions options;
-    options.title = "Edit " + field->label;
+    options.title = i18n::tr("Edit ") + field->label;
     options.text = npc->value(field->key);
     options.placeholder = field->label;
     options.max_length = 400;
@@ -823,7 +824,7 @@ void NpcScreen::edit_selected() {
                 }
                 npc.locked.insert(key);
                 save_state();
-                message(label + " changed and locked");
+                message(label + i18n::tr(" changed and locked"));
             }
             if (mode_ == Mode::Field) {
                 show_field(selected_);
@@ -840,7 +841,7 @@ void NpcScreen::save_to_campaign() {
     auto* npc = current();
     if (!npc || !engine_.ready()) return;
     if (!npc->saved_id.empty() &&
-        !confirm("save copy", "Already saved to " + npc->saved_campaign + ". S again saves a copy")) {
+        !confirm("save copy", i18n::tr("Already saved to ") + npc->saved_campaign + i18n::tr(". S again saves a copy"))) {
         return;
     }
     const model::campaign::CampaignStore store(services().store);
@@ -848,13 +849,13 @@ void NpcScreen::save_to_campaign() {
     const auto id = store.add_to_current(engine_.to_entry(*npc), model::table::wall_clock_now(), services().random,
                                          &campaign_name);
     if (!id) {
-        message("Could not save to the campaign", ToastTone::Error);
+        message(i18n::tr("Could not save to the campaign"), ToastTone::Error);
         return;
     }
     npc->saved_id = *id;
     npc->saved_campaign = campaign_name;
     save_state();
-    message("Saved " + first_name(engine_.name(*npc)) + " to " + campaign_name + " (NPCs)", ToastTone::Success);
+    message(i18n::tr("Saved ") + first_name(engine_.name(*npc)) + i18n::tr(" to ") + campaign_name + i18n::tr(" (NPCs)"), ToastTone::Success);
     if (mode_ == Mode::Sheet) {
         refresh_header();
     } else if (mode_ == Mode::Read) {
@@ -888,7 +889,7 @@ void NpcScreen::reset_option(std::size_t index) {
         save_state();
     }
     show_options(index);
-    message(options[index].label + ": " + choice_name(options[index].key, options[index].default_id()));
+    message(options[index].label + i18n::tr(": ") + choice_name(options[index].key, options[index].default_id()));
 }
 
 void NpcScreen::step_name_setting(bool style, int delta) {
@@ -922,7 +923,7 @@ void NpcScreen::use_name(const std::string& name) {
     npc->saved_campaign.clear();
     save_state();
     show_sheet();
-    message("Named " + name + " (locked)", ToastTone::Success);
+    message(i18n::tr("Named ") + name + i18n::tr(" (locked)"), ToastTone::Success);
 }
 
 void NpcScreen::reload() {
@@ -933,11 +934,11 @@ void NpcScreen::reload() {
     names_.clear();
     show_sheet();
     if (problems > 0) {
-        message("Reloaded with " + std::to_string(problems) + (problems == 1 ? " problem" : " problems") +
-                    ": H shows it",
+        message(i18n::tr("Reloaded with ") + std::to_string(problems) + (problems == 1 ? i18n::tr(" problem") : i18n::tr(" problems")) +
+                    i18n::tr(": H shows it"),
                 ToastTone::Warning);
     } else if (engine_.ready()) {
-        message("NPC content reloaded", ToastTone::Success);
+        message(i18n::tr("NPC content reloaded"), ToastTone::Success);
     }
 }
 
@@ -1130,19 +1131,19 @@ bool NpcScreen::handle_key(uint32_t key, bool long_pressed) {
                     stop_animation();
                     ++viewing_;
                     refresh_sheet();
-                    message(std::to_string(viewing_) + " back, of " + std::to_string(state_.history.size()));
+                    message(std::to_string(viewing_) + i18n::tr(" back, of ") + std::to_string(state_.history.size()));
                 } else {
-                    message("That is the oldest NPC");
+                    message(i18n::tr("That is the oldest NPC"));
                 }
             } else if (view::keys::is_right(key)) {
                 if (viewing_ > 0) {
                     stop_animation();
                     --viewing_;
                     refresh_sheet();
-                    message(viewing_ == 0 ? std::string("Latest NPC")
-                                          : std::to_string(viewing_) + " back, of " + std::to_string(state_.history.size()));
+                    message(viewing_ == 0 ? std::string(i18n::tr("Latest NPC"))
+                                          : std::to_string(viewing_) + i18n::tr(" back, of ") + std::to_string(state_.history.size()));
                 } else {
-                    message("That is the newest NPC. N makes another");
+                    message(i18n::tr("That is the newest NPC. N makes another"));
                 }
             }
             return true;
@@ -1186,7 +1187,7 @@ bool NpcScreen::handle_key(uint32_t key, bool long_pressed) {
             if (key == LV_KEY_ESC) {
                 show_sheet();
                 if (options_changed_) {
-                    message("N makes a new NPC with these options");
+                    message(i18n::tr("N makes a new NPC with these options"));
                 }
             } else if (c == 'n' || c == ' ') {
                 new_npc();
@@ -1225,7 +1226,7 @@ bool NpcScreen::handle_key(uint32_t key, bool long_pressed) {
             } else if ((view::keys::is_left(key) || view::keys::is_right(key)) && row < 2) {
                 step_name_setting(row == 0, view::keys::is_left(key) ? -1 : 1);
             } else if (view::keys::is_left(key) || view::keys::is_right(key)) {
-                message("Z / C change the style and gender rows at the top");
+                message(i18n::tr("Z / C change the style and gender rows at the top"));
             } else {
                 list_->handle_key(key);
             }
@@ -1240,102 +1241,102 @@ bool NpcScreen::handle_key(uint32_t key, bool long_pressed) {
 
 view::KeyHints NpcScreen::hints() const {
     if (prompt_ && prompt_->is_open()) {
-        return {{"ENT", "Done"}, {"ESC", "Cancel"}};
+        return {{"ENT", i18n::tr("Done")}, {"ESC", i18n::tr("Cancel")}};
     }
     switch (mode_) {
         case Mode::Sheet:
-            return {{"N", "New"}, {"L", "Lock"}, {"R", "Reroll"}, {"S", "Save"}};
+            return {{"N", i18n::tr("New")}, {"L", i18n::tr("Lock")}, {"R", i18n::tr("Reroll")}, {"S", i18n::tr("Save")}};
         case Mode::Field:
-            return {{"Z/C", "Fields"}, {"L", "Lock"}, {"R", "Reroll"}, {"E", "Edit"}};
+            return {{"Z/C", i18n::tr("Fields")}, {"L", i18n::tr("Lock")}, {"R", i18n::tr("Reroll")}, {"E", i18n::tr("Edit")}};
         case Mode::Read:
-            return {{"F/X", "Scroll"}, {"S", "Save"}, {"ESC", "Back"}};
+            return {{"F/X", i18n::tr("Scroll")}, {"S", i18n::tr("Save")}, {"ESC", i18n::tr("Back")}};
         case Mode::Options:
-            return {{"Z/C", "Change"}, {"ENT", "List"}, {"N", "New NPC"}, {"ESC", "Back"}};
+            return {{"Z/C", i18n::tr("Change")}, {"ENT", i18n::tr("List")}, {"N", i18n::tr("New NPC")}, {"ESC", i18n::tr("Back")}};
         case Mode::Choices:
-            return {{"F/X", "Move"}, {"ENT", "Pick"}, {"ESC", "Back"}};
+            return {{"F/X", i18n::tr("Move")}, {"ENT", i18n::tr("Pick")}, {"ESC", i18n::tr("Back")}};
         case Mode::Names:
-            return {{"N", "More"}, {"ENT", "Pick"}, {"Z/C", "Change"}, {"ESC", "Back"}};
+            return {{"N", i18n::tr("More")}, {"ENT", i18n::tr("Pick")}, {"Z/C", i18n::tr("Change")}, {"ESC", i18n::tr("Back")}};
         case Mode::Help:
             break;
     }
-    return {{"F/X", "Scroll"}, {"ESC", "Back"}};
+    return {{"F/X", i18n::tr("Scroll")}, {"ESC", i18n::tr("Back")}};
 }
 
 view::KeyHints NpcScreen::help() const {
     if (prompt_ && prompt_->is_open()) {
-        return {{"ENTER", "Done"}, {"ESC", "Cancel"}, {"Fn+Z / Fn+C", "Move the cursor"}};
+        return {{"ENTER", i18n::tr("Done")}, {"ESC", i18n::tr("Cancel")}, {"Fn+Z / Fn+C", i18n::tr("Move the cursor")}};
     }
     view::KeyHints rows;
     switch (mode_) {
         case Mode::Sheet:
             rows = {
-                {"N or SPACE", "New NPC, locked fields stay"},
-                {"F / X", "Choose a field"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"ENTER", "Read the field in full"},
-                {"L", "Lock / unlock the field"},
-                {"R", "Reroll the field"},
-                {"E", "Type your own text"},
-                {"V", "Read the whole NPC"},
-                {"S", "Save to the campaign hub"},
-                {"Z / C", "Earlier / later NPCs"},
-                {"O", "Options: people, role, age"},
-                {"G", "Name generator"},
+                {i18n::tr("N or SPACE"), i18n::tr("New NPC, locked fields stay")},
+                {"F / X", i18n::tr("Choose a field")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"ENTER", i18n::tr("Read the field in full")},
+                {"L", i18n::tr("Lock / unlock the field")},
+                {"R", i18n::tr("Reroll the field")},
+                {"E", i18n::tr("Type your own text")},
+                {"V", i18n::tr("Read the whole NPC")},
+                {"S", i18n::tr("Save to the campaign hub")},
+                {"Z / C", i18n::tr("Earlier / later NPCs")},
+                {"O", i18n::tr("Options: people, role, age")},
+                {"G", i18n::tr("Name generator")},
             };
             break;
         case Mode::Field:
             rows = {
-                {"Z / C", "Previous / next field"},
-                {"F / X", "Scroll a long text"},
-                {"L", "Lock / unlock"},
-                {"R", "Reroll"},
-                {"E", "Type your own text"},
-                {"S", "Save the NPC to the hub"},
-                {"ESC or ENTER", "Back to the sheet"},
+                {"Z / C", i18n::tr("Previous / next field")},
+                {"F / X", i18n::tr("Scroll a long text")},
+                {"L", i18n::tr("Lock / unlock")},
+                {"R", i18n::tr("Reroll")},
+                {"E", i18n::tr("Type your own text")},
+                {"S", i18n::tr("Save the NPC to the hub")},
+                {i18n::tr("ESC or ENTER"), i18n::tr("Back to the sheet")},
             };
             break;
         case Mode::Read:
             rows = {
-                {"F / X", "Scroll"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"S", "Save the NPC to the hub"},
-                {"ESC or V", "Back to the sheet"},
+                {"F / X", i18n::tr("Scroll")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"S", i18n::tr("Save the NPC to the hub")},
+                {i18n::tr("ESC or V"), i18n::tr("Back to the sheet")},
             };
             break;
         case Mode::Options:
             rows = {
-                {"F / X", "Choose an option"},
-                {"Z / C", "Change it"},
-                {"ENTER", "List every choice"},
-                {"BKSP", "Back to Any"},
-                {"N or SPACE", "New NPC, these options"},
-                {"ESC", "Back to the sheet"},
+                {"F / X", i18n::tr("Choose an option")},
+                {"Z / C", i18n::tr("Change it")},
+                {"ENTER", i18n::tr("List every choice")},
+                {"BKSP", i18n::tr("Back to Any")},
+                {i18n::tr("N or SPACE"), i18n::tr("New NPC, these options")},
+                {"ESC", i18n::tr("Back to the sheet")},
             };
             break;
         case Mode::Choices:
             rows = {
-                {"F / X", "Move"},
-                {"ENTER", "Pick it"},
-                {"ESC", "Back without changing"},
+                {"F / X", i18n::tr("Move")},
+                {"ENTER", i18n::tr("Pick it")},
+                {"ESC", i18n::tr("Back without changing")},
             };
             break;
         case Mode::Names:
             rows = {
-                {"N, R or SPACE", "Ten more names"},
-                {"F / X", "Choose a name or a top row"},
-                {"Z / C", "Style / gender (top rows)"},
-                {"ENTER on a name", "Use it on the sheet"},
-                {"ENTER on a top row", "List the styles or genders"},
-                {"ESC", "Back to the sheet"},
+                {i18n::tr("N, R or SPACE"), i18n::tr("Ten more names")},
+                {"F / X", i18n::tr("Choose a name or a top row")},
+                {"Z / C", i18n::tr("Style / gender (top rows)")},
+                {i18n::tr("ENTER on a name"), i18n::tr("Use it on the sheet")},
+                {i18n::tr("ENTER on a top row"), i18n::tr("List the styles or genders")},
+                {"ESC", i18n::tr("Back to the sheet")},
             };
             break;
         case Mode::Help:
-            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
+            return {{"F / X", i18n::tr("Scroll")}, {"Fn+L / Fn+M", i18n::tr("Page up / down")}, {i18n::tr("ESC or H"), i18n::tr("Back")}};
     }
     const view::KeyHints common = {
-        {"", "Anywhere in the NPC generator"},
-        {"U", "Reload content files"},
-        {"H or ?", "Full guide"},
+        {"", i18n::tr("Anywhere in the NPC generator")},
+        {"U", i18n::tr("Reload content files")},
+        {i18n::tr("H or ?"), i18n::tr("Full guide")},
     };
     rows.insert(rows.end(), common.begin(), common.end());
     return rows;

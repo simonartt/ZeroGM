@@ -2,8 +2,8 @@
   "id": "names.hearth.given.masculine",
   "type": "roll_table",
   "version": 1,
-  "name": "Hearthland masculine given names",
-  "category": "Names",
+  "name": "炉乡男性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

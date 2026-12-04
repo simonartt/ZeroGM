@@ -6,6 +6,7 @@
 
 #include "campaign.h"
 #include "dungeon.h"
+#include "i18n.h"
 #include "npc.h"
 #include "roll_tables.h"
 #include "table_tools.h"
@@ -52,6 +53,7 @@ services::Json Settings::to_json() const {
     return services::Json{
         {"roll_sound", roll_sound},
         {"start_formula", start_formula},
+        {"language", language},
     };
 }
 
@@ -59,6 +61,10 @@ Settings Settings::from_json(const services::Json& json) {
     Settings settings;
     settings.roll_sound = bool_field(json, "roll_sound", true);
     settings.start_formula = string_field(json, "start_formula");
+    const auto language = string_field(json, "language");
+    if (!language.empty()) {
+        settings.language = language;
+    }
     return settings;
 }
 
@@ -67,6 +73,11 @@ const std::vector<std::string>& start_formulas() {
         "", "1d20", "2d20kh1", "1d6", "2d6", "3d6", "4d6kh3", "1d100", "4dF",
     };
     return formulas;
+}
+
+const std::vector<std::string>& languages() {
+    static const std::vector<std::string> ids = {"zh", "en"};
+    return ids;
 }
 
 Settings load(const services::DataStore& store) {
@@ -96,17 +107,18 @@ bool toggle_roll_sound(const services::DataStore& store) {
 
 const std::vector<ResetTargetInfo>& reset_targets() {
     static const std::vector<ResetTargetInfo> targets = {
-        {ResetTarget::Dice, "dice history", "Presets go back to the starter set",
-         "erase the dice history and presets"},
-        {ResetTarget::RollLog, "roll table log", "Earlier table results", "erase the roll table log"},
-        {ResetTarget::Timers, "timers, counters", "Rounds too; back to the starter set",
-         "erase all timers and counters"},
-        {ResetTarget::Generators, "generator history", "Earlier NPCs, dungeons, options",
-         "erase the generator history"},
-        {ResetTarget::Campaigns, "all campaigns", "Moved to campaigns/deleted",
-         "remove every campaign"},
-        {ResetTarget::Everything, "everything", "All above; your own tables stay",
-         "erase everything"},
+        {ResetTarget::Dice, i18n::tr("dice history"), i18n::tr("Presets go back to the starter set"),
+         i18n::tr("erase the dice history and presets")},
+        {ResetTarget::RollLog, i18n::tr("roll table log"), i18n::tr("Earlier table results"),
+         i18n::tr("erase the roll table log")},
+        {ResetTarget::Timers, i18n::tr("timers, counters"), i18n::tr("Rounds too; back to the starter set"),
+         i18n::tr("erase all timers and counters")},
+        {ResetTarget::Generators, i18n::tr("generator history"), i18n::tr("Earlier NPCs, dungeons, options"),
+         i18n::tr("erase the generator history")},
+        {ResetTarget::Campaigns, i18n::tr("all campaigns"), i18n::tr("Moved to campaigns/deleted"),
+         i18n::tr("remove every campaign")},
+        {ResetTarget::Everything, i18n::tr("everything"), i18n::tr("All above; your own tables stay"),
+         i18n::tr("erase everything")},
     };
     return targets;
 }

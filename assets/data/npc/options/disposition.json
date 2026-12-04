@@ -2,43 +2,43 @@
   "id": "npc.options.disposition",
   "type": "option_list",
   "version": 1,
-  "label": "Disposition",
+  "label": "态度倾向",
   "options": [
     {
       "id": "friendly",
-      "name": "Friendly",
+      "name": "友善",
       "weight": 3,
-      "description": "Glad to meet the party."
+      "description": "乐意见到队伍。"
     },
     {
       "id": "helpful",
-      "name": "Helpful",
+      "name": "热心",
       "weight": 2,
-      "description": "Will go out of their way to help."
+      "description": "愿意绕远路来帮忙。"
     },
     {
       "id": "indifferent",
-      "name": "Indifferent",
+      "name": "淡漠",
       "weight": 4,
-      "description": "Has other things on their mind."
+      "description": "心里装着别的事。"
     },
     {
       "id": "wary",
-      "name": "Wary",
+      "name": "戒备",
       "weight": 3,
-      "description": "Careful, needs a reason to trust."
+      "description": "小心谨慎，得有理由才肯信人。"
     },
     {
       "id": "unfriendly",
-      "name": "Unfriendly",
+      "name": "不友善",
       "weight": 2,
-      "description": "Would rather the party went away."
+      "description": "更希望队伍走开。"
     },
     {
       "id": "hostile",
-      "name": "Hostile",
+      "name": "敌对",
       "weight": 1,
-      "description": "Means the party harm, openly or not."
+      "description": "存心加害队伍，明里暗里都一样。"
     }
   ]
 }

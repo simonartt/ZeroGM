@@ -2,17 +2,17 @@
   "id": "dungeon.treasure.easy",
   "type": "roll_table",
   "version": 1,
-  "name": "Treasure: easy",
-  "category": "Dungeons",
+  "name": "财宝：轻松",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{2d6} silver coins in a rotten purse",
+    "一只烂钱袋里的{2d6}枚银币",
     "{@tables.loot.trinkets}",
-    "a good knife with a bone handle",
-    "a jar of honey, still good",
-    "a healing draught in a cracked bottle",
-    "{1d6} silver rings on a string",
+    "一把骨柄的好刀",
+    "一罐蜂蜜，还没坏",
+    "裂瓶里的治疗药水",
+    "一串{1d6}枚银戒指",
     "{@tables.loot.minor}",
-    "a map of the next level, mostly accurate"
+    "下一层的舆图，大致准确"
   ]
 }

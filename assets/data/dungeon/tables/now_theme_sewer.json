@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.sewer",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: sewer",
-  "category": "Dungeons",
+  "name": "地下城居民：下水道",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a guild of thieves that runs the underside of the city",
-    "a rat king and its swarming court",
-    "a cult hiding from the city watch",
-    "an alchemist dumping something that changes the rats",
-    "the city's outcasts, and the gang that taxes them",
-    "something big that eats whatever comes down the drains"
+    "掌管城市地下的盗贼公会",
+    "鼠王与它成群结队的宫廷",
+    "躲避城卫的教团",
+    "倾倒某种让老鼠变异之物的炼金术士",
+    "城里的弃民，以及向他们抽税的帮派",
+    "吃掉一切顺排水道流下来的大东西"
   ]
 }

@@ -2,9 +2,9 @@
   "id": "dungeon.list.hazard",
   "type": "roll_table",
   "version": 1,
-  "name": "Hazards",
-  "category": "Dungeons",
-  "description": "Something dangerous that is not a creature",
+  "name": "危险",
+  "category": "地下城",
+  "description": "不是生物的危险东西",
   "entries": [
     "{@dungeon.hazard.common}",
     "{@dungeon.hazard.theme.cave}",

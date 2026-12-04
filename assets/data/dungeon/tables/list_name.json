@@ -2,9 +2,9 @@
   "id": "dungeon.list.name",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names",
-  "category": "Dungeons",
-  "description": "A name for a dungeon, any theme",
+  "name": "地下城名字",
+  "category": "地下城",
+  "description": "一个地下城的名字，不限主题",
   "entries": [
     "{@dungeon.name.theme.crypt}",
     "{@dungeon.name.theme.cave}",

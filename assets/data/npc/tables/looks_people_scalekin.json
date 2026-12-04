@@ -2,19 +2,19 @@
   "id": "npc.looks.people.scalekin",
   "type": "roll_table",
   "version": 1,
-  "name": "People: scalekin",
-  "category": "NPCs",
+  "name": "族类：鳞族",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Scales in shades of {green|bronze|blue|sand|black}",
-    "A crest that rises when excited",
-    "Unblinking golden eyes",
-    "A forked tongue that tastes the air",
-    "Old scales flaking off in patches",
-    "A long tail wrapped in cloth",
-    "Claws painted in bright colours",
-    "A frill around the neck",
-    "Moves in sudden, still bursts",
-    "Basks in every patch of sun"
+    "鳞片呈{绿|青铜|蓝|沙|黑}色",
+    "一冠会随情绪竖起的鳞脊",
+    "一双不眨的金色眼睛",
+    "分叉的舌头试探着空气",
+    "老鳞一块块剥落",
+    "一条裹着布的长尾",
+    "涂成亮色的爪",
+    "脖子上的一圈皮褶",
+    "动作一顿一顿，忽动忽停",
+    "见太阳就晒"
   ]
 }

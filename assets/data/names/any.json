@@ -2,9 +2,9 @@
   "id": "names.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Any names",
-  "category": "Names",
-  "description": "A name in any of the styles",
+  "name": "任意人名",
+  "category": "人名",
+  "description": "任一种风格的人名",
   "entries": [
     {
       "text": "{@names.hearth}",

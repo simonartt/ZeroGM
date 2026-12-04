@@ -3,6 +3,7 @@
  */
 
 #include "dungeon.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -209,8 +210,8 @@ const std::vector<std::string>& threat_ids() {
 }
 
 std::string threat_name(const std::string& id) {
-    if (id == "fair") return "Fair fight";
-    return capitalise(id);
+    if (id == "fair") return i18n::tr("Fair fight");
+    return i18n::tr(capitalise(id));
 }
 
 // ---------------------------------------------------------------------------
@@ -409,7 +410,7 @@ std::optional<Dungeon> Dungeon::from_json(const Json& json) {
             room.h = rect[3].get<int>();
             const auto role = r.value("role", std::string());
             room.role = role == "entrance" ? RoomRole::Entrance : role == "goal" ? RoomRole::Goal : RoomRole::Normal;
-            room.name = r.value("name", std::string("Room"));
+            room.name = r.value("name", std::string(i18n::tr("Room")));
             room.description = r.value("description", std::string());
             if (r.contains("sections") && r["sections"].is_array()) {
                 for (const auto& s : r["sections"]) {
@@ -498,7 +499,7 @@ void Engine::load(const services::ContentLibrary& content) {
                            "dungeon.boss.theme.any", "dungeon.hazard.theme.any", "dungeon.trap.theme.any",
                            "dungeon.door.open"}) {
         if (!overview_.tables().find(id)) {
-            issues_.push_back({kGeneratorId, "", std::string("missing table ") + id});
+            issues_.push_back({kGeneratorId, "", std::string(i18n::tr("missing table ")) + id});
         }
     }
 }
@@ -533,7 +534,7 @@ std::string Engine::roll(const std::string& table_id, const rolltable::Vars& var
     const auto lookup = overview_.tables().lookup(vars);
     const auto* table = lookup(table_id);
     if (!table) {
-        return "(no table " + rolltable::substitute(table_id, vars) + ")";
+        return i18n::tr("(no table ") + rolltable::substitute(table_id, vars) + i18n::tr(")");
     }
     auto text = rolltable::roll(*table, random, lookup).text;
     // Roll-again results come as lines; keep them on one line.
@@ -774,7 +775,7 @@ void Engine::stock_room(Dungeon& dungeon, int index) const {
         room.name = capitalise(trim(type.substr(0, colon)));
         room.description = sentence(type.substr(colon + 1));
     } else {
-        room.name = "Room";
+        room.name = i18n::tr("Room");
         room.description = sentence(type);
     }
 
@@ -800,27 +801,27 @@ void Engine::stock_room(Dungeon& dungeon, int index) const {
         return sentence(roll("dungeon.treasure.$difficulty", with, random));
     };
 
-    add("feature", "Feature", sentence(fresh("dungeon.feature.theme.$theme", used_features, false)));
+    add("feature", i18n::tr("Feature"), sentence(fresh("dungeon.feature.theme.$theme", used_features, false)));
 
     if (room.role == RoomRole::Entrance) {
-        add("way_in", "Way in", sentence(roll("dungeon.entrance.theme.$theme", vars, random)));
+        add("way_in", i18n::tr("Way in"), sentence(roll("dungeon.entrance.theme.$theme", vars, random)));
     }
 
     if (room.role == RoomRole::Goal) {
-        add("goal", "Goal", sentence(dungeon.value("goal")));
+        add("goal", i18n::tr("Goal"), sentence(dungeon.value("goal")));
         const auto level = threat(1);
         const auto boss = roll("dungeon.boss.theme.$theme", vars, random);
         const auto activity = roll("dungeon.activity", vars, random);
-        add("encounter", "Guardian", sentence(boss + ", " + activity) + "\nThreat: " + threat_name(level) + ".",
+        add("encounter", i18n::tr("Guardian"), sentence(boss + i18n::tr(", ") + activity) + i18n::tr("\nThreat: ") + threat_name(level) + ".",
             level);
-        add("treasure", "Hoard", treasure() + "\n" + treasure());
+        add("treasure", i18n::tr("Hoard"), treasure() + "\n" + treasure());
         if (chance("trap", 60)) {
             rolltable::Vars with = vars;
             with["difficulty"] = difficulty;
-            add("trap", "Trap",
-                sentence(roll("dungeon.trap.theme.$theme", vars, random)) + "\nTell: " +
+            add("trap", i18n::tr("Trap"),
+                sentence(roll("dungeon.trap.theme.$theme", vars, random)) + i18n::tr("\nTell: ") +
                     sentence(roll("dungeon.trap.tell", vars, random)) +
-                    "\nHarm: " + sentence(roll("dungeon.harm.$difficulty", with, random)));
+                    i18n::tr("\nHarm: ") + sentence(roll("dungeon.harm.$difficulty", with, random)));
         }
         return;
     }
@@ -830,22 +831,22 @@ void Engine::stock_room(Dungeon& dungeon, int index) const {
         const auto level = threat(0);
         const auto who = roll("dungeon.creature.theme.$theme", vars, random);
         const auto activity = roll("dungeon.activity", vars, random);
-        add("encounter", "Encounter", sentence(who + ", " + activity) + "\nThreat: " + threat_name(level) + ".",
+        add("encounter", i18n::tr("Encounter"), sentence(who + i18n::tr(", ") + activity) + i18n::tr("\nThreat: ") + threat_name(level) + ".",
             level);
     }
     if (chance("hazard")) {
-        add("hazard", "Hazard", sentence(roll("dungeon.hazard.theme.$theme", vars, random)));
+        add("hazard", i18n::tr("Hazard"), sentence(roll("dungeon.hazard.theme.$theme", vars, random)));
     }
     if (!entrance && chance("trap")) {
         rolltable::Vars with = vars;
         with["difficulty"] = difficulty;
-        add("trap", "Trap",
-            sentence(roll("dungeon.trap.theme.$theme", vars, random)) + "\nTell: " +
+        add("trap", i18n::tr("Trap"),
+            sentence(roll("dungeon.trap.theme.$theme", vars, random)) + i18n::tr("\nTell: ") +
                 sentence(roll("dungeon.trap.tell", vars, random)) +
-                "\nHarm: " + sentence(roll("dungeon.harm.$difficulty", with, random)));
+                i18n::tr("\nHarm: ") + sentence(roll("dungeon.harm.$difficulty", with, random)));
     }
     if (!entrance && chance("treasure")) {
-        add("treasure", "Treasure", treasure());
+        add("treasure", i18n::tr("Treasure"), treasure());
     }
     if (chance("clue")) {
         auto text = roll("dungeon.clue", vars, random);
@@ -858,22 +859,22 @@ void Engine::stock_room(Dungeon& dungeon, int index) const {
             }
             replace_all(text, "#ROOM", std::to_string(others.empty() ? index + 1 : random.pick(others)));
         }
-        add("clue", "Clue", sentence(text));
+        add("clue", i18n::tr("Clue"), sentence(text));
     }
     if (npcs_.ready() && !room.has("encounter") && chance("npc")) {
         const auto situation = sentence(roll("dungeon.npc.situation", vars, random));
         const auto person = npcs_.generate({}, random);
         std::string text = situation + "\n" + npcs_.name(person);
         const auto summary = npcs_.summary(person);
-        if (!summary.empty()) text += " (" + summary + ")";
+        if (!summary.empty()) text += i18n::tr(" (") + summary + i18n::tr(")");
         const auto role = npcs_.display(person, "role");
-        if (!role.empty()) text += ", " + lower(role.substr(0, 1)) + role.substr(1);
+        if (!role.empty()) text += i18n::tr(", ") + lower(role.substr(0, 1)) + role.substr(1);
         text += ".";
         const auto attitude = npcs_.display(person, "attitude");
         if (!attitude.empty()) text += "\n" + sentence(attitude);
         const auto wants = npcs_.display(person, "wants");
-        if (!wants.empty()) text += "\nWants: " + lower(wants.substr(0, 1)) + sentence(wants).substr(1);
-        add("npc", "NPC", text, npcs_.name(person));
+        if (!wants.empty()) text += i18n::tr("\nWants: ") + lower(wants.substr(0, 1)) + sentence(wants).substr(1);
+        add("npc", i18n::tr("NPC"), text, npcs_.name(person));
     }
 }
 
@@ -897,14 +898,14 @@ std::string Engine::choice_name(const std::string& option_key, const std::string
 
 std::string Engine::name(const Dungeon& dungeon) const {
     const auto name = dungeon.value("name");
-    return name.empty() ? std::string("Unnamed dungeon") : name;
+    return name.empty() ? std::string(i18n::tr("Unnamed dungeon")) : name;
 }
 
 std::string Engine::summary(const Dungeon& dungeon) const {
     std::string text = choice_name("theme", dungeon.pick("theme"));
     for (const auto* key : {"size", "difficulty"}) {
         const auto pick = dungeon.pick(key);
-        if (!pick.empty()) text += ", " + lower(choice_name(key, pick));
+        if (!pick.empty()) text += i18n::tr(", ") + lower(choice_name(key, pick));
     }
     return text;
 }
@@ -921,10 +922,12 @@ std::string Engine::room_summary(const Dungeon& dungeon, int room) const {
     for (const auto& section : r.sections) {
         if (section.key == "feature" || section.key == "way_in" || section.key == "goal") continue;
         std::string part = lower(section.label);
-        if (section.key == "encounter" && !section.note.empty()) part += " (" + section.note + ")";
-        text += (text.empty() ? "" : ", ") + part;
+        if (section.key == "encounter" && !section.note.empty()) {
+            part += i18n::tr(" (") + i18n::tr(capitalise(section.note)) + i18n::tr(")");
+        }
+        text += (text.empty() ? "" : i18n::tr(", ")) + part;
     }
-    if (text.empty()) text = "quiet";
+    if (text.empty()) text = i18n::tr("quiet");
     return capitalise(text);
 }
 
@@ -935,14 +938,14 @@ std::string Engine::room_text(const Dungeon& dungeon, int room) const {
     std::string exits;
     for (const auto* link : dungeon.exits(room)) {
         const int other = link->other(room);
-        exits += "\n" + capitalise(dungeon.direction(room, other)) + ": " + link->text + " to " +
+        exits += "\n" + capitalise(dungeon.direction(room, other)) + i18n::tr(": ") + link->text + i18n::tr(" to ") +
                  std::to_string(other + 1);
-        if (dungeon.rooms[static_cast<std::size_t>(other)].role == RoomRole::Goal) exits += " (goal)";
+        if (dungeon.rooms[static_cast<std::size_t>(other)].role == RoomRole::Goal) exits += i18n::tr(" (goal)");
     }
     if (r.role == RoomRole::Entrance) {
-        exits += "\nOut: the way back to the surface";
+        exits += i18n::tr("\nOut: the way back to the surface");
     }
-    text += "\n\nEXITS" + exits;
+    text += i18n::tr("\n\nEXITS") + exits;
     for (const auto& section : r.sections) {
         text += "\n\n" + upper(section.label.empty() ? section.key : section.label) + "\n" + section.text;
     }
@@ -950,8 +953,8 @@ std::string Engine::room_text(const Dungeon& dungeon, int room) const {
 }
 
 std::string Engine::overview_text(const Dungeon& dungeon) const {
-    std::string text = summary(dungeon) + ", " + lower(choice_name("layout", dungeon.pick("layout"))) + ". " +
-                       std::to_string(dungeon.rooms.size()) + " rooms. Seed " + seed_code(dungeon.seed) + ".";
+    std::string text = summary(dungeon) + i18n::tr(", ") + lower(choice_name("layout", dungeon.pick("layout"))) + ". " +
+                       std::to_string(dungeon.rooms.size()) + i18n::tr(" rooms. Seed ") + seed_code(dungeon.seed) + ".";
     if (ready()) {
         for (const auto& field : generator().fields) {
             if (field.shows_option() || field.hub == "name") continue;
@@ -959,13 +962,13 @@ std::string Engine::overview_text(const Dungeon& dungeon) const {
             if (value.empty()) continue;
             text += "\n\n" + upper(field.label) + "\n" + sentence(value);
             if (const int goal = dungeon.goal(); field.key == "goal" && goal >= 0) {
-                text += " In room " + std::to_string(goal + 1) + ", the " +
+                text += i18n::tr(" In room ") + std::to_string(goal + 1) + i18n::tr(", the ") +
                         lower(dungeon.rooms[static_cast<std::size_t>(goal)].name) + ".";
             }
         }
     }
     if (!dungeon.wandering.empty()) {
-        text += "\n\nWANDERING (d" + std::to_string(dungeon.wandering.size()) + ")";
+        text += i18n::tr("\n\nWANDERING (d") + std::to_string(dungeon.wandering.size()) + i18n::tr(")");
         for (std::size_t i = 0; i < dungeon.wandering.size(); ++i) {
             text += "\n" + std::to_string(i + 1) + ". " + sentence(dungeon.wandering[i]);
         }
@@ -975,24 +978,24 @@ std::string Engine::overview_text(const Dungeon& dungeon) const {
 
 std::string Engine::to_text(const Dungeon& dungeon) const {
     std::string text = overview_text(dungeon);
-    text += "\n\nROOMS";
+    text += i18n::tr("\n\nROOMS");
     for (std::size_t i = 0; i < dungeon.rooms.size(); ++i) {
         const auto& room = dungeon.rooms[i];
         std::string title = std::to_string(i + 1) + ". " + room.name;
-        if (room.role != RoomRole::Normal) title += " (" + std::string(role_suffix(room.role)) + ")";
-        if (room.visited) title += " [visited]";
+        if (room.role != RoomRole::Normal) title += i18n::tr(" (") + std::string(role_suffix(room.role)) + i18n::tr(")");
+        if (room.visited) title += i18n::tr(" [visited]");
         text += "\n\n" + title + "\n" + room.description;
         std::string exits;
         for (const auto* link : dungeon.exits(static_cast<int>(i))) {
             const int other = link->other(static_cast<int>(i));
-            exits += (exits.empty() ? "" : "; ") + dungeon.direction(static_cast<int>(i), other) + " to " +
-                     std::to_string(other + 1) + " (" + link->text + ")";
+            exits += (exits.empty() ? "" : "; ") + dungeon.direction(static_cast<int>(i), other) + i18n::tr(" to ") +
+                     std::to_string(other + 1) + i18n::tr(" (") + link->text + i18n::tr(")");
         }
-        if (!exits.empty()) text += "\nExits: " + exits + ".";
+        if (!exits.empty()) text += i18n::tr("\nExits: ") + exits + ".";
         for (const auto& section : room.sections) {
             std::string body = section.text;
             replace_all(body, "\n", " ");
-            text += "\n" + section.label + ": " + body;
+            text += "\n" + section.label + i18n::tr(": ") + body;
         }
     }
     return text;
@@ -1005,14 +1008,14 @@ campaign::Entry Engine::to_entry(const Dungeon& dungeon) const {
     entry.set_field("theme", choice_name("theme", dungeon.pick("theme")));
     entry.set_field("difficulty", choice_name("difficulty", dungeon.pick("difficulty")));
     const auto visited = dungeon.visited_count();
-    entry.set_field("status", visited == 0 ? std::string("Unexplored")
-                                           : std::to_string(visited) + " of " + std::to_string(dungeon.rooms.size()) +
-                                                 " rooms visited");
-    entry.set_field("seed", seed_code(dungeon.seed) + " (" + choice_name("size", dungeon.pick("size")) + ", " +
-                                choice_name("layout", dungeon.pick("layout")) + ")");
+    entry.set_field("status", visited == 0 ? std::string(i18n::tr("Unexplored"))
+                                           : std::to_string(visited) + i18n::tr(" of ") + std::to_string(dungeon.rooms.size()) +
+                                                 i18n::tr(" rooms visited"));
+    entry.set_field("seed", seed_code(dungeon.seed) + i18n::tr(" (") + choice_name("size", dungeon.pick("size")) + i18n::tr(", ") +
+                                choice_name("layout", dungeon.pick("layout")) + i18n::tr(")"));
     std::string tags = "dungeon";
     if (const auto theme = dungeon.pick("theme"); !theme.empty()) {
-        tags += ", " + campaign::slugify(choice_name("theme", theme));
+        tags += i18n::tr(", ") + campaign::slugify(choice_name("theme", theme));
     }
     entry.tags = campaign::parse_tags(tags);
     entry.notes = to_text(dungeon);

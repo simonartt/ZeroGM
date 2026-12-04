@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.bandit_hideout",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: bandit hideout",
-  "category": "Dungeons",
+  "name": "地下城居民：强盗窝",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a gang of highway robbers and their hangers-on",
-    "smugglers who pay the local lord to look away",
-    "a rebel band who rob only the rich (they say)",
-    "cutthroats who split from a larger gang",
-    "a bandit queen and her loyal crew",
-    "deserters turned to robbery"
+    "一伙拦路强盗和跟着他们混的人",
+    "贿赂本地领主睁一只眼闭一只眼的走私贩",
+    "只抢富人的叛党（他们自己这么说）",
+    "从大帮派里分裂出来的杀手",
+    "一位强盗女王和她忠心的手下",
+    "沦为劫匪的逃兵"
   ]
 }

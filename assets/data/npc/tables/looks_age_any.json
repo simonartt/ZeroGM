@@ -2,8 +2,8 @@
   "id": "npc.looks.age.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Age: any",
-  "category": "NPCs",
+  "name": "年龄：不限",
+  "category": "NPC",
   "hidden": true,
   "entries": [
     "{@npc.looks.age.youth}",

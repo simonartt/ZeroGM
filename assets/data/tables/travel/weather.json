@@ -2,54 +2,54 @@
   "id": "tables.travel.weather",
   "type": "roll_table",
   "version": 1,
-  "name": "Weather",
-  "category": "Travel",
-  "description": "Today's weather in a temperate land. Roll 2d6: middling weather is most common.",
+  "name": "天气",
+  "category": "旅行",
+  "description": "温带地区今天的天气。掷2d6：最常出现的是不好不坏的天气。",
   "dice": "2d6",
   "entries": [
     {
       "range": "2",
-      "text": "A violent storm: thunder, hail and wind strong enough to knock people down. Travel is dangerous. Lasts {1d6+2} hours."
+      "text": "一场狂暴的风雨：雷声、冰雹，风大得能把人掀翻。赶路相当危险。持续{1d6+2}小时。"
     },
     {
       "range": "3",
-      "text": "Heavy rain all day. Roads turn to mud and rivers rise."
+      "text": "一整天大雨。道路变成烂泥，河水上涨。"
     },
     {
       "range": "4",
-      "text": "Thick fog until noon, then a cold drizzle."
+      "text": "浓雾一直到正午，随后转为冷飕飕的毛毛雨。"
     },
     {
       "range": "5",
-      "text": "Overcast and windy. Gusts {@tables.helper.direction} carry dust and leaves."
+      "text": "阴天多风。阵风{@tables.helper.direction}刮来，卷着尘土和落叶。"
     },
     {
       "range": "6",
-      "text": "Grey skies with light showers on and off."
+      "text": "天色灰沉，小雨时下时停。"
     },
     {
       "range": "7",
-      "text": "Mild and cloudy. A fine day for travel."
+      "text": "温和多云。适合赶路的好天气。"
     },
     {
       "range": "8",
-      "text": "Clear and fresh, with a light breeze."
+      "text": "清朗爽利，微风轻拂。"
     },
     {
       "range": "9",
-      "text": "Sunny and warm. Water runs low faster than usual."
+      "text": "晴朗温暖。水比平常消耗得更快。"
     },
     {
       "range": "10",
-      "text": "Hot and still. Insects swarm near water and tempers run short."
+      "text": "炎热无风。水边虫群成团，人的脾气也短了。"
     },
     {
       "range": "11",
-      "text": "A beautiful morning that turns into a sudden afternoon thunderstorm."
+      "text": "美好的早晨，下午却骤然变成雷暴。"
     },
     {
       "range": "12",
-      "text": "Strange weather: {a sky tinted green at dawn|warm wind in a cold season|hail from a clear sky|a ring around the sun all day|red rain that stains cloth}."
+      "text": "怪天气：{黎明时天空泛着绿光|寒季里刮起暖风|晴空落下冰雹|太阳整日带着一圈晕|染红布匹的红雨}。"
     }
   ]
 }

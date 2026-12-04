@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.mine",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: mine",
-  "category": "Dungeons",
+  "name": "地下城目标：矿井",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "find out why the miners stopped coming back",
-    "recover the payroll chest lost in the collapse",
-    "reach the trapped miners before their air runs out",
-    "seal the deep shaft for good",
-    "find the vein of rare ore the old records mention",
-    "deliver a deed to the mine's rightful owner"
+    "查明矿工为何不再回来",
+    "找回塌方中丢失的薪饷箱",
+    "在被困矿工的空气耗尽前赶到",
+    "把那条深井永久封死",
+    "找到旧档里提到的那条稀有矿脉",
+    "把地契送到矿井的合法主人手上"
   ]
 }

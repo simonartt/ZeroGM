@@ -2,14 +2,14 @@
   "id": "dungeon.origin.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: any",
-  "category": "Dungeons",
+  "name": "地下城来历：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "nobody knows: it was old when the oldest town was young",
-    "a refuge dug in a time of war",
-    "a prison for something too dangerous to kill",
-    "a treasure vault, built to keep thieves out",
-    "the home of a people who moved away, or died"
+    "无人知晓：最古老的城镇年轻时，它已经老了",
+    "战时挖成的避难所",
+    "关押某个危险到杀不掉之物的牢狱",
+    "为挡贼而建的藏宝库",
+    "一个迁走或死绝的族群的家园"
   ]
 }

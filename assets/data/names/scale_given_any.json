@@ -2,8 +2,8 @@
   "id": "names.scale.given.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Scale given names",
-  "category": "Names",
+  "name": "鳞族名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

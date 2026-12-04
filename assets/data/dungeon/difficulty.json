@@ -2,12 +2,12 @@
   "id": "dungeon.difficulty",
   "type": "option_list",
   "version": 1,
-  "label": "Difficulty",
+  "label": "难度",
   "options": [
     {
       "id": "easy",
-      "name": "Easy",
-      "description": "Few threats, plenty of ways out.",
+      "name": "轻松",
+      "description": "威胁不多，退路很多。",
       "stock": {
         "encounter": 25,
         "hazard": 10,
@@ -31,8 +31,8 @@
     },
     {
       "id": "moderate",
-      "name": "Moderate",
-      "description": "Real danger, but the party should cope.",
+      "name": "适中",
+      "description": "危险是实打实的，但队伍应该应付得来。",
       "stock": {
         "encounter": 35,
         "hazard": 15,
@@ -57,8 +57,8 @@
     },
     {
       "id": "tough",
-      "name": "Tough",
-      "description": "Expect losses without good plans.",
+      "name": "艰难",
+      "description": "没有好计划，就别指望全身而退。",
       "stock": {
         "encounter": 45,
         "hazard": 20,
@@ -83,8 +83,8 @@
     },
     {
       "id": "deadly",
-      "name": "Deadly",
-      "description": "Only the careful or the lucky come back.",
+      "name": "致命",
+      "description": "只有谨慎的人或走运的人能回来。",
       "stock": {
         "encounter": 55,
         "hazard": 25,

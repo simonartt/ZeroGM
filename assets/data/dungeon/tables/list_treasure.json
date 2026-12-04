@@ -2,9 +2,9 @@
   "id": "dungeon.list.treasure",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon treasure",
-  "category": "Dungeons",
-  "description": "Treasure from any difficulty",
+  "name": "地下城财宝",
+  "category": "地下城",
+  "description": "任意难度的财宝",
   "entries": [
     "{@dungeon.treasure.easy}",
     "{@dungeon.treasure.moderate}",

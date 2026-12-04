@@ -2,14 +2,14 @@
   "id": "dungeon.harm.moderate",
   "type": "roll_table",
   "version": 1,
-  "name": "Trap harm: moderate",
-  "category": "Dungeons",
+  "name": "陷阱伤势：中等",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a real wound",
-    "a lot of noise that brings company",
-    "a wound and lost gear",
-    "a poison that saps strength for a day",
-    "separation from the group"
+    "一处实打实的伤",
+    "动静太大，招来了不速之客",
+    "一处伤，还丢了装备",
+    "一种让人一天使不上劲的毒",
+    "与队伍走散"
   ]
 }

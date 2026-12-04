@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.sewer",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: sewer",
-  "category": "Dungeons",
+  "name": "地下城来历：下水道",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "brick sewers built by the old empire under the city",
-    "a cistern network that fed the old town's fountains",
-    "storm drains dug after a great flood",
-    "smugglers' tunnels that joined the sewers by accident",
-    "the cellars of a burned district, now part of the drains",
-    "a reservoir sealed when the river moved"
+    "旧帝国在城下修筑的砖砌下水道",
+    "为旧城喷泉供水的蓄水池网络",
+    "大洪水之后挖掘的排洪道",
+    "意外与下水道连通的走私隧道",
+    "焚毁街区的地窖，如今成了排水系统的一部分",
+    "河流改道后被封死的水库"
   ]
 }

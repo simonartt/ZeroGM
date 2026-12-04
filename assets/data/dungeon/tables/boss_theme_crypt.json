@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.crypt",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: crypt",
-  "category": "Dungeons",
+  "name": "地下城守卫者：墓穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the founder, risen, in mouldering finery",
-    "a bone colossus built from the ossuary walls",
-    "a lich-in-waiting, not yet whole",
-    "a ghoul matriarch and her brood",
-    "a wraith that remembers every name chiselled away"
+    "复生的奠基者，穿着朽烂的华服",
+    "用骨库墙壁拼成的骸骨巨像",
+    "一个候补巫妖，尚未完整",
+    "食尸鬼女族长和她的子嗣",
+    "记得每个被凿去名字的怨灵"
   ]
 }

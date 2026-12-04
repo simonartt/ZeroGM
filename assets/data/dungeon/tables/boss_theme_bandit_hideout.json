@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.bandit_hideout",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: bandit hideout",
-  "category": "Dungeons",
+  "name": "地下城守卫者：强盗窝点",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the bandit leader and their most loyal lieutenants",
-    "the bandit queen, who fights with two blades",
-    "a corrupt knight who leads the gang in secret",
-    "the gang's sorcerer, who keeps them in line",
-    "the leader's ogre bodyguard"
+    "强盗头子和他们最忠心的几个头目",
+    "女强盗王，双刀作战",
+    "一个腐败骑士，暗中统领这伙人",
+    "帮伙里的术士，靠他压住众人",
+    "头子的食人魔保镖"
   ]
 }

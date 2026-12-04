@@ -2,15 +2,15 @@
   "id": "dungeon.door.trapped",
   "type": "roll_table",
   "version": 1,
-  "name": "Trapped doors",
-  "category": "Dungeons",
+  "name": "带陷阱的门",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a door with a blade trap in the frame",
-    "a door with a poisoned handle",
-    "a door that drops a stone when opened",
-    "a door rigged to an alarm bell",
-    "a door with a pit in front of it",
-    "a door warded by a fire rune"
+    "门框里藏着刀刃陷阱的门",
+    "门把手上带毒的门",
+    "一开就会落石的门",
+    "一扇连着警铃的门",
+    "门前有陷坑的门",
+    "一扇以火焰符文设防的门"
   ]
 }

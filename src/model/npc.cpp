@@ -3,6 +3,7 @@
  */
 
 #include "npc.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -203,7 +204,7 @@ void register_schema(services::ContentLibrary& library) {
                 const auto* table = v.optional(field, path, "table", JsonKind::NonEmptyString);
                 const auto* option = v.optional(field, path, "option", JsonKind::NonEmptyString);
                 if (!table && !option) {
-                    v.fail(path, "needs a \"table\" to roll on or an \"option\" to show");
+                    v.fail(path, i18n::tr("needs a \"table\" to roll on or an \"option\" to show"));
                 }
                 v.optional(field, path, "hub", JsonKind::NonEmptyString);
                 check_string_list_map(field, path, "when", v);
@@ -216,14 +217,14 @@ std::optional<Generator> load_generator(const services::ContentLibrary& content,
                                         std::vector<ContentIssue>& issues) {
     const auto* file = content.find(id);
     if (!file || file->type != kGeneratorType) {
-        issues.push_back({id, "", "no generator file with this id"});
+        issues.push_back({id, "", i18n::tr("no generator file with this id")});
         return std::nullopt;
     }
     const auto label = file->path.filename().string();
     const auto& root = file->data;
     Generator generator;
     generator.id = file->id;
-    generator.name = root.value("name", std::string("Generator"));
+    generator.name = root.value("name", std::string(i18n::tr("Generator")));
 
     for (std::size_t i = 0; i < root["options"].size(); ++i) {
         const auto& json = root["options"][i];
@@ -237,7 +238,7 @@ std::optional<Generator> load_generator(const services::ContentLibrary& content,
         const auto* list = content.find(option.list);
         if (!list || list->type != "option_list") {
             issues.push_back({label, Validator::join("options", i),
-                              "list \"" + option.list + "\" is not an option_list file"});
+                              i18n::tr("list \"")) + option.list + i18n::tr("\" is not an option_list file")});
             continue;
         }
         for (const auto& item : list->data["options"]) {
@@ -262,12 +263,12 @@ std::optional<Generator> load_generator(const services::ContentLibrary& content,
             option.choices.push_back(std::move(choice));
         }
         if (option.choices.empty()) {
-            issues.push_back({label, Validator::join("options", i), "list \"" + option.list + "\" has no choices"});
+            issues.push_back({label, Validator::join("options", i), i18n::tr("list \"") + option.list + i18n::tr("\" has no choices")});
             continue;
         }
         if (!option.any && !option.fallback.empty() && !option.find(option.fallback)) {
             issues.push_back({label, Validator::join("options", i),
-                              "default \"" + option.fallback + "\" is not a choice in " + option.list});
+                              i18n::tr("default \"") + option.fallback + i18n::tr("\" is not a choice in ") + option.list});
         }
         generator.options.push_back(std::move(option));
     }
@@ -284,14 +285,14 @@ std::optional<Generator> load_generator(const services::ContentLibrary& content,
             field.when = string_list_map(json["when"]);
         }
         if (!field.option.empty() && !generator.option(field.option)) {
-            issues.push_back({label, Validator::join("fields", i), "option \"" + field.option + "\" is not defined"});
+            issues.push_back({label, Validator::join("fields", i), i18n::tr("option \"") + field.option + i18n::tr("\" is not defined")});
             field.option.clear();
             if (field.table.empty()) continue;
         }
         generator.fields.push_back(std::move(field));
     }
     if (generator.fields.empty()) {
-        issues.push_back({label, "fields", "no usable fields"});
+        issues.push_back({label, "fields", i18n::tr("no usable fields")});
         return std::nullopt;
     }
     return generator;
@@ -355,8 +356,8 @@ void Engine::load(const services::ContentLibrary& content, const std::string& ge
     for (const auto& field : generator_->fields) {
         if (!field.table.empty() && !tables_.find(rolltable::any_id(field.table))) {
             issues_.push_back({label, field.key,
-                               "rolls on " + field.table + ", but there is no " + rolltable::any_id(field.table) +
-                                   " table"});
+                               i18n::tr("rolls on ") + field.table + i18n::tr(", but there is no ") + rolltable::any_id(field.table) +
+                                   i18n::tr(" table")});
         }
         std::set<std::string> seen;
         std::set<std::string> vars;
@@ -459,7 +460,7 @@ std::string Engine::roll_field(const Field& field, const rolltable::Vars& picks,
     const auto lookup = tables_.lookup(picks);
     const auto* table = lookup(field.table);
     if (!table) {
-        return "(no table " + rolltable::substitute(field.table, picks) + ")";
+        return i18n::tr("(no table ") + rolltable::substitute(field.table, picks) + i18n::tr(")");
     }
     return capitalise(one_line(rolltable::roll(*table, random, lookup).text));
 }
@@ -603,7 +604,7 @@ std::string Engine::summary(const Npc& npc) const {
         if (!field->shows_option()) continue;
         const auto value = npc.value(field->key);
         if (value.empty()) continue;
-        text += text.empty() ? value : ", " + lower(value);
+        text += text.empty() ? value : i18n::tr(", ") + lower(value);
     }
     return text;
 }
@@ -615,7 +616,7 @@ std::string Engine::to_text(const Npc& npc) const {
         const auto value = npc.value(field->key);
         if (value.empty()) continue;
         if (!text.empty()) text += "\n";
-        text += field->label + ": " + value;
+        text += field->label + i18n::tr(": ") + value;
     }
     return text;
 }
@@ -624,7 +625,7 @@ campaign::Entry Engine::to_entry(const Npc& npc) const {
     campaign::Entry entry;
     entry.type = campaign::EntryType::Npc;
     entry.name = name(npc);
-    if (entry.name.empty()) entry.name = "Unnamed NPC";
+    if (entry.name.empty()) entry.name = i18n::tr("Unnamed NPC");
     std::string notes;
     for (const auto* field : visible_fields(npc)) {
         const auto value = npc.value(field->key);
@@ -632,7 +633,7 @@ campaign::Entry Engine::to_entry(const Npc& npc) const {
         if (!field->hub.empty() && campaign::find_field(campaign::EntryType::Npc, field->hub)) {
             entry.set_field(field->hub, value);
         } else {
-            notes += field->label + ": " + value + "\n";
+            notes += field->label + i18n::tr(": ") + value + "\n";
         }
     }
     entry.notes = trim(notes);
@@ -642,7 +643,7 @@ campaign::Entry Engine::to_entry(const Npc& npc) const {
         const auto it = npc.picks.find(option.key);
         if (it == npc.picks.end()) continue;
         if (const auto* choice = option.find(it->second)) {
-            tags += (tags.empty() ? "" : ", ") + campaign::slugify(choice->name);
+            tags += (tags.empty() ? "" : i18n::tr(", ")) + campaign::slugify(choice->name);
         }
     }
     entry.tags = campaign::parse_tags(tags);

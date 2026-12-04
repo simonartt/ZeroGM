@@ -2,19 +2,19 @@
   "id": "dungeon.creature.theme.wizard_tower",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: wizard tower",
-  "category": "Dungeons",
+  "name": "地下城生物：法师塔",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a brass guardian construct",
-    "{1d4+1} animated books that bite",
-    "a familiar that has outlived its master",
-    "{1d4} escaped experiments",
-    "a summoned imp, bored and spiteful",
-    "a living suit of armour",
-    "{2d4} clay servants carrying on as normal",
-    "a gargoyle that was never stone",
-    "a lost apprentice, half mad",
-    "a will-o'-wisp that eats spells"
+    "一具黄铜守卫构造体",
+    "{1d4+1} 本会咬人的活化书册",
+    "一只活过主人的魔宠",
+    "{1d4} 个逃出来的实验体",
+    "一只被召来、无聊又刻薄的小魔鬼",
+    "一套活着的铠甲",
+    "{2d4} 个照常干活的黏土仆役",
+    "一只从来不是石头的石像鬼",
+    "一个走失的学徒，半疯",
+    "一团吃法术的鬼火"
   ]
 }

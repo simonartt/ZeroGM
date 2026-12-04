@@ -2,14 +2,14 @@
   "id": "dungeon.goal.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: any",
-  "category": "Dungeons",
+  "name": "地下城目标：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "recover a lost heirloom",
-    "rescue someone who went in and never came out",
-    "destroy the source of the trouble",
-    "map it for a patron who will not say why",
-    "find the treasure that the stories talk about"
+    "找回一件失落的传家宝",
+    "救出一个进去就再没出来的人",
+    "摧毁祸乱的根源",
+    "为一位不肯说明缘由的雇主绘出地图",
+    "找到传说里提到的那份宝藏"
   ]
 }

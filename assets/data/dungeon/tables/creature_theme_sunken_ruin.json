@@ -2,18 +2,18 @@
   "id": "dungeon.creature.theme.sunken_ruin",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: sunken ruin",
-  "category": "Dungeons",
+  "name": "地下城生物：沉没遗迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{1d6+2} fish-folk with tridents",
-    "a giant crab",
-    "{2d4} drowned dead",
-    "a swarm of eels",
-    "{1d4} salvagers with harpoons",
-    "a sea witch's servant",
-    "a giant octopus",
-    "a merfolk patrol",
-    "a shark in a flooded hall"
+    "{1d6+2} 名持三叉戟的鱼人",
+    "一只巨蟹",
+    "{2d4} 具溺亡的死者",
+    "一群鳗鱼",
+    "{1d4} 名持鱼叉的打捞者",
+    "海巫的仆从",
+    "一只巨章鱼",
+    "一队人鱼巡逻者",
+    "灌了水的大厅里的一条鲨鱼"
   ]
 }

@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.ruined_keep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: ruined keep",
-  "category": "Dungeons",
+  "name": "地下城目标：废墟要塞",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "recover the old lord's banner for a claimant to the title",
-    "rescue a hostage held in the keep",
-    "find the deed that proves who owns the valley",
-    "drive out the occupiers before they raid the villages",
-    "open the sealed treasury",
-    "learn what really happened on the night the keep fell"
+    "为一位争夺爵位者取回老领主的战旗",
+    "救出被扣在要塞里的人质",
+    "找到能证明山谷归属的地契",
+    "在占领者劫掠村庄之前赶走他们",
+    "打开被封死的宝库",
+    "查明要塞陷落那一夜究竟发生了什么"
   ]
 }

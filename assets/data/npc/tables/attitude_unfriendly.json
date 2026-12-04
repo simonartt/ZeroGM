@@ -2,19 +2,19 @@
   "id": "npc.attitude.unfriendly",
   "type": "roll_table",
   "version": 1,
-  "name": "Attitude: unfriendly",
-  "category": "NPCs",
+  "name": "态度：不友善",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Unfriendly: does not hide their dislike of outsiders",
-    "Unfriendly: charges double, or refuses",
-    "Unfriendly: insults the party's clothes, manners and home town",
-    "Unfriendly: holds a grudge against someone like them",
-    "Unfriendly: tells them nothing true",
-    "Unfriendly: makes them wait, on purpose",
-    "Unfriendly: will report them to someone",
-    "Unfriendly: curt, sour and in a hurry",
-    "Unfriendly: thinks the party bring trouble",
-    "Unfriendly: only talks to the one who seems in charge"
+    "不友善：不掩饰对外乡人的厌恶",
+    "不友善：要么开双倍价，要么不卖",
+    "不友善：把队伍的衣服、礼数和家乡挨个损一遍",
+    "不友善：跟像他们这样的人有过节",
+    "不友善：一句真话都不说",
+    "不友善：故意让他们干等",
+    "不友善：会去把他们的行踪报给别人",
+    "不友善：话短，脸色臭，还急着走",
+    "不友善：觉得队伍就是麻烦的源头",
+    "不友善：只跟看起来主事的那个说话"
   ]
 }

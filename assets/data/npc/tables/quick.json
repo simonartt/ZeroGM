@@ -2,10 +2,10 @@
   "id": "npc.quick",
   "type": "roll_table",
   "version": 1,
-  "name": "Quick NPC",
-  "category": "NPCs",
-  "description": "A whole NPC in one line. The NPC generator (5) does more.",
+  "name": "快速 NPC",
+  "category": "NPC",
+  "description": "一行写成的完整 NPC。NPC 生成器（5）能做得更多。",
   "entries": [
-    "{@names.any} ({@npc.role.any}): {@npc.trait}; wants {@npc.wants.any}."
+    "{@names.any}（{@npc.role.any}）：{@npc.trait}；想要{@npc.wants.any}。"
   ]
 }

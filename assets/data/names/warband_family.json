@@ -2,14 +2,14 @@
   "id": "names.warband.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Warband family names",
-  "category": "Names",
+  "name": "战团姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {
-      "text": "{Skull|Blood|Iron|Ash|Bone|Storm|Black|Red|Broken|Gore|Ember|Grim|Stone|War}{tusk|fang|maw|hide|axe|eye|hand|spear|crag|howl|jaw|back}",
+      "text": "{颅|血|铁|灰|骨|风暴|黑|红|残破|血污|余烬|冷酷|石|战}{獠牙|尖牙|巨口|皮|斧|眼|手|矛|岩崖|嚎|颚|背}",
       "weight": 3
     },
-    "of the {Burnt Hill|Red Jaw|Seven Spears|Howling Gorge|Black Banner|Shattered Shield|Tusk River} {tribe|clan|warband}"
+    "of the {焚丘|红颚|七矛|嚎谷|黑旗|碎盾|獠牙河} {部族|氏族|战团}"
   ]
 }

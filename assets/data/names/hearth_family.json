@@ -2,12 +2,12 @@
   "id": "names.hearth.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Hearthland family names",
-  "category": "Names",
+  "name": "炉乡姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {
-      "text": "{Ash|Barley|Black|Bram|Brook|Cobble|Crow|Elder|Fair|Fern|Green|Hay|Holly|Mill|Moss|Oak|Penny|Thorn|Under|Weather|Wood|Stone|Rush|Apple}{by|croft|field|ford|hill|hurst|lock|more|ridge|ton|wick|wood|well|worth|bury|low|stead|gate}",
+      "text": "{灰|大麦|黑|荆棘|溪|卵石|鸦|接骨木|美|蕨|绿|干草|冬青|磨坊|苔|橡|便士|刺|下|天气|木|石|灯心草|苹果}{旁|围场|田|渡|丘|林|栏|荒|岭|镇|坊|林|泉|沃|冢|低|庄|门}",
       "weight": 4
     },
     {

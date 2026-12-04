@@ -2,12 +2,12 @@
   "id": "names.sylvan.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Sylvan family names",
-  "category": "Names",
+  "name": "森语姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {
-      "text": "{Moon|Star|Leaf|Dawn|Silver|Mist|Willow|Dusk|Song|Wind|Frost|Fern|Ash|River}{whisper|bough|shade|song|brook|glade|light|weave|fall|bloom|dancer}",
+      "text": "{月|星|叶|黎明|银|雾|柳|黄昏|歌|风|霜|蕨|灰烬|河}{语|枝|阴|歌|溪|林间空地|光|织|落|绽|舞者}",
       "weight": 4
     },
     {

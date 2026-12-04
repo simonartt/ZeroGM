@@ -2,18 +2,18 @@
   "id": "dungeon.creature.theme.temple",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: temple",
-  "category": "Dungeons",
+  "name": "地下城生物：神殿",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{1d6+2} cultists at prayer",
-    "a temple guardian statue",
-    "{1d4} zealots who attack without warning",
-    "a holy beast, sacred and dangerous",
-    "{2d4} pilgrims, not quite right",
-    "a fallen priest's shadow",
-    "a winged servant of the god",
-    "{1d4} looters with crowbars",
-    "a choir of the dead"
+    "{1d6+2} 名正在祈祷的邪教徒",
+    "一尊神殿守卫石像",
+    "{1d4} 名不打招呼就动手的狂信者",
+    "一头神圣而危险的圣兽",
+    "{2d4} 名朝圣者，看着不太对劲",
+    "堕落祭司的影子",
+    "神明的有翼仆从",
+    "{1d4} 名持撬棍的抢掠者",
+    "一支亡者唱诗班"
   ]
 }

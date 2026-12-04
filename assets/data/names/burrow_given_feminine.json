@@ -2,12 +2,12 @@
   "id": "names.burrow.given.feminine",
   "type": "roll_table",
   "version": 1,
-  "name": "Burrow feminine given names",
-  "category": "Names",
+  "name": "穴居女性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {
-      "text": "{Amaranth|Bryony|Camomile|Clover|Daisy|Fennel|Hazel|Juniper|Lavender|Marigold|Myrtle|Pansy|Poppy|Primrose|Rosemary|Sorrel|Tansy|Violet|Bluebell|Peony}",
+      "text": "{苋草|泻根|甘菊|三叶草|雏菊|茴香|榛|杜松|薰衣草|金盏花|香桃木|三色堇|罂粟|报春花|迷迭香|酸模|艾菊|紫罗兰|蓝铃花|芍药}",
       "weight": 4
     },
     "{Bel|Cam|Lil|Mar|Pep|Ros|Tan|Wil}{la|ly|bell|dew|sy}"

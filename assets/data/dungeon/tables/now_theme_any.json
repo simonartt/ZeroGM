@@ -2,14 +2,14 @@
   "id": "dungeon.now.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: any",
-  "category": "Dungeons",
+  "name": "地下城居民：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a mix of beasts, scavengers and one very bad neighbour",
-    "rival adventurers who got here first",
-    "a monster and its servants",
-    "outcasts who want to be left alone",
-    "nothing living. Something else"
+    "野兽、拾荒者，外加一个极难缠的邻居",
+    "抢先一步到这里的敌对冒险者",
+    "一只怪物和它的仆从",
+    "只想被人别来打扰的弃民",
+    "没有活物。只有别的东西"
   ]
 }

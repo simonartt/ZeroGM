@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.sunken_ruin",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: sunken ruin",
-  "category": "Dungeons",
+  "name": "地下城来历：沉没遗迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a palace that sank when the land fell into the sea",
-    "a lakeside temple flooded by a dam",
-    "a sea fort taken by the rising tide",
-    "a city district swallowed by a marsh",
-    "an underwater shrine built by a sea people",
-    "a library sealed against the water, now leaking"
+    "陆沉入海时一同沉没的宫殿",
+    "被水坝淹没的湖畔神殿",
+    "被涨潮夺去的海防堡",
+    "被沼泽吞掉的一片城区",
+    "海族在水下建的神龛",
+    "为防水而封闭的书库，如今正在渗漏"
   ]
 }

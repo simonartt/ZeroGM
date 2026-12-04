@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.fungal_deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: fungal deep",
-  "category": "Dungeons",
+  "name": "地下城入口：真菌深窟",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A cave mouth softened by pale growth.",
-    "A cellar where the mushrooms broke through the floor.",
-    "A sinkhole lined with glowing caps.",
-    "A mine shaft furred with mould.",
-    "A hollow under a dead tree's roots."
+    "洞口被苍白的菌毯裹得圆钝。",
+    "一处地窖，蘑菇从地面顶了出来。",
+    "坑壁长满发光菌盖的塌陷坑。",
+    "一口长满霉绒的矿井。",
+    "枯树根下的空洞。"
   ]
 }

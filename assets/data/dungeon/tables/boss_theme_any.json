@@ -2,12 +2,12 @@
   "id": "dungeon.boss.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: any",
-  "category": "Dungeons",
+  "name": "地下城守卫者：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the master of this place and its guards",
-    "a great beast in its lair",
-    "an ancient guardian, finally woken"
+    "这个地方及其守卫的主人",
+    "巢穴中的巨兽",
+    "一位古老的守卫，终于醒来"
   ]
 }

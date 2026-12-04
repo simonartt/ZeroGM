@@ -2,15 +2,15 @@
   "id": "npc.looks.age.young",
   "type": "roll_table",
   "version": 1,
-  "name": "Age: young",
-  "category": "NPCs",
+  "name": "年龄：青年",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "young and quick",
-    "with a bright, open face",
-    "not yet weathered",
-    "with too much energy",
-    "fresh from somewhere else",
-    "young, but with tired eyes"
+    "年轻，手脚麻利",
+    "一张明亮坦率的脸",
+    "还没被风霜磨过",
+    "精力多得没处使",
+    "从别处刚来，一身新鲜气",
+    "年纪轻轻，眼神却累了"
   ]
 }

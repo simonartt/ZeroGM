@@ -2,8 +2,8 @@
   "id": "names.imperial.given.neutral",
   "type": "roll_table",
   "version": 1,
-  "name": "Imperial neutral given names",
-  "category": "Names",
+  "name": "帝国中性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

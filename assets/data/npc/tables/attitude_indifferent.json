@@ -2,19 +2,19 @@
   "id": "npc.attitude.indifferent",
   "type": "roll_table",
   "version": 1,
-  "name": "Attitude: indifferent",
-  "category": "NPCs",
+  "name": "态度：淡漠",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Indifferent: busy, answers in as few words as possible",
-    "Indifferent: polite, but has seen it all before",
-    "Indifferent: only interested if there is money in it",
-    "Indifferent: keeps working while they talk",
-    "Indifferent: distracted by their own troubles",
-    "Indifferent: shrugs a lot",
-    "Indifferent: helps if it costs nothing",
-    "Indifferent: bored, could be won over",
-    "Indifferent: treats the party like any other customer",
-    "Indifferent: waiting for the party to leave"
+    "淡漠：忙，能少说一个字就少说一个字",
+    "淡漠：客气，但什么场面都见过了",
+    "淡漠：有钱可赚才感兴趣",
+    "淡漠：边说话边干手里的活",
+    "淡漠：被自己的烦心事分了神",
+    "淡漠：动不动就耸肩",
+    "淡漠：不费什么成本就顺手帮一下",
+    "淡漠：无聊得很，也许能被说动",
+    "淡漠：把队伍当寻常客人",
+    "淡漠：就等队伍走人"
   ]
 }

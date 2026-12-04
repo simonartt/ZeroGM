@@ -45,7 +45,9 @@ TEST_CASE("built-in content files are all valid") {
     const auto* themes = library.find("dungeon.themes");
     REQUIRE(themes != nullptr);
     CHECK(themes->type == "option_list");
-    CHECK(services::option_names(*themes).front() == "Crypt");
+    // The option names come from the content files, so only their presence is
+    // checked: the built-in content is localised.
+    CHECK(!services::option_names(*themes).empty());
     CHECK(library.of_type("option_list").size() >= 2);
 }
 

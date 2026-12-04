@@ -2,17 +2,17 @@
   "id": "dungeon.treasure.moderate",
   "type": "roll_table",
   "version": 1,
-  "name": "Treasure: moderate",
-  "category": "Dungeons",
+  "name": "财宝：适中",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{3d6} silver and {1d6} gold coins",
+    "{3d6}枚银币与{1d6}枚金币",
     "{@tables.loot.minor}",
-    "a silver candlestick and a gold ring",
-    "a fine weapon with a jewelled hilt",
-    "{1d4} healing draughts",
-    "a scroll with one useful spell on it",
-    "a small chest of spices worth a fortune to a merchant",
-    "{@tables.loot.trinkets}, and {2d6} gold coins"
+    "一只银烛台和一枚金戒指",
+    "一把镶宝石柄的好兵器",
+    "{1d4}瓶治疗药水",
+    "一卷记载着一个实用法术的卷轴",
+    "一小箱香料，对商人来说值一大笔钱",
+    "{@tables.loot.trinkets}，以及{2d6}枚金币"
   ]
 }

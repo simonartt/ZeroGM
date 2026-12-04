@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.cave",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: cave",
-  "category": "Dungeons",
+  "name": "地下城居民：洞穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a clan of cave-dwelling raiders",
-    "a great beast and the smaller things that live off its scraps",
-    "bats in their thousands, and whatever hunts them",
-    "a hermit who has gone strange in the dark",
-    "a lost expedition, starving and suspicious",
-    "eyeless things that came up from below"
+    "一支住在洞穴里的劫掠氏族",
+    "一头巨兽，以及靠它残渣过活的小东西",
+    "成千上万的蝙蝠，以及猎食它们的东西",
+    "在黑暗里变得古怪的隐士",
+    "一支迷路的探险队，饥饿而多疑",
+    "从下面爬上来的无眼之物"
   ]
 }

@@ -9,6 +9,7 @@
 #include "asset_manager.h"
 #include "base_viewmodel.h"
 #include "theme.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <array>
@@ -25,11 +26,11 @@ constexpr int32_t kRowsWidth = 286;
 // Keys that work on every screen, added below each screen's own list.
 const KeyHints& global_rows() {
     static const KeyHints rows = {
-        {"", "Everywhere"},
-        {"HELP (Fn+H)", "Open / close this help"},
-        {"ESC", "Back; from a tool, home"},
-        {"HOLD ESC on home", "Quit ZeroGM"},
-        {"PRTSC (Fn+J)", "Save a screenshot"},
+        {"", i18n::tr("Everywhere")},
+        {i18n::tr("HELP (Fn+H)"), i18n::tr("Open / close this help")},
+        {"ESC", i18n::tr("Back; from a tool, home")},
+        {i18n::tr("HOLD ESC on home"), i18n::tr("Quit ZeroGM")},
+        {"PRTSC (Fn+J)", i18n::tr("Save a screenshot")},
     };
     return rows;
 }
@@ -73,7 +74,7 @@ void HelpPopup::build() {
     lv_obj_add_flag(panel_, LV_OBJ_FLAG_CLICKABLE);
 
     title_ = lv_label_create(panel_);
-    lv_label_set_text(title_, "Keyboard help");
+    lv_label_set_text(title_, i18n::tr("Keyboard help"));
     auto* title_font = assets_.load_standard_font(15);
     lv_obj_set_style_text_font(title_, title_font ? title_font : &lv_font_montserrat_14, 0);
     lv_obj_align(title_, LV_ALIGN_TOP_LEFT, 12, 9);
@@ -247,8 +248,8 @@ void HelpPopup::render_rows() {
     const bool scrolls = total > kVisibleRows;
     if (scrolls) {
         const std::size_t last = std::min(total, first_ + kVisibleRows);
-        const std::string text = "F/X scroll   " + std::to_string(first_ + 1) + "-" + std::to_string(last) +
-                                 " of " + std::to_string(total) + "   ESC close";
+        const std::string text = i18n::tr("F/X scroll   ") + std::to_string(first_ + 1) + "-" + std::to_string(last) +
+                                 i18n::tr(" of ") + std::to_string(total) + i18n::tr("   ESC close");
         lv_label_set_text(footer_, text.c_str());
         lv_obj_remove_flag(scroll_track_, LV_OBJ_FLAG_HIDDEN);
         const int32_t track = kRowHeight * static_cast<int32_t>(kVisibleRows);
@@ -259,7 +260,7 @@ void HelpPopup::render_rows() {
         lv_obj_set_height(scroll_thumb_, thumb);
         lv_obj_set_y(scroll_thumb_, travel * static_cast<int32_t>(first_) / max_first);
     } else {
-        lv_label_set_text(footer_, "ESC close");
+        lv_label_set_text(footer_, i18n::tr("ESC close"));
         lv_obj_add_flag(scroll_track_, LV_OBJ_FLAG_HIDDEN);
     }
     apply_theme();

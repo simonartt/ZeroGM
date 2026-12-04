@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.ruined_keep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: ruined keep",
-  "category": "Dungeons",
+  "name": "地下城入口：废墟要塞",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A gatehouse with a fallen portcullis and a gap beside it.",
-    "A breach in the curtain wall, overgrown with ivy.",
-    "A sally port hidden in a ditch.",
-    "A postern gate, barred from the inside... but rotten.",
-    "A drain outlet under the walls."
+    "一座门楼，铁闸已落，旁边有个缺口。",
+    "城墙上的破口，爬满了常春藤。",
+    "藏在壕沟里的出击门。",
+    "一道后门，从里面闩着……但已经朽了。",
+    "城墙下的排水口。"
   ]
 }

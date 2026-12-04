@@ -2,54 +2,54 @@
   "id": "tables.loot.minor",
   "type": "roll_table",
   "version": 1,
-  "name": "Minor treasure",
-  "category": "Loot",
-  "description": "A small find for a chest, a body or a hidden nook. Roll d20.",
+  "name": "小笔财宝",
+  "category": "战利品",
+  "description": "给箱子、尸体或隐蔽角落准备的小收获。掷d20。",
   "dice": "d20",
   "entries": [
     {
       "range": "1-3",
-      "text": "Nothing of value. Only this: {@tables.loot.trinkets}"
+      "text": "不值钱的东西。只有这个：{@tables.loot.trinkets}"
     },
     {
       "range": "4-6",
-      "text": "{3d6} copper coins in a moth-eaten purse."
+      "text": "{3d6}枚铜币，装在一只虫蛀的钱袋里。"
     },
     {
       "range": "7-9",
-      "text": "{2d6} silver coins. Also: {@tables.loot.trinkets}"
+      "text": "{2d6}枚银币。另外还有：{@tables.loot.trinkets}"
     },
     {
       "range": "10-11",
-      "text": "A good tool or weapon, well made and well kept."
+      "text": "一件好工具或好武器，做工精良，保养得当。"
     },
     {
       "range": "12-13",
-      "text": "{1d6+1} days of preserved food and a full water skin."
+      "text": "{1d6+1}天的干粮和一只装满的水囊。"
     },
     {
       "range": "14-15",
-      "text": "Tucked away: {@tables.helper.valuable}, and {2d6} silver coins."
+      "text": "藏在夹层里的：{@tables.helper.valuable}，还有{2d6}枚银币。"
     },
     {
       "range": "16",
-      "text": "A healing draught or remedy in a stoppered bottle."
+      "text": "一小瓶治疗药水或成药，塞着软木塞。"
     },
     {
       "range": "17",
-      "text": "A fine cloak, boots or gloves, fit for a noble."
+      "text": "一件上好的斗篷、靴子或手套，贵族才穿得起的那种。"
     },
     {
       "range": "18",
-      "text": "{2d6} gold coins in a hidden false bottom."
+      "text": "{2d6}枚金币，藏在暗底格里。"
     },
     {
       "range": "19",
-      "text": "A map or document someone will pay well for."
+      "text": "一张地图或一份文书，有人会出大价钱买。"
     },
     {
       "range": "20",
-      "text": "A small curious item of power. It does one minor, useful thing, once a day."
+      "text": "一件小小的奇物，带着力量。它每天能做一次轻微而有用的奇事。"
     }
   ]
 }

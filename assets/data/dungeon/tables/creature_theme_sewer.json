@@ -2,19 +2,19 @@
   "id": "dungeon.creature.theme.sewer",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: sewer",
-  "category": "Dungeons",
+  "name": "地下城生物：下水道",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{3d6} sewer rats, bolder than they should be",
-    "{1d4+1} thieves who know these tunnels",
-    "a giant crocodile in the deep channel",
-    "a mass of living sludge",
-    "{1d6} rat-folk scavengers",
-    "{2d4} cultists in stained robes",
-    "a swarm of biting flies",
-    "an outcast who knows a secret",
-    "a giant leech the size of a dog",
-    "{1d4} watch officers on the hunt"
+    "{3d6} 只胆大得离谱的下水道鼠",
+    "{1d4+1} 名熟悉这些隧道的盗贼",
+    "深渠里的一条巨鳄",
+    "一坨活着的污泥",
+    "{1d6} 个鼠人拾荒者",
+    "{2d4} 名身着污渍法袍的邪教徒",
+    "一群咬人的苍蝇",
+    "一个知道秘密的弃民",
+    "一条狗那么大的巨蛭",
+    "{1d4} 名正在搜捕的巡夜官"
   ]
 }

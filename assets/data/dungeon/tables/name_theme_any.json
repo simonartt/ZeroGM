@@ -2,12 +2,12 @@
   "id": "dungeon.name.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: any",
-  "category": "Dungeons",
+  "name": "地下城名：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The {Old|Lost|Forgotten|Deep|Black|Silent} {Halls|Vaults|Depths|Warren|Delve} of {@dungeon.founder}",
-    "{@dungeon.founder}'s {Hole|Folly|Delve|Vault}",
-    "The {Under|Hollow|Hidden} {Place|Way|Halls}"
+    "{@dungeon.founder}的{旧日|失落|被遗忘|深邃|漆黑|寂静}{厅堂|宝库|深渊|巢穴|坑道}",
+    "{@dungeon.founder}的{洞穴|愚行|坑道|宝库}",
+    "{地下|空寂|隐秘}{之地|通道|厅堂}"
   ]
 }

@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.sewer",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: sewer",
-  "category": "Dungeons",
+  "name": "地下城危险：下水道",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a sudden surge of water from a storm above",
-    "bad gas that a naked flame will ignite",
-    "slick algae on the walkways",
-    "filth that festers in any wound",
+    "地面暴雨灌下来的急流",
+    "见明火就着的浊气",
+    "走道上滑腻的藻",
+    "沾上任何伤口都会溃烂的污秽",
     "{@dungeon.hazard.common}"
   ]
 }

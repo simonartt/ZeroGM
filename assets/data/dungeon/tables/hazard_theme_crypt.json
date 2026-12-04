@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.crypt",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: crypt",
-  "category": "Dungeons",
+  "name": "地下城危险：墓穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the floor is rotten over a burial pit",
-    "grave dust that makes breathing hard",
-    "a heavy coffin lid balanced to fall",
-    "black mould on the walls",
+    "地板朽烂，下面是葬坑",
+    "让人难以呼吸的墓尘",
+    "悬着随时会砸下的沉重棺盖",
+    "墙上的黑霉",
     "{@dungeon.hazard.common}"
   ]
 }

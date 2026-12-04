@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.mine",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: mine",
-  "category": "Dungeons",
+  "name": "地下城守卫者：矿井",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the thing the miners dug up, finally awake",
-    "the kobold king in his armour of mining helmets",
-    "a rock wyrm in the deepest gallery",
-    "the mine owner's ghost, still counting his gold",
-    "the outlaw chief and her prize gunpowder"
+    "矿工们挖出的那个东西，终于醒了",
+    "狗头人国王，铠甲由矿工盔拼成",
+    "最深矿道里的石龙",
+    "矿主的鬼魂，还在数他的金子",
+    "亡命徒头目和她珍爱的火药"
   ]
 }

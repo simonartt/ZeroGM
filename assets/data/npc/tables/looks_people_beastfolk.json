@@ -2,19 +2,19 @@
   "id": "npc.looks.people.beastfolk",
   "type": "roll_table",
   "version": 1,
-  "name": "People: beastfolk",
-  "category": "NPCs",
+  "name": "族类：兽人",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "The head of a {fox|hare|badger|stag|boar|owl|wolf|ram}",
-    "Fur the colour of autumn leaves",
-    "Antlers hung with charms",
-    "A tail that gives away every mood",
-    "A muzzle grey with age",
-    "Bright, round animal eyes",
-    "Feathers instead of hair",
-    "Striped fur and long whiskers",
-    "Hooves that clatter on stone",
-    "Ears that turn toward every sound"
+    "一颗{狐狸|野兔|獾|公鹿|野猪|猫头鹰|狼|公羊}的头",
+    "秋叶色的皮毛",
+    "角上挂满护符",
+    "一条藏不住任何心情的尾巴",
+    "因年岁而泛灰的口鼻",
+    "一双明亮圆润的兽眼",
+    "一头羽毛当作头发",
+    "条纹皮毛，长须",
+    "蹄子踩在石上哒哒响",
+    "耳朵随每个声响转过去"
   ]
 }

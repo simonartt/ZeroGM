@@ -2,19 +2,19 @@
   "id": "npc.looks.people.gnome",
   "type": "roll_table",
   "version": 1,
-  "name": "People: gnome",
-  "category": "NPCs",
+  "name": "族类：侏儒",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Enormous, expressive eyebrows",
-    "Goggles pushed up on the forehead",
-    "A nose that dominates the face",
-    "Smells of oil and burnt hair",
-    "Hair standing straight up",
-    "Eyes magnified by thick spectacles",
-    "Tiny, very precise hands",
-    "Tools hanging from every pocket",
-    "A beard tied in a bow",
-    "Bounces on their toes while talking"
+    "一对大得惊人的眉毛",
+    "护目镜推在额头上",
+    "一只占了半张脸的鼻子",
+    "身上有油和焦头发的味",
+    "头发笔直竖起",
+    "眼睛被厚镜片放大",
+    "一双极小极精确的手",
+    "每个口袋都挂着工具",
+    "扎成蝴蝶结的胡子",
+    "说话时脚尖一颠一颠"
   ]
 }

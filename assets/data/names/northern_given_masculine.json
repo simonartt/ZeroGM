@@ -2,8 +2,8 @@
   "id": "names.northern.given.masculine",
   "type": "roll_table",
   "version": 1,
-  "name": "Northern masculine given names",
-  "category": "Names",
+  "name": "北方男性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

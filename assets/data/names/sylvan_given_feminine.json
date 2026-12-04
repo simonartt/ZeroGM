@@ -2,8 +2,8 @@
   "id": "names.sylvan.given.feminine",
   "type": "roll_table",
   "version": 1,
-  "name": "Sylvan feminine given names",
-  "category": "Names",
+  "name": "森语女性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

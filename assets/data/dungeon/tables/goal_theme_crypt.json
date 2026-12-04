@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.crypt",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: crypt",
-  "category": "Dungeons",
+  "name": "地下城目标：墓穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "recover a signet ring from the founder's hands",
-    "lay a wronged spirit to rest by finding its stolen name-plate",
-    "stop the ritual that keeps raising the dead",
-    "return a corpse that was taken from a family grave",
-    "find the will hidden in the founder's sarcophagus",
-    "close the cracked seal before the deep tombs empty"
+    "从奠基者手中取回一枚印章戒指",
+    "找回被偷走的铭牌，让含冤的魂灵安息",
+    "中止那个不断唤起死者的仪式",
+    "归还一具从家族墓中盗走的尸体",
+    "找到藏在奠基者石棺里的遗嘱",
+    "在深处墓室清空之前补上裂开的封印"
   ]
 }

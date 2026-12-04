@@ -7,6 +7,7 @@
 #include "asset_manager.h"
 #include "bindings.h"
 #include "theme.h"
+#include "i18n.h"
 
 namespace view::widgets {
 
@@ -89,8 +90,8 @@ void TextPrompt::open(const TextPromptOptions& options, DoneCallback on_done, st
     });
 
     lv_label_set_text(title_, options.title.c_str());
-    lv_label_set_text(hint_, options.multi_line ? "TAB Save    ENTER New line    ESC Cancel"
-                                                : "ENTER Save    ESC Cancel");
+    lv_label_set_text(hint_, options.multi_line ? i18n::tr("TAB Save    ENTER New line    ESC Cancel")
+                                                : i18n::tr("ENTER Save    ESC Cancel"));
     apply_theme();
     lv_obj_move_foreground(core_obj_);
     lv_obj_remove_flag(core_obj_, LV_OBJ_FLAG_HIDDEN);

@@ -3,6 +3,7 @@
  */
 
 #include "dungeon_map.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cmath>
@@ -49,9 +50,9 @@ void DungeonMap::build() {
 
 const char* DungeonMap::zoom_name(int level) {
     switch (level) {
-        case 1: return "Near";
-        case 2: return "Close";
-        default: return "Whole map";
+        case 1: return i18n::tr("Near");
+        case 2: return i18n::tr("Close");
+        default: return i18n::tr("Whole map");
     }
 }
 

@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.mine",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: mine",
-  "category": "Dungeons",
+  "name": "地下城来历：矿坑",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a silver mine that made a town rich, then poor",
-    "a dwarven delving, abandoned in a hurry",
-    "a gem mine worked by prisoners",
-    "an iron mine for a long war",
-    "a prospector's lucky strike, grown into a company mine",
-    "a quarry that kept going down"
+    "让一座镇子先富后穷的银矿",
+    "被匆忙放弃的矮人矿井",
+    "由囚犯开采的宝石矿",
+    "为一场漫长战争而开的铁矿",
+    "勘探者的好运气，后来长成一座公司矿场",
+    "一直往深处挖的采石场"
   ]
 }

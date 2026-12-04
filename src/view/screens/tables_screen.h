@@ -15,6 +15,7 @@
 #include "list_view.h"
 #include "roll_tables.h"
 #include "toast.h"
+#include "i18n.h"
 
 #include <memory>
 #include <string>
@@ -30,7 +31,7 @@ public:
     bool handle_key(uint32_t key, bool long_pressed) override;
     view::KeyHints hints() const override;
     view::KeyHints help() const override;
-    std::string help_badge() const override { return "TABLES"; }
+    std::string help_badge() const override { return tr(i18n::tr("TABLES")); }
 
 private:
     enum class Mode { Categories, Tables, Result, Log, Help };

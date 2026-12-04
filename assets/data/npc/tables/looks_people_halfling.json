@@ -2,19 +2,19 @@
   "id": "npc.looks.people.halfling",
   "type": "roll_table",
   "version": 1,
-  "name": "People: halfling",
-  "category": "NPCs",
+  "name": "族类：半身人",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Curly hair and bare, hairy feet",
-    "Round cheeks and a ready smile",
-    "Always seems to be eating something",
-    "Quick, light fingers",
-    "Shoes, which is unusual for their folk",
-    "Dimpled hands",
-    "A waistcoat with a dozen buttons",
-    "Twinkling, mischievous eyes",
-    "Smells of pipe smoke and baking",
-    "Hair tied with a ribbon from a fair"
+    "卷发，光着一双毛脚",
+    "圆脸和随时的笑意",
+    "好像总在吃点什么",
+    "灵活轻巧的手指",
+    "穿着鞋，这在他们的族里很稀罕",
+    "带酒窝的手",
+    "一件有十来个扣子的马甲",
+    "一双闪着顽皮的眼睛",
+    "身上有烟斗和烤面包的味",
+    "头发用集市买的丝带系着"
   ]
 }

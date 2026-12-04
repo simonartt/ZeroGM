@@ -2,17 +2,17 @@
   "id": "dungeon.room.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon rooms: any",
-  "category": "Dungeons",
+  "name": "地下城房间：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "Chamber: a plain stone room, its purpose forgotten.",
-    "Hall: a long room with pillars down the middle.",
-    "Storeroom: shelves, crates and broken pots.",
-    "Guard post: a table, stools and a view of both doors.",
-    "Shrine: a small altar to a forgotten power.",
-    "Cistern: a pool of still, dark water.",
-    "Living quarters: beds, a hearth and personal things.",
-    "Collapsed room: rubble fills half the space."
+    "石室:一间朴素的石房，用途早已被遗忘",
+    "长厅:中轴一排柱子的长房间",
+    "库房:货架、木箱和破陶罐",
+    "哨位:一张桌子、几张凳子，两扇门都看得见",
+    "神龛:献给一位被遗忘神祇的小祭坛",
+    "蓄水池:一潭静止的暗水",
+    "起居室:床铺、壁炉和私人物件",
+    "坍塌的房间:碎石占去一半空间"
   ]
 }

@@ -2,19 +2,19 @@
   "id": "dungeon.creature.theme.crypt",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: crypt",
-  "category": "Dungeons",
+  "name": "地下城生物：墓穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{2d4} shambling corpses in rotted burial wraps",
-    "a pack of {1d4+2} ghouls",
-    "{1d6+2} skeletons still in rusted armour",
-    "a wailing spirit bound to its bones",
-    "{2d6} grave rats, fat and bold",
-    "{1d4} grave robbers with shovels and lanterns",
-    "a carrion beast that nests in the coffins",
-    "a skeletal hound and its {1d4} restless masters",
-    "a swarm of bone beetles",
-    "a mourner who has not left in years"
+    "{2d4} 具裹着朽烂殓布的蹒跚尸",
+    "一群 {1d4+2} 只食尸鬼",
+    "{1d6+2} 具仍穿着锈甲的骷髅",
+    "一个哀号着、被缚在骸骨上的魂灵",
+    "{2d6} 只肥壮胆大的墓鼠",
+    "{1d4} 名带着铁锹和灯笼的盗墓贼",
+    "一头在棺材里筑巢的腐食兽",
+    "一头骸骨猎犬和它 {1d4} 个不得安宁的主人",
+    "一群骨甲虫",
+    "一个多年不曾离开的守丧者"
   ]
 }

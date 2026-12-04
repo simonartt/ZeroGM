@@ -3,6 +3,7 @@
  */
 
 #include "dice_book.h"
+#include "i18n.h"
 
 #include <algorithm>
 
@@ -115,14 +116,14 @@ services::Json DiceBook::to_json() const {
 DiceBook DiceBook::with_defaults() {
     DiceBook book;
     book.presets_ = {
-        {"Check", "1d20"},
-        {"Advantage", "2d20kh1"},
-        {"Disadvantage", "2d20kl1"},
-        {"Ability scores", "4d6dl1"},
-        {"Fireball", "8d6"},
-        {"Fudge", "4dF"},
-        {"Percentile", "d%"},
-        {"Dice pool", "6d10>=8"},
+        {i18n::tr("Check"), "1d20"},
+        {i18n::tr("Advantage"), "2d20kh1"},
+        {i18n::tr("Disadvantage"), "2d20kl1"},
+        {i18n::tr("Ability scores"), "4d6dl1"},
+        {i18n::tr("Fireball"), "8d6"},
+        {i18n::tr("Fudge"), "4dF"},
+        {i18n::tr("Percentile"), "d%"},
+        {i18n::tr("Dice pool"), "6d10>=8"},
     };
     return book;
 }

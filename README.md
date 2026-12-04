@@ -31,6 +31,11 @@ content in plain JSON files you can extend with your own tables.
 ZeroGM 1.0 is built on the [CardputerZero app template](https://github.com/CardputerZero/Template).
 How it got here, milestone by milestone, is in [ROADMAP.md](ROADMAP.md).
 
+> [!NOTE]
+> 这个分支是**简体中文汉化版**：界面文字、掷骰表 / NPC / 地下城内容、字体回退都已本地化，
+> 设置里可以在中文和英文界面之间切换。汉化怎么做的、怎么改译文、怎么还原成英文版，
+> 见 [i18n/README.md](i18n/README.md)。
+
 ## Features
 
 - **Dice roller**: any formula (`4d6kh3`, `3d6!`, `6d10>=8`, `4dF`...), quick keys for

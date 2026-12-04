@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.temple",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: temple",
-  "category": "Dungeons",
+  "name": "地下城目标：神殿",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "recover a holy relic for its rightful church",
-    "stop the cult's ceremony on the next new moon",
-    "ask the oracle one question",
-    "find a cure written in the temple's records",
-    "cleanse the desecrated altar",
-    "rescue a pilgrim taken by the cult"
+    "为圣物所属的教会取回圣物",
+    "阻止邪教在下个新月举行的仪式",
+    "向神谕者问一个问题",
+    "从神殿的记载里找出一种疗法",
+    "净化被亵渎的祭坛",
+    "救出被邪教掳走的朝圣者"
   ]
 }

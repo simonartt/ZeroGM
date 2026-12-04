@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.wizard_tower",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: wizard tower",
-  "category": "Dungeons",
+  "name": "地下城目标：法师塔",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "find the spellbook the mage hid before vanishing",
-    "free the creature imprisoned at the top, or make sure it stays there",
-    "stop the experiment that is warping the countryside",
-    "recover an artefact the mage borrowed and never returned",
-    "find out what the mage was watching in the sky",
-    "rescue an apprentice trapped in a frozen moment"
+    "找到法师消失前藏起的法术书",
+    "放出囚在塔顶的造物，或者确保它留在那儿",
+    "中止那个正在扭曲乡野的实验",
+    "取回法师借走不还的器物",
+    "查明法师一直在天上观察什么",
+    "救出一个被困在凝固时刻里的学徒"
   ]
 }

@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.bandit_hideout",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: bandit hideout",
-  "category": "Dungeons",
+  "name": "地下城入口：强盗窝点",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A hidden door behind a woodpile.",
-    "A cave mouth screened by brambles, with a lookout above.",
-    "A trapdoor in the floor of a burned-out inn.",
-    "A boat landing in a sea cave.",
-    "A tunnel from a hollow tree."
+    "柴堆后面的暗门。",
+    "荆棘遮住的洞口，上方设有哨位。",
+    "烧毁客栈地板上的活板门。",
+    "海蚀洞里的泊船处。",
+    "从空树心里钻出来的地道。"
   ]
 }

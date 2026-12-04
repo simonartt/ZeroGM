@@ -2,13 +2,13 @@
   "id": "dungeon.entrance.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: any",
-  "category": "Dungeons",
+  "name": "地下城入口：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A heavy door in a hillside.",
-    "A crack in the earth, newly opened by a storm.",
-    "A stair beneath a ruined building.",
-    "A cave mouth, hidden by bushes."
+    "山坡上一扇沉重的门。",
+    "地面上的一道裂缝，被暴风雨刚撕开。",
+    "废墟底下的一段石阶。",
+    "一个被灌木遮住的洞口。"
   ]
 }

@@ -2,25 +2,25 @@
   "id": "npc.options.gender",
   "type": "option_list",
   "version": 1,
-  "label": "Gender",
+  "label": "性别",
   "options": [
     {
       "id": "feminine",
-      "name": "Female",
+      "name": "女性",
       "weight": 6,
-      "description": "Feminine given names."
+      "description": "女性化的名。"
     },
     {
       "id": "masculine",
-      "name": "Male",
+      "name": "男性",
       "weight": 6,
-      "description": "Masculine given names."
+      "description": "男性化的名。"
     },
     {
       "id": "neutral",
-      "name": "Nonbinary",
+      "name": "非二元",
       "weight": 1,
-      "description": "Given names that fit anyone."
+      "description": "谁用都合适的名。"
     }
   ]
 }

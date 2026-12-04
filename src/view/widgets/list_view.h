@@ -9,6 +9,7 @@
 #pragma once
 
 #include "base_widget.h"
+#include "i18n.h"
 #include "base_viewmodel.h"
 
 #include <functional>
@@ -72,7 +73,7 @@ private:
     std::vector<ListItem> items_;
     std::vector<Row> rows_;
     lv_obj_t* empty_label_{nullptr};
-    std::string empty_text_{"Nothing here yet"};
+    std::string empty_text_{i18n::tr("Nothing here yet")};
     std::size_t selected_{0};
     IndexCallback on_activate_;
     IndexCallback on_selection_changed_;

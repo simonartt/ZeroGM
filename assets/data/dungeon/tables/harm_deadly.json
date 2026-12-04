@@ -2,14 +2,14 @@
   "id": "dungeon.harm.deadly",
   "type": "roll_table",
   "version": 1,
-  "name": "Trap harm: deadly",
-  "category": "Dungeons",
+  "name": "陷阱伤势：致命",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a wound that could kill",
-    "death unless someone acts fast",
-    "a deadly poison",
-    "a fall into darkness",
-    "being crushed, slowly"
+    "一处足以致命的伤",
+    "无人迅速施救就是死",
+    "一种致命的毒",
+    "坠入黑暗",
+    "被慢慢压碎"
   ]
 }

@@ -2,18 +2,18 @@
   "id": "dungeon.creature.theme.ruined_keep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: ruined keep",
-  "category": "Dungeons",
+  "name": "地下城生物：废墟要塞",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{1d6+2} deserters playing at being soldiers",
-    "{2d4} goblin raiders",
-    "a ghostly sentry who demands the password",
-    "{1d4} mercenaries on watch",
-    "a pair of war dogs",
-    "a wyvern nesting in the tower",
-    "{2d6} crows that are too clever",
-    "an ogre the occupiers pay in meat",
-    "{1d4+1} bandit crossbowmen on the walls"
+    "{1d6+2} 名装模作样守城的逃兵",
+    "{2d4} 名地精劫掠者",
+    "一个索要口令的鬼魂哨兵",
+    "{1d4} 名放哨的佣兵",
+    "一对战犬",
+    "一条在塔里筑巢的翼龙",
+    "{2d6} 只聪明过头的乌鸦",
+    "一头占领者用肉雇来的食人魔",
+    "{1d4+1} 名城墙上持弩的强盗"
   ]
 }

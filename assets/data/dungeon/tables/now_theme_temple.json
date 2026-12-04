@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.temple",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: temple",
-  "category": "Dungeons",
+  "name": "地下城居民：神殿",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a new cult that has twisted the old faith",
-    "the last few monks, guarding something",
-    "the god's servants, still waiting for worshippers",
-    "looters stripping the gold from the walls",
-    "a fallen priest and the things that heard their prayers",
-    "pilgrims who have forgotten how to leave"
+    "扭曲了旧信仰的新教团",
+    "最后几名修士，守着某样东西",
+    "神明的仆从，仍在等待信徒",
+    "把墙上金饰剥下来的掠夺者",
+    "堕落的神官，以及听见其祈祷的东西",
+    "忘了怎么离开的朝圣者"
   ]
 }

@@ -2,90 +2,90 @@
   "id": "tables.events.camp",
   "type": "roll_table",
   "version": 1,
-  "name": "Camp and long rest events",
-  "category": "Events",
-  "description": "What happens while the party rests. Roll d20: low is trouble, high is luck.",
+  "name": "扎营与长休事件",
+  "category": "事件",
+  "description": "队伍休息时发生的事。掷d20：点数低是麻烦，点数高是好运。",
   "dice": "d20",
   "entries": [
     {
       "range": "1",
-      "text": "The fire spreads to someone's bedroll during the night. Some gear is scorched or lost."
+      "text": "夜里火蔓延到某人的铺盖。有些装备被烧坏或丢失。"
     },
     {
       "range": "2",
-      "text": "Rain soaks everything. Nobody sleeps well and the food is ruined."
+      "text": "大雨把一切浸透。没人睡好，食物也毁了。"
     },
     {
       "range": "3",
-      "text": "Something gets into the food stores. A day of rations is gone and there are tracks."
+      "text": "有东西进了存粮处。一天的干粮没了，还留下脚印。"
     },
     {
       "range": "4",
-      "text": "A party member has a terrible nightmare and wakes the whole camp screaming."
+      "text": "队伍某人做了可怕的噩梦，尖叫着把整个营地吵醒。"
     },
     {
       "range": "5",
-      "text": "Insects bite all night. Everyone is itchy and short-tempered in the morning."
+      "text": "虫子咬了一整夜。早上人人痒得难受，脾气也差。"
     },
     {
       "range": "6",
-      "text": "The watch hears something circling the camp, but it never comes close."
+      "text": "守夜的人听见有东西绕着营地转，却始终没有靠近。"
     },
     {
       "range": "7",
-      "text": "A cold night. The fire needs constant feeding and the watch is miserable."
+      "text": "一个寒夜。火要不断添柴，守夜的人苦不堪言。"
     },
     {
       "range": "8",
-      "text": "A {@tables.helper.animal} wanders into camp looking for scraps."
+      "text": "一只{@tables.helper.animal}溜进营地找残渣。"
     },
     {
       "range": "9",
-      "text": "Someone's gear has been moved during the night. Nothing is missing. Probably."
+      "text": "有人夜里动过某人的装备。什么也没丢。大概吧。"
     },
     {
       "range": "10",
-      "text": "A quiet night. Nothing happens except the wind."
+      "text": "安静的一夜。除了风，什么也没发生。"
     },
     {
       "range": "11",
-      "text": "A quiet night. The stars are clear and bright."
+      "text": "安静的一夜。星子清亮。"
     },
     {
       "range": "12",
-      "text": "A lone traveller asks to share the fire and tells a story about {@tables.helper.place}."
+      "text": "一位独行的旅人请求借火，讲了关于{@tables.helper.place}的故事。"
     },
     {
       "range": "13",
-      "text": "The watch spots distant campfires. Someone else is travelling the same way."
+      "text": "守夜人望见远处的营火。还有别人走在同一条路上。"
     },
     {
       "range": "14",
-      "text": "A shared meal and old stories bring the party closer."
+      "text": "一顿共食与旧日故事让队伍更亲近。"
     },
     {
       "range": "15",
-      "text": "Someone finds a stream with fresh fish. Breakfast is excellent."
+      "text": "有人找到一条有鲜鱼的溪。早饭极为出色。"
     },
     {
       "range": "16",
-      "text": "A party member dreams of {@tables.helper.place}, and wakes certain something waits there."
+      "text": "队伍某人梦见了{@tables.helper.place}，醒来时确信那里有东西在等。"
     },
     {
       "range": "17",
-      "text": "The watch finds wild herbs that help soothe wounds and aches."
+      "text": "守夜人找到些野草，能缓解伤痛。"
     },
     {
       "range": "18",
-      "text": "A shooting star. Everyone makes a wish."
+      "text": "一颗流星。人人都许了愿。"
     },
     {
       "range": "19",
-      "text": "Everyone sleeps deeply and wakes completely refreshed."
+      "text": "所有人都睡得很沉，醒来精神焕发。"
     },
     {
       "range": "20",
-      "text": "The party finds a hidden cache nearby, left by earlier travellers: {@tables.helper.valuable} and some dry food."
+      "text": "队伍在附近发现一处藏匿点，是先前的旅人留下的：{@tables.helper.valuable}和一些干粮。"
     }
   ]
 }

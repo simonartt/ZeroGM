@@ -2,17 +2,17 @@
   "id": "dungeon.treasure.deadly",
   "type": "roll_table",
   "version": 1,
-  "name": "Treasure: deadly",
-  "category": "Dungeons",
+  "name": "财宝：致命",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a chest of {6d6} gold coins",
-    "a crown set with {1d6} gems",
-    "a weapon of legend, with a name and a temper",
-    "a {staff|wand|rod} that holds a powerful spell",
-    "{1d4} gems, each worth a small house",
-    "an artefact the old owners died to protect",
-    "a book of secrets that several factions will kill for",
-    "a magic {armour|shield|helm} that saved many lives"
+    "一箱{6d6}枚金币",
+    "镶着{1d6}颗宝石的王冠",
+    "一件传世兵器，有名字，也有脾气",
+    "一根藏有强大法术的{法杖|魔杖|权杖}",
+    "{1d4}颗宝石，每颗值一栋小宅",
+    "旧主人为守护它而死的神器",
+    "一本几方势力愿为之杀人的秘录",
+    "一件救过许多性命的魔法{盔甲|盾牌|头盔}"
   ]
 }

@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.temple",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: temple",
-  "category": "Dungeons",
+  "name": "地下城来历：神殿",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a temple to a god that nobody worships any more",
-    "a monastery cut into the mountain",
-    "a pilgrims' shrine built over a holy spring",
-    "a secret sanctuary for a forbidden faith",
-    "a temple built by a conquering empire to its own gods",
-    "a sanctum where oracles once spoke"
+    "祭拜一位再无人信奉的神的神殿",
+    "凿进山体的修道院",
+    "建在圣泉之上的朝圣神龛",
+    "为一种被禁信仰而设的秘密圣所",
+    "征服帝国为本族神祇所建的神殿",
+    "神谕曾在此发话的圣所"
   ]
 }

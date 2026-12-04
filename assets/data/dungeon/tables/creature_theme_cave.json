@@ -2,19 +2,19 @@
   "id": "dungeon.creature.theme.cave",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: cave",
-  "category": "Dungeons",
+  "name": "地下城生物：洞穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a cave bear, hungry after its sleep",
-    "{2d6} giant bats",
-    "{1d6+1} cave raiders with spears",
-    "a pale serpent as long as a cart",
-    "{2d4} eyeless crawlers",
-    "a pack of {1d4+2} cave wolves",
-    "a giant spider and her web",
-    "{1d4} troglodytes guarding their eggs",
-    "a cave troll, half asleep",
-    "a swarm of glowing beetles"
+    "一头刚睡醒、饥肠辘辘的洞穴熊",
+    "{2d6} 只巨蝙蝠",
+    "{1d6+1} 名持矛的洞穴劫掠者",
+    "一条有板车那么长的苍白巨蛇",
+    "{2d4} 只无眼的爬行者",
+    "一群 {1d4+2} 只洞穴狼",
+    "一只巨蜘蛛和她的网",
+    "{1d4} 名守着蛋的穴居人",
+    "一头半睡半醒的洞穴巨魔",
+    "一群发光的甲虫"
   ]
 }

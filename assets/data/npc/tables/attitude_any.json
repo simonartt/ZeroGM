@@ -2,9 +2,9 @@
   "id": "npc.attitude.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Attitudes",
-  "category": "NPCs",
-  "description": "How they treat the party",
+  "name": "态度",
+  "category": "NPC",
+  "description": "他们如何对待队伍",
   "entries": [
     "{@npc.attitude.friendly}",
     "{@npc.attitude.helpful}",

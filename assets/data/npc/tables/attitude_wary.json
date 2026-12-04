@@ -2,19 +2,19 @@
   "id": "npc.attitude.wary",
   "type": "roll_table",
   "version": 1,
-  "name": "Attitude: wary",
-  "category": "NPCs",
+  "name": "态度：戒心",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Wary: keeps one hand near the door",
-    "Wary: answers questions with questions",
-    "Wary: watches the party's weapons, not their faces",
-    "Wary: has been cheated before and says so",
-    "Wary: wants to know who sent them",
-    "Wary: talks only once the doors are shut",
-    "Wary: polite, but gives nothing away",
-    "Wary: tests the party with a small favour first",
-    "Wary: friendly on the surface, counting exits underneath",
-    "Wary: suspects the party are not who they say"
+    "戒心：一只手始终不离门边",
+    "戒心：用问题回答提问",
+    "戒心：盯着队伍的武器，不看脸",
+    "戒心：以前被人骗过，也直说",
+    "戒心：想弄清是谁派他们来的",
+    "戒心：等门关严了才肯开口",
+    "戒心：客气，却什么都不漏",
+    "戒心：先拿一件小事试试队伍",
+    "戒心：脸上热络，心里在数出去的路线",
+    "戒心：怀疑队伍不是他们自称的身份"
   ]
 }

@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.ruined_keep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: ruined keep",
-  "category": "Dungeons",
+  "name": "地下城危险：废墟要塞",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a floor that has burnt through above a cellar",
-    "a wall leaning out over the courtyard",
-    "rotten stairs with gaps",
-    "a well shaft without a cover",
+    "地窖上方烧穿的地板",
+    "朝院内倾斜的危墙",
+    "缺了踏步的朽楼梯",
+    "没有盖的井口",
     "{@dungeon.hazard.common}"
   ]
 }

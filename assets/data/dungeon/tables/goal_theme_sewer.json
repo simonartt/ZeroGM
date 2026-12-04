@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.sewer",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: sewer",
-  "category": "Dungeons",
+  "name": "地下城目标：下水道",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "find out why the wells are being poisoned",
-    "recover a ledger dropped down a drain during a chase",
-    "find the missing sewer workers",
-    "clear the way for a secret route into a noble's cellar",
-    "destroy the nest before the swarm reaches the streets",
-    "catch a fugitive hiding below the city"
+    "查明水井为何接连被下毒",
+    "取回追捕途中掉进下水道的账簿",
+    "找到失踪的下水道工人",
+    "为一条通往贵族酒窖的暗线清出通路",
+    "在虫群上街之前毁掉巢穴",
+    "抓住藏在城下的逃犯"
   ]
 }

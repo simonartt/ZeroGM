@@ -2,15 +2,15 @@
   "id": "names.imperial",
   "type": "roll_table",
   "version": 1,
-  "name": "Imperial names",
-  "category": "Names",
-  "description": "Old-empire names, e.g. Aurelia Corentius, Quintus Velonius",
+  "name": "帝国人名",
+  "category": "人名",
+  "description": "旧帝国的名字，如 Aurelia Corentius、Quintus Velonius",
   "entries": [
     {
       "text": "{@names.imperial.given.$gender} {@names.imperial.family}",
       "weight": 6
     },
     "{@names.imperial.given.$gender}",
-    "{@names.imperial.given.$gender} {@names.imperial.family} {the Younger|the Elder|Secundus|Tertius|Minor}"
+    "{@names.imperial.given.$gender} {@names.imperial.family} {小辈|长辈|次子|三子|幼者}"
   ]
 }

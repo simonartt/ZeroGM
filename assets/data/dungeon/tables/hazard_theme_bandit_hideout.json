@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.bandit_hideout",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: bandit hideout",
-  "category": "Dungeons",
+  "name": "地下城危险：强盗窝点",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a tripwire with bells and a falling net",
-    "a rotten ladder",
-    "lamp oil spilled across the floor",
-    "a tunnel the bandits rigged to collapse",
+    "连着铃铛和落网的绊线",
+    "一架烂梯子",
+    "泼了一地的灯油",
+    "强盗做了手脚、随时会塌的隧道",
     "{@dungeon.hazard.common}"
   ]
 }

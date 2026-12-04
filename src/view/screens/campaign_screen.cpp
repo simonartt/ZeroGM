@@ -14,6 +14,7 @@
 #include "table_tools.h"
 #include "theme.h"
 #include "ui_const.h"
+#include "i18n.h"
 
 #include <algorithm>
 
@@ -36,7 +37,7 @@ constexpr int32_t kTileGap = 5;
 constexpr int32_t kTilesY = 22;
 
 const char* kGuide =
-    "Notes for your campaign, by type: characters, NPCs, locations, factions, dungeons "
+    i18n::tr("Notes for your campaign, by type: characters, NPCs, locations, factions, dungeons "
     "and sessions. ESC goes back one step. Everything is saved as you go.\n"
     "\n"
     "HUB\n"
@@ -86,7 +87,7 @@ const char* kGuide =
     "(the file is kept in campaigns/deleted). E exports the chosen campaign as "
     "Markdown (.md, easy to read and edit on a computer) and JSON (full backup) "
     "into the export folder. I imports .md or .json files from the import folder; "
-    "a file with the id of an existing campaign replaces it after you confirm.";
+    "a file with the id of an existing campaign replaces it after you confirm.");
 
 const lv_font_t* or_default(const lv_font_t* font, const lv_font_t* fallback) {
     return font ? font : fallback;
@@ -362,15 +363,15 @@ void CampaignScreen::set_list(std::vector<ListItem> items, std::vector<Row> rows
 void CampaignScreen::render_hub() {
     show_parts(true, false, false, false, true, false);
     const auto* session = campaign_.running_session();
-    set_header(campaign_.name, session ? session->name + " running" : std::string());
+    set_header(campaign_.name, session ? session->name + i18n::tr(" running") : std::string());
     hub_selected_ = std::min<std::size_t>(top().selected, tiles_.size() - 1);
     const auto& types = model::campaign::all_types();
     for (std::size_t i = 0; i < tiles_.size(); ++i) {
         const auto type = types[i];
         const auto count = campaign_.count(type);
-        std::string text = count == 0 ? "none yet" : std::to_string(count);
+        std::string text = count == 0 ? i18n::tr("none yet") : std::to_string(count);
         if (type == EntryType::Session && session) {
-            text += ", 1 live";
+            text += i18n::tr(", 1 live");
         }
         set_label(tiles_[i].count, text);
     }
@@ -388,14 +389,14 @@ void CampaignScreen::render_list() {
         item.title = entry->name;
         item.subtitle = entry_summary(*entry);
         if (type == EntryType::Session) {
-            item.badge = entry->id == campaign_.active_session ? "LIVE" : entry->field("date");
+            item.badge = entry->id == campaign_.active_session ? i18n::tr("LIVE") : entry->field("date");
         }
         items.push_back(std::move(item));
         rows.push_back({RowKind::Entry, entry->id, 0});
     }
-    set_header(model::campaign::type_plural(type), std::to_string(rows.size()) + " in " + campaign_.name);
+    set_header(model::campaign::type_plural(type), std::to_string(rows.size()) + i18n::tr(" in ") + campaign_.name);
     set_list(std::move(items), std::move(rows),
-             std::string("No ") + model::campaign::type_plural(type) + " yet. Press N to add one.");
+             std::string(i18n::tr("No ")) + model::campaign::type_plural(type) + i18n::tr(" yet. Press N to add one."));
 }
 
 void CampaignScreen::render_entry() {
@@ -408,7 +409,7 @@ void CampaignScreen::render_entry() {
     set_label(card_title_, entry->name);
     std::string badge = model::campaign::type_name(entry->type);
     if (entry->id == campaign_.active_session) {
-        badge = "LIVE";
+        badge = i18n::tr("LIVE");
     }
     set_label(card_badge_, badge);
 
@@ -452,7 +453,7 @@ void CampaignScreen::render_entry() {
     for (const auto& field : model::campaign::fields_for(entry->type)) {
         const auto value = campaign_.field_display(*entry, field);
         if (!value.empty()) {
-            add_pair(field.label, value);
+            add_pair(i18n::tr(field.label), value);
             any_field = true;
         }
     }
@@ -467,7 +468,7 @@ void CampaignScreen::render_entry() {
         for (const auto& tag : entry->tags) {
             tags += (tags.empty() ? "#" : "  #") + tag;
         }
-        add_pair("Tags", tags);
+        add_pair(i18n::tr("Tags"), tags);
         any_field = true;
     }
     if (!entry->notes.empty()) {
@@ -478,24 +479,24 @@ void CampaignScreen::render_entry() {
     }
     if (!entry->log.empty()) {
         add_text(" ", true);
-        add_pair("Log", std::to_string(entry->log.size()) + (entry->log.size() == 1 ? " line" : " lines"));
+        add_pair(i18n::tr("Log"), std::to_string(entry->log.size()) + (entry->log.size() == 1 ? i18n::tr(" line") : i18n::tr(" lines")));
         for (const auto& line : entry->log) {
             add_pair(model::campaign::format_clock(line.time), line.text);
         }
     }
     if (!any_field && entry->notes.empty() && entry->log.empty()) {
-        add_text("Nothing written yet. E fills in the fields, N writes notes.", true);
+        add_text(i18n::tr("Nothing written yet. E fills in the fields, N writes notes."), true);
     }
     lv_obj_scroll_to_y(card_body_, 0, LV_ANIM_OFF);
 
     const auto links = campaign_.links_of(entry->id);
-    std::string footer = links.empty() ? "No links" : std::to_string(links.size()) + (links.size() == 1 ? " link" : " links");
+    std::string footer = links.empty() ? i18n::tr("No links") : std::to_string(links.size()) + (links.size() == 1 ? i18n::tr(" link") : i18n::tr(" links"));
     const auto siblings = campaign_.of_type(entry->type);
     for (std::size_t i = 0; i < siblings.size(); ++i) {
         if (siblings[i] == entry) {
-            footer += "    " + std::to_string(i + 1) + " of " + std::to_string(siblings.size());
+            footer += "    " + std::to_string(i + 1) + i18n::tr(" of ") + std::to_string(siblings.size());
             if (siblings.size() > 1) {
-                footer += "   Z / C prev / next";
+                footer += i18n::tr("   Z / C prev / next");
             }
         }
     }
@@ -509,18 +510,18 @@ void CampaignScreen::render_edit() {
         return;
     }
     show_parts(true, true, false, false, false, false);
-    set_header("Edit " + entry->name, model::campaign::type_name(entry->type));
+    set_header(i18n::tr("Edit ") + entry->name, model::campaign::type_name(entry->type));
     std::vector<ListItem> items;
     std::vector<Row> rows;
 
-    items.push_back({view::ICON_PENCIL, "Name", entry->name, "", false});
+    items.push_back({view::ICON_PENCIL, i18n::tr("Name"), entry->name, "", false});
     rows.push_back({RowKind::Rename, "", 0});
     for (const auto& field : model::campaign::fields_for(entry->type)) {
         const auto value = campaign_.field_display(*entry, field);
         ListItem item;
         item.icon = field.kind == FieldKind::Link ? view::ICON_LINK : view::ICON_PENCIL;
-        item.title = field.label;
-        item.subtitle = value.empty() ? std::string("empty: ") + field.hint : value;
+        item.title = i18n::tr(field.label);
+        item.subtitle = value.empty() ? std::string(i18n::tr("empty: ")) + i18n::tr(field.hint) : value;
         item.dimmed = value.empty();
         items.push_back(std::move(item));
         rows.push_back({RowKind::Field, field.key, 0});
@@ -534,8 +535,8 @@ void CampaignScreen::render_edit() {
     {
         ListItem item;
         item.icon = view::ICON_TAG;
-        item.title = "Tags";
-        item.subtitle = entry->tags.empty() ? "empty: words to find it by, e.g. ally, noble"
+        item.title = i18n::tr("Tags");
+        item.subtitle = entry->tags.empty() ? i18n::tr("empty: words to find it by, e.g. ally, noble")
                                             : model::campaign::join_tags(entry->tags);
         item.dimmed = entry->tags.empty();
         items.push_back(std::move(item));
@@ -544,19 +545,19 @@ void CampaignScreen::render_edit() {
     {
         ListItem item;
         item.icon = view::ICON_NOTEBOOK;
-        item.title = "Notes";
-        item.subtitle = entry->notes.empty() ? "empty: anything else worth remembering" : first_line(entry->notes);
+        item.title = i18n::tr("Notes");
+        item.subtitle = entry->notes.empty() ? i18n::tr("empty: anything else worth remembering") : first_line(entry->notes);
         item.dimmed = entry->notes.empty();
         const auto lines = std::count(entry->notes.begin(), entry->notes.end(), '\n') + 1;
-        item.badge = entry->notes.empty() ? "" : std::to_string(lines) + " ln";
+        item.badge = entry->notes.empty() ? "" : std::to_string(lines) + i18n::tr(" ln");
         items.push_back(std::move(item));
         rows.push_back({RowKind::Notes, "", 0});
     }
     if (entry->type == EntryType::Session) {
         ListItem item;
         item.icon = view::ICON_CHAT_TEXT;
-        item.title = "Log";
-        item.subtitle = entry->log.empty() ? "no lines yet" : entry->log.back().text;
+        item.title = i18n::tr("Log");
+        item.subtitle = entry->log.empty() ? i18n::tr("no lines yet") : entry->log.back().text;
         item.badge = std::to_string(entry->log.size());
         items.push_back(std::move(item));
         rows.push_back({RowKind::LogLines, "", 0});
@@ -565,9 +566,9 @@ void CampaignScreen::render_edit() {
         const auto links = campaign_.links_of(entry->id);
         ListItem item;
         item.icon = view::ICON_LINK;
-        item.title = "Links";
-        item.subtitle = links.empty() ? "none: A adds one on the links screen"
-                                      : std::to_string(links.size()) + " to and from other entries";
+        item.title = i18n::tr("Links");
+        item.subtitle = links.empty() ? i18n::tr("none: A adds one on the links screen")
+                                      : std::to_string(links.size()) + i18n::tr(" to and from other entries");
         item.badge = std::to_string(links.size());
         items.push_back(std::move(item));
         rows.push_back({RowKind::Links, "", 0});
@@ -583,7 +584,7 @@ void CampaignScreen::render_links() {
     }
     show_parts(true, true, false, false, false, false);
     const auto links = campaign_.links_of(entry->id);
-    set_header("Links of " + entry->name, std::to_string(links.size()));
+    set_header(i18n::tr("Links of ") + entry->name, std::to_string(links.size()));
     std::vector<ListItem> items;
     std::vector<Row> rows;
     for (std::size_t i = 0; i < links.size(); ++i) {
@@ -592,24 +593,24 @@ void CampaignScreen::render_links() {
         item.icon = type_icon(link.entry->type);
         item.title = link.entry->name;
         if (link.incoming) {
-            item.subtitle = link.label == "Mentions it" ? "Mentions " + entry->name + " in its notes"
-                                                        : "Has " + entry->name + " as " + link.label;
+            item.subtitle = link.label == "Mentions it" ? i18n::tr("Mentions ") + entry->name + i18n::tr(" in its notes")
+                                                        : i18n::tr("Has ") + entry->name + i18n::tr(" as ") + i18n::tr(link.label);
         } else if (link.label == "Mentioned") {
-            item.subtitle = "Mentioned in the notes";
+            item.subtitle = i18n::tr("Mentioned in the notes");
         } else {
-            item.subtitle = link.label;
+            item.subtitle = i18n::tr(link.label);
         }
-        item.badge = model::campaign::type_name(link.entry->type);
+        item.badge = i18n::tr(model::campaign::type_name(link.entry->type));
         items.push_back(std::move(item));
         rows.push_back({RowKind::Link, link.entry->id, i});
     }
-    set_list(std::move(items), std::move(rows), "No links yet. Press A to link another entry.");
+    set_list(std::move(items), std::move(rows), i18n::tr("No links yet. Press A to link another entry."));
 }
 
 void CampaignScreen::render_search() {
     show_parts(false, true, true, false, false, false);
-    input_->set_label("Search");
-    input_->set_placeholder("words or #tag");
+    input_->set_label(i18n::tr("Search"));
+    input_->set_placeholder(i18n::tr("words or #tag"));
     if (input_->text() != search_query_) {
         input_->set_text(search_query_);
     }
@@ -627,23 +628,23 @@ void CampaignScreen::render_search() {
             recent.resize(20);
         }
         for (const auto* entry : recent) {
-            items.push_back({type_icon(entry->type), entry->name, "Changed " + model::campaign::format_date(entry->updated),
+            items.push_back({type_icon(entry->type), entry->name, i18n::tr("Changed ") + model::campaign::format_date(entry->updated),
                              model::campaign::type_name(entry->type), false});
             rows.push_back({RowKind::Entry, entry->id, 0});
         }
-        set_list(std::move(items), std::move(rows), "Nothing in this campaign yet.");
+        set_list(std::move(items), std::move(rows), i18n::tr("Nothing in this campaign yet."));
         return;
     }
     for (const auto& hit : campaign_.search(search_query_)) {
         ListItem item;
         item.icon = type_icon(hit.entry->type);
         item.title = hit.entry->name;
-        item.subtitle = hit.where == "Name" ? entry_summary(*hit.entry) : hit.where + ": " + hit.snippet;
-        item.badge = model::campaign::type_name(hit.entry->type);
+        item.subtitle = hit.where == "Name" ? entry_summary(*hit.entry) : i18n::tr(hit.where) + i18n::tr(": ") + hit.snippet;
+        item.badge = i18n::tr(model::campaign::type_name(hit.entry->type));
         items.push_back(std::move(item));
         rows.push_back({RowKind::Entry, hit.entry->id, 0});
     }
-    set_list(std::move(items), std::move(rows), "No matches. Try fewer words.");
+    set_list(std::move(items), std::move(rows), i18n::tr("No matches. Try fewer words."));
 }
 
 void CampaignScreen::render_log() {
@@ -651,11 +652,11 @@ void CampaignScreen::render_log() {
     show_parts(false, true, true, false, false, false);
     focus_input(!log_list_focus_);
     if (session) {
-        input_->set_label(session->name.size() <= 11 ? session->name : "Log");
+        input_->set_label(session->name.size() <= 11 ? session->name : i18n::tr("Log"));
     } else {
-        input_->set_label("Session " + std::to_string(campaign_.next_session_number()));
+        input_->set_label(i18n::tr("Session ") + std::to_string(campaign_.next_session_number()));
     }
-    input_->set_placeholder(session ? "type a note, ENTER adds it" : "first note starts the session");
+    input_->set_placeholder(session ? i18n::tr("type a note, ENTER adds it") : i18n::tr("first note starts the session"));
     std::vector<ListItem> items;
     std::vector<Row> rows;
     if (session) {
@@ -667,11 +668,11 @@ void CampaignScreen::render_log() {
     }
     std::string empty;
     if (!session) {
-        empty = "No session running. Type a note and press ENTER to start Session " +
+        empty = i18n::tr("No session running. Type a note and press ENTER to start Session ") +
                 std::to_string(campaign_.next_session_number()) + ".";
     } else {
-        empty = session->id == campaign_.active_session ? "Nothing logged yet. Type a note and press ENTER."
-                                                        : "This session has no log lines.";
+        empty = session->id == campaign_.active_session ? i18n::tr("Nothing logged yet. Type a note and press ENTER.")
+                                                        : i18n::tr("This session has no log lines.");
     }
     set_list(std::move(items), std::move(rows), empty);
     if (!log_list_focus_) {
@@ -683,22 +684,22 @@ void CampaignScreen::render_log() {
 void CampaignScreen::render_campaigns() {
     show_parts(true, true, false, false, false, false);
     const auto all = store_.list();
-    set_header("Campaigns", std::to_string(all.size()));
+    set_header(i18n::tr("Campaigns"), std::to_string(all.size()));
     std::vector<ListItem> items;
     std::vector<Row> rows;
     for (const auto& summary : all) {
         ListItem item;
         item.icon = view::ICON_BOOK;
         item.title = summary.name;
-        item.subtitle = std::to_string(summary.entries) + (summary.entries == 1 ? " entry" : " entries");
+        item.subtitle = std::to_string(summary.entries) + (summary.entries == 1 ? i18n::tr(" entry") : i18n::tr(" entries"));
         if (summary.updated > 0) {
-            item.subtitle += ", changed " + model::campaign::format_date(summary.updated);
+            item.subtitle += i18n::tr(", changed ") + model::campaign::format_date(summary.updated);
         }
-        item.badge = summary.id == campaign_.id ? "OPEN" : "";
+        item.badge = summary.id == campaign_.id ? i18n::tr("OPEN") : "";
         items.push_back(std::move(item));
         rows.push_back({RowKind::Campaign, summary.id, 0});
     }
-    set_list(std::move(items), std::move(rows), "No campaigns. Press N to start one.");
+    set_list(std::move(items), std::move(rows), i18n::tr("No campaigns. Press N to start one."));
     if (stack_.size() >= 2 && top().selected == 0) {
         for (std::size_t i = 0; i < rows_.size(); ++i) {
             if (rows_[i].id == campaign_.id) {
@@ -711,17 +712,17 @@ void CampaignScreen::render_campaigns() {
 void CampaignScreen::render_import() {
     show_parts(true, true, false, false, false, false);
     import_files_ = store_.import_files();
-    set_header("Import a campaign", std::to_string(import_files_.size()) + " files");
+    set_header(i18n::tr("Import a campaign"), std::to_string(import_files_.size()) + i18n::tr(" files"));
     std::vector<ListItem> items;
     std::vector<Row> rows;
     for (std::size_t i = 0; i < import_files_.size(); ++i) {
         const auto& file = import_files_[i];
         const bool json = file.path.extension() == ".json";
-        items.push_back({view::ICON_FILE_TEXT, file.label, json ? "JSON backup" : "Markdown notes", "", false});
+        items.push_back({view::ICON_FILE_TEXT, file.label, json ? i18n::tr("JSON backup") : i18n::tr("Markdown notes"), "", false});
         rows.push_back({RowKind::File, "", i});
     }
     set_list(std::move(items), std::move(rows),
-             "No files. Copy .md or .json files to:\n" + store_.import_folder().string());
+             i18n::tr("No files. Copy .md or .json files to:\n") + store_.import_folder().string());
 }
 
 void CampaignScreen::render_picker() {
@@ -731,7 +732,7 @@ void CampaignScreen::render_picker() {
     }
     show_parts(false, true, true, false, false, false);
     input_->set_label(picker_->title);
-    input_->set_placeholder("type to narrow the list");
+    input_->set_placeholder(i18n::tr("type to narrow the list"));
     if (input_->text() != picker_query_) {
         input_->set_text(picker_query_);
     }
@@ -740,7 +741,7 @@ void CampaignScreen::render_picker() {
     std::vector<Row> rows;
     const auto query = lower_copy(trim_copy(picker_query_));
     if (picker_->allow_clear && query.empty()) {
-        items.push_back({view::ICON_TRASH, "Clear this field", "", "", false});
+        items.push_back({view::ICON_TRASH, i18n::tr("Clear this field"), "", "", false});
         rows.push_back({RowKind::ClearField, "", 0});
     }
     std::vector<const Entry*> matches;
@@ -777,24 +778,24 @@ void CampaignScreen::render_picker() {
         rows.push_back({RowKind::Entry, entry->id, 0});
     }
     if (!query.empty() && !exact && picker_->on_text) {
-        items.push_back({view::ICON_NOTE_PENCIL, "Just write: " + trim_copy(picker_query_),
-                         "no entry yet; links once one has this name", "", false});
+        items.push_back({view::ICON_NOTE_PENCIL, i18n::tr("Just write: ") + trim_copy(picker_query_),
+                         i18n::tr("no entry yet; links once one has this name"), "", false});
         rows.push_back({RowKind::UseText, "", 0});
     }
     if (!query.empty() && !exact && prefer) {
-        items.push_back({view::ICON_PLUS, std::string("New ") + model::campaign::type_name(*prefer) + ": " +
+        items.push_back({view::ICON_PLUS, std::string(i18n::tr("New ")) + model::campaign::type_name(*prefer) + i18n::tr(": ") +
                                               trim_copy(picker_query_), "", "", false});
         rows.push_back({RowKind::NewEntry, "", 0});
     }
     set_list(std::move(items), std::move(rows),
-             query.empty() ? "No entries to link yet." : "Nothing matches. ESC to cancel.");
+             query.empty() ? i18n::tr("No entries to link yet.") : i18n::tr("Nothing matches. ESC to cancel."));
 }
 
 void CampaignScreen::render_help() {
     show_parts(false, false, false, false, false, true);
-    guide_->set_title("Campaign hub");
+    guide_->set_title(i18n::tr("Campaign hub"));
     std::string text = kGuide;
-    text += "\n\nFOLDERS\nExport: " + store_.export_folder().string() + "\nImport: " +
+    text += i18n::tr("\n\nFOLDERS\nExport: ") + store_.export_folder().string() + i18n::tr("\nImport: ") +
             store_.import_folder().string();
     guide_->set_body(text);
 }

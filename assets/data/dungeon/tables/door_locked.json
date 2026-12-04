@@ -2,15 +2,15 @@
   "id": "dungeon.door.locked",
   "type": "roll_table",
   "version": 1,
-  "name": "Locked doors",
-  "category": "Dungeons",
+  "name": "锁着的门",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a locked iron door",
-    "a barred door",
-    "a portcullis, down",
-    "a door with a heavy padlock",
-    "a door sealed with wax and a sigil",
-    "a locked grille"
+    "一扇锁着的铁门",
+    "一扇上了闩的门",
+    "一道落下的铁闸门",
+    "一扇挂着厚挂锁的门",
+    "一扇用蜡和符印封住的门",
+    "一道锁着的铁栅门"
   ]
 }

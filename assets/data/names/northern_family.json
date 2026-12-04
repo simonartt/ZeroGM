@@ -2,12 +2,12 @@
   "id": "names.northern.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Northern family names",
-  "category": "Names",
+  "name": "北方姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {
-      "text": "{Frost|Iron|Raven|Grey|Bear|Wolf|Storm|Ash|Salt|Elk|Ice|Pine|Whale|Rime}{beard|hand|fell|helm|shield|mane|tooth|arm|eye|cloak|heart|born}",
+      "text": "{霜|铁|渡鸦|灰|熊|狼|风暴|灰烬|盐|麋鹿|冰|松|鲸|白霜}{须|手|山|盔|盾|鬃|齿|臂|眼|斗篷|心|裔}",
       "weight": 4
     },
     {

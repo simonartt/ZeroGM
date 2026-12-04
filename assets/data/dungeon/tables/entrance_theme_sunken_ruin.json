@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.sunken_ruin",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: sunken ruin",
-  "category": "Dungeons",
+  "name": "地下城入口：沉没遗迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A tower roof poking out of the water at low tide.",
-    "A flooded stairway from the shore.",
-    "A sea cave leading into the lower halls.",
-    "A broken dome, reached by boat.",
-    "A dry tunnel from a lighthouse cellar."
+    "退潮时探出水面的塔顶。",
+    "从岸边延伸下去的淹水台阶。",
+    "一个通向下方厅堂的海蚀洞。",
+    "一处破开的穹顶，要坐船才能到。",
+    "从灯塔地窖通出的干燥隧道。"
   ]
 }

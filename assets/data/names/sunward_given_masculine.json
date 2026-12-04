@@ -2,8 +2,8 @@
   "id": "names.sunward.given.masculine",
   "type": "roll_table",
   "version": 1,
-  "name": "Sunward masculine given names",
-  "category": "Names",
+  "name": "向阳男性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

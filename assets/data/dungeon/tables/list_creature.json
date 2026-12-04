@@ -2,9 +2,9 @@
   "id": "dungeon.list.creature",
   "type": "roll_table",
   "version": 1,
-  "name": "Inhabitants",
-  "category": "Dungeons",
-  "description": "Who or what is in the room, any theme",
+  "name": "居民",
+  "category": "地下城",
+  "description": "房间里有什么人或什么东西，不限主题",
   "entries": [
     "{@dungeon.creature.theme.crypt}",
     "{@dungeon.creature.theme.cave}",

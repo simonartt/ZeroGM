@@ -2,15 +2,15 @@
   "id": "npc.looks.age.adult",
   "type": "roll_table",
   "version": 1,
-  "name": "Age: adult",
-  "category": "NPCs",
+  "name": "年龄：壮年",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "in the prime of life",
-    "weathered by work",
-    "steady-eyed",
-    "with the first lines around the eyes",
-    "sure of themselves",
-    "with strong, working hands"
+    "正当壮年",
+    "被劳作磨得粗糙",
+    "目光沉稳",
+    "眼角已有细纹",
+    "对自己很有把握",
+    "一双手结实能干"
   ]
 }

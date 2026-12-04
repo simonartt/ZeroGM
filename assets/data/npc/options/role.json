@@ -2,61 +2,61 @@
   "id": "npc.options.role",
   "type": "option_list",
   "version": 1,
-  "label": "Role",
+  "label": "身份",
   "options": [
     {
       "id": "commoner",
-      "name": "Common folk",
+      "name": "平民",
       "weight": 5,
-      "description": "Farmers, labourers, servants, townsfolk."
+      "description": "农夫、苦力、仆役、镇民。"
     },
     {
       "id": "trade",
-      "name": "Trade and craft",
+      "name": "行商与匠人",
       "weight": 4,
-      "description": "Merchants, crafters, shopkeepers, innkeepers."
+      "description": "商人、匠人、店主、旅店老板。"
     },
     {
       "id": "arms",
-      "name": "Guards and soldiers",
+      "name": "卫兵与军人",
       "weight": 3,
-      "description": "Watch, soldiers, sellswords, bodyguards."
+      "description": "巡夜、士兵、雇佣剑士、护卫。"
     },
     {
       "id": "faith",
-      "name": "Faith",
+      "name": "神职",
       "weight": 2,
-      "description": "Priests, monks, pilgrims, keepers of shrines."
+      "description": "祭司、修士、朝圣者、守祠人。"
     },
     {
       "id": "learning",
-      "name": "Learning and lore",
+      "name": "学问与秘术",
       "weight": 2,
-      "description": "Scholars, healers, scribes, practitioners of magic."
+      "description": "学者、医者、抄写员、施法者。"
     },
     {
       "id": "gentry",
-      "name": "Nobles and officials",
+      "name": "贵族与官吏",
       "weight": 2,
-      "description": "Nobility, officials, courtiers and their staff."
+      "description": "贵族、官吏、廷臣及其仆从。"
     },
     {
       "id": "underworld",
-      "name": "Underworld",
+      "name": "地下行当",
       "weight": 3,
-      "description": "Thieves, smugglers, fences, informants."
+      "description": "窃贼、走私客、销赃人、线人。"
     },
     {
       "id": "road",
-      "name": "Road and wild",
+      "name": "路上与荒野",
       "weight": 3,
-      "description": "Travellers, hunters, sailors, guides, hermits."
+      "description": "旅人、猎手、水手、向导、隐士。"
     },
     {
       "id": "performer",
-      "name": "Performers and artists",
+      "name": "艺人与画师",
       "weight": 2,
-      "description": "Minstrels, players, painters, storytellers."
+      "description": "吟游诗人、伶人、画师、说书人。"
     }
   ]
 }

@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.cave",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: cave",
-  "category": "Dungeons",
+  "name": "地下城入口：洞穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A low opening behind a waterfall.",
-    "A crack in a cliff, wide enough to squeeze through sideways.",
-    "A yawning cave mouth littered with gnawed bones.",
-    "A sinkhole in a meadow, with roots to climb down.",
-    "A tunnel that starts as an animal burrow and widens."
+    "瀑布后面一个低矮的开口。",
+    "崖壁上的一道裂缝，侧身刚好挤得过去。",
+    "一个大张的洞口，散落着被啃过的骨头。",
+    "草甸上的落水洞，有树根可以攀下。",
+    "一条从兽穴起头、越走越宽的地道。"
   ]
 }

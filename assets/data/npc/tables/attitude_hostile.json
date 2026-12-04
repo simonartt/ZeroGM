@@ -2,19 +2,19 @@
   "id": "npc.attitude.hostile",
   "type": "roll_table",
   "version": 1,
-  "name": "Attitude: hostile",
-  "category": "NPCs",
+  "name": "态度：敌意",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Hostile: wants the party gone, by force if needed",
-    "Hostile: smiles, and plans to sell them out",
-    "Hostile: blames them for something they did not do",
-    "Hostile: has been paid to stop them",
-    "Hostile: threatens first, talks later",
-    "Hostile: works against them quietly",
-    "Hostile: tries to turn others against them",
-    "Hostile: sees them as rivals",
-    "Hostile: draws a blade if pushed",
-    "Hostile: pretends to help, then leads them astray"
+    "敌意：想让队伍滚蛋，必要时动粗",
+    "敌意：笑脸相迎，心里盘算着出卖他们",
+    "敌意：把没做过的事栽在他们头上",
+    "敌意：收了钱来拦他们",
+    "敌意：先威胁，再说话",
+    "敌意：暗地里跟他们作对",
+    "敌意：想拉别人一起针对他们",
+    "敌意：把他们当对手",
+    "敌意：被逼急了就拔刀",
+    "敌意：假装帮忙，然后带他们走错路"
   ]
 }

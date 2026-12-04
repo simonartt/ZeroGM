@@ -2,10 +2,10 @@
   "id": "names.warren.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Warren family names",
-  "category": "Names",
+  "name": "巢穴姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
-    "{Rat|Mud|Moss|Rust|Mold|Toad|Bone|Sneak|Grub|Lamp|Pot|Coin|Boot|Cheese}{eater|biter|nose|licker|finger|ear|grabber|sniffer|kicker|stealer|chewer}"
+    "{鼠|泥|苔|锈|霉|蟾蜍|骨|潜行|蛆|灯|锅|币|靴|奶酪}{食客|咬者|鼻|舔者|指|耳|抓者|嗅者|踢者|窃者|嚼者}"
   ]
 }

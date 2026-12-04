@@ -2,24 +2,24 @@
   "id": "npc.looks",
   "type": "roll_table",
   "version": 1,
-  "name": "Looks",
-  "category": "NPCs",
-  "description": "What stands out at a glance",
+  "name": "外貌",
+  "category": "NPC",
+  "description": "一眼看去最显眼的地方",
   "entries": [
     {
-      "text": "{@npc.looks.build}, {@npc.looks.age.$age}. {@npc.looks.feature}.",
+      "text": "{@npc.looks.build}，{@npc.looks.age.$age}。{@npc.looks.feature}。",
       "weight": 3
     },
     {
-      "text": "{@npc.looks.build}, {@npc.looks.age.$age}. {@npc.looks.people.$people}.",
+      "text": "{@npc.looks.build}，{@npc.looks.age.$age}。{@npc.looks.people.$people}。",
       "weight": 3
     },
     {
-      "text": "{@npc.looks.people.$people}. {@npc.looks.dress}.",
+      "text": "{@npc.looks.people.$people}。{@npc.looks.dress}。",
       "weight": 2
     },
     {
-      "text": "{@npc.looks.build}. {@npc.looks.feature}. {@npc.looks.dress}.",
+      "text": "{@npc.looks.build}。{@npc.looks.feature}。{@npc.looks.dress}。",
       "weight": 2
     }
   ]

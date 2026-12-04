@@ -10,6 +10,7 @@
 #include "base_screen.h"
 #include "list_view.h"
 #include "tools.h"
+#include "i18n.h"
 
 #include <memory>
 #include <vector>
@@ -23,7 +24,7 @@ public:
     bool handle_key(uint32_t key, bool long_pressed) override;
     view::KeyHints hints() const override;
     view::KeyHints help() const override;
-    std::string help_badge() const override { return "HOME"; }
+    std::string help_badge() const override { return tr(i18n::tr("HOME")); }
 
 private:
     void build_content(lv_obj_t* content) override;

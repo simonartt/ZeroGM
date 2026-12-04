@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.cave",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: cave",
-  "category": "Dungeons",
+  "name": "地下城来历：洞穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a natural cave system carved by an underground river",
-    "a hermit's refuge, later dug deeper by others",
-    "a smugglers' route between the coast and the hills",
-    "a den used by beasts long before any people came",
-    "caves where an old people painted their gods on the walls",
-    "a lava tube from a long-dead volcano"
+    "由地下河冲刷而成的天然洞穴群",
+    "隐士的居所，后来被别人挖得更深",
+    "连接海岸与丘陵的走私路线",
+    "远在人来之前就被野兽占据的巢穴",
+    "一支古老民族把神祇画在岩壁上的洞穴",
+    "早已死去的火山留下的熔岩管"
   ]
 }

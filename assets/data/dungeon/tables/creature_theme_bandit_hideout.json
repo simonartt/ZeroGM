@@ -2,18 +2,18 @@
   "id": "dungeon.creature.theme.bandit_hideout",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: bandit hideout",
-  "category": "Dungeons",
+  "name": "地下城生物：强盗窝点",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{1d6+2} bandits with clubs and knives",
-    "{1d4} archers on watch",
-    "a pair of guard dogs",
-    "{1d4} bandits arguing about shares",
-    "a bandit veteran and {1d4} new recruits",
-    "a trained bear",
-    "{1d4+1} smugglers hauling crates",
-    "a fence with two bodyguards",
-    "a spy who answers to someone else"
+    "{1d6+2} 名持棍带刀的强盗",
+    "{1d4} 名放哨的弓手",
+    "一对护卫犬",
+    "{1d4} 名正在为分赃争吵的强盗",
+    "一名强盗老兵和 {1d4} 名新入伙的",
+    "一头受过训练的熊",
+    "{1d4+1} 名搬箱子的走私贩",
+    "一名赃物贩子和两名保镖",
+    "一个另有主子的探子"
   ]
 }

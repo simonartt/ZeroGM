@@ -3,7 +3,7 @@
   "type": "roll_table",
   "version": 1,
   "name": "NPC situations",
-  "category": "Dungeons",
+  "category": "地下城",
   "hidden": true,
   "entries": [
     "Held prisoner, chained to the wall.",

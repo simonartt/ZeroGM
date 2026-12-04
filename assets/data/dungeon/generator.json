@@ -2,87 +2,87 @@
   "id": "dungeon.generator",
   "type": "generator",
   "version": 1,
-  "name": "Dungeon",
+  "name": "地下城",
   "options": [
     {
       "key": "theme",
-      "label": "Theme",
+      "label": "主题",
       "list": "dungeon.themes",
       "tag": true
     },
     {
       "key": "size",
-      "label": "Size",
+      "label": "大小",
       "list": "dungeon.options.size"
     },
     {
       "key": "difficulty",
-      "label": "Difficulty",
+      "label": "难度",
       "list": "dungeon.difficulty"
     },
     {
       "key": "layout",
-      "label": "Layout",
+      "label": "布局",
       "list": "dungeon.options.layout"
     }
   ],
   "fields": [
     {
       "key": "name",
-      "label": "Name",
+      "label": "名称",
       "table": "dungeon.name.theme.$theme",
       "hub": "name"
     },
     {
       "key": "theme",
-      "label": "Theme",
+      "label": "主题",
       "option": "theme",
       "hub": "theme"
     },
     {
       "key": "difficulty",
-      "label": "Difficulty",
+      "label": "难度",
       "option": "difficulty",
       "hub": "difficulty"
     },
     {
       "key": "size",
-      "label": "Size",
+      "label": "大小",
       "option": "size"
     },
     {
       "key": "layout",
-      "label": "Layout",
+      "label": "布局",
       "option": "layout"
     },
     {
       "key": "origin",
-      "label": "Built as",
+      "label": "最初用途",
       "table": "dungeon.origin.theme.$theme"
     },
     {
       "key": "fate",
-      "label": "What happened",
+      "label": "后来的变故",
       "table": "dungeon.fate"
     },
     {
       "key": "now",
-      "label": "Who is there now",
+      "label": "如今占据者",
       "table": "dungeon.now.theme.$theme"
     },
     {
       "key": "goal",
-      "label": "Goal",
+      "label": "目标",
       "table": "dungeon.goal.theme.$theme"
     },
     {
       "key": "hook",
-      "label": "Hook",
+      "label": "引子",
       "table": "dungeon.hook"
     },
     {
       "key": "rumour",
-      "label": "Rumour",
+      "label": "传闻",
       "table": "dungeon.rumour"
     }
   ]

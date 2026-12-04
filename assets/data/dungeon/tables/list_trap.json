@@ -2,10 +2,10 @@
   "id": "dungeon.list.trap",
   "type": "roll_table",
   "version": 1,
-  "name": "Traps",
-  "category": "Dungeons",
-  "description": "A trap and the sign that gives it away",
+  "name": "陷阱",
+  "category": "地下城",
+  "description": "一个陷阱，以及暴露它的迹象",
   "entries": [
-    "{@dungeon.trap.theme.any} Tell: {@dungeon.trap.tell}."
+    "{@dungeon.trap.theme.any}，迹象：{@dungeon.trap.tell}。"
   ]
 }

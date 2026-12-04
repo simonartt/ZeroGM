@@ -2,9 +2,9 @@
   "id": "names.warband",
   "type": "roll_table",
   "version": 1,
-  "name": "Warband names",
-  "category": "Names",
-  "description": "Harsh orcish-sounding names, e.g. Ghorza Bloodtusk, Thrakmak Ironhowl",
+  "name": "战团人名",
+  "category": "人名",
+  "description": "粗硬的兽人腔名字，如 Ghorza Bloodtusk、Thrakmak Ironhowl",
   "entries": [
     {
       "text": "{@names.warband.given.$gender} {@names.warband.family}",

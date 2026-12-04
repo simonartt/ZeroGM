@@ -2,19 +2,19 @@
   "id": "npc.attitude.friendly",
   "type": "roll_table",
   "version": 1,
-  "name": "Attitude: friendly",
-  "category": "NPCs",
+  "name": "态度：友善",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Friendly: greets strangers like old friends",
-    "Friendly: offers a drink before a question",
-    "Friendly: laughs easily, asks about the party's travels",
-    "Friendly: remembers names and uses them",
-    "Friendly: happy to chat, slow to get to the point",
-    "Friendly: warm, if a little nosy",
-    "Friendly: delighted by anything new",
-    "Friendly: keeps offering food",
-    "Friendly: treats the party as honoured guests",
-    "Friendly: chatty and glad of the company"
+    "友善：把陌生人当老朋友一样招呼",
+    "友善：先递上一杯酒，再问问题",
+    "友善：笑声爽朗，爱打听队伍的旅途",
+    "友善：记得住名字，还爱叫出口",
+    "友善：乐意闲聊，就是半天说不到正题",
+    "友善：热情，只是有点爱打听",
+    "友善：见到什么新鲜事都高兴",
+    "友善：不停地往你手里塞吃的",
+    "友善：把队伍当贵客招待",
+    "友善：话多，也庆幸有人作伴"
   ]
 }

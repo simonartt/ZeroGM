@@ -2,14 +2,14 @@
   "id": "dungeon.harm.easy",
   "type": "roll_table",
   "version": 1,
-  "name": "Trap harm: easy",
-  "category": "Dungeons",
+  "name": "陷阱伤势：轻微",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a nasty fright and a few bruises",
-    "a light wound",
-    "lost time and a loud noise",
-    "a sprained ankle",
-    "dropped gear in a hard-to-reach place"
+    "一场惊魂和几块淤青",
+    "一处轻伤",
+    "耽误了时间，还弄出很大的响动",
+    "扭伤的脚踝",
+    "装备掉到了够不着的地方"
   ]
 }

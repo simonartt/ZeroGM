@@ -8,6 +8,7 @@
 
 #include "asset_manager.h"
 #include "logger.h"
+#include "i18n.h"
 
 #include <fstream>
 #include <system_error>
@@ -102,10 +103,10 @@ void TimerAlerts::check() {
 
     std::string names;
     for (std::size_t i = 0; i < finished.size(); ++i) {
-        names += (i ? ", " : "") + finished[i].name;
+        names += (i ? i18n::tr(", ") : "") + finished[i].name;
     }
     LOG_INFO("timers: time's up: {}", names);
-    toast_->show_highlighted("", names, ": time's up", view::widgets::ToastTone::Warning, kToastMs);
+    toast_->show_highlighted("", names, i18n::tr(": time's up"), view::widgets::ToastTone::Warning, kToastMs);
     if (!tools.muted) {
         if (const auto file = model::table::alarm_sound_file(finished.front().sound); !file.empty()) {
             services_.sound.play(assets_.resolve(file));

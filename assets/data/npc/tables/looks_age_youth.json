@@ -2,15 +2,15 @@
   "id": "npc.looks.age.youth",
   "type": "roll_table",
   "version": 1,
-  "name": "Age: youth",
-  "category": "NPCs",
+  "name": "年龄：少年",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "barely grown",
-    "with a face still unsure of itself",
-    "all elbows and eagerness",
-    "with a voice that cracks",
-    "freckled and sunburnt",
-    "trying to look older than they are"
+    "还没长开",
+    "一张还没认清自己的脸",
+    "手脚都长，热情也长",
+    "声音还在变调",
+    "一脸雀斑，晒得通红",
+    "努力装得比实际年龄大"
   ]
 }

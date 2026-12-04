@@ -2,14 +2,14 @@
   "id": "dungeon.name.theme.crypt",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: crypt",
-  "category": "Dungeons",
+  "name": "地下城名：墓穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The {Silent|Hollow|Weeping|Sealed|Forgotten} {Crypt|Vaults|Tombs|Catacombs} of {@dungeon.founder}",
-    "{Ashen|Grey|Bone|Candle} {Hill|Barrow|Mound} {Crypts|Catacomb}",
-    "The {Long|Low|Deep} {Sleep|Rest|Quiet} of House {@dungeon.family}",
-    "{Saint|Lady|Old} {@dungeon.founder}'s {Ossuary|Charnel|Undercroft}",
-    "The {Thousand|Nameless|Unmourned} {Dead|Graves|Sleepers}"
+    "{@dungeon.founder}的{寂静|空寂|哀泣|封印|被遗忘}{墓室|墓库|坟茔|地下墓道}",
+    "{灰烬|灰白|白骨|烛火}{丘|冢|土岗}{墓室|墓道}",
+    "{@dungeon.family}家族{悠久|低沉|深邃}的{长眠|安息|静默}",
+    "{圣者|夫人|老者}{@dungeon.founder}的{骨库|藏骨堂|地下穹室}",
+    "{千名|无名|无人哀悼}的{死者|坟墓|长眠者}"
   ]
 }

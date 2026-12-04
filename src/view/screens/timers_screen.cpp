@@ -8,6 +8,7 @@
 #include "bindings.h"
 #include "logger.h"
 #include "theme.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -32,7 +33,7 @@ constexpr int32_t kListWidth = 150;
 constexpr int32_t kRowHeight = 21;
 constexpr uint32_t kTickMs = 200;
 
-const char* const kTabNames[3] = {"1 TIMERS", "2 COUNTERS", "3 ROUNDS"};
+const char* const kTabNames[3] = {i18n::tr("1 TIMERS"), i18n::tr("2 COUNTERS"), i18n::tr("3 ROUNDS")};
 
 const lv_font_t* or_default(const lv_font_t* font, const lv_font_t* fallback) {
     return font ? font : fallback;
@@ -59,19 +60,19 @@ void anim_scale_cb(void* obj, int32_t value) {
 
 std::string counter_range(const Counter& c) {
     if (c.min && c.max) {
-        return "of " + std::to_string(*c.max);
+        return i18n::tr("of ") + std::to_string(*c.max);
     }
     if (c.max) {
-        return "max " + std::to_string(*c.max);
+        return i18n::tr("max ") + std::to_string(*c.max);
     }
     if (c.min) {
-        return "min " + std::to_string(*c.min);
+        return i18n::tr("min ") + std::to_string(*c.min);
     }
-    return "no limits";
+    return i18n::tr("no limits");
 }
 
 std::string optional_text(const std::optional<int>& value) {
-    return value ? std::to_string(*value) : std::string("none");
+    return value ? std::to_string(*value) : std::string(i18n::tr("none"));
 }
 
 // Empty means "no limit".
@@ -109,7 +110,7 @@ bool parse_int(const std::string& text, int& out) {
 }
 
 const char* kTimersGuide =
-    "Timers keep running when you leave this screen or close ZeroGM. "
+    i18n::tr("Timers keep running when you leave this screen or close ZeroGM. "
     "When a countdown reaches 0:00 an alarm plays and a message shows on any screen.\n"
     "\n"
     "F / X  -  choose a timer\n"
@@ -128,10 +129,10 @@ const char* kTimersGuide =
     "\n"
     "With ZeroGM closed or another app open, the ZeroGM alarm service still "
     "plays the sound when a countdown ends. The message shows the next time "
-    "you open ZeroGM.";
+    "you open ZeroGM.");
 
 const char* kCountersGuide =
-    "Counters track anything that goes up and down: hit points, torches, "
+    i18n::tr("Counters track anything that goes up and down: hit points, torches, "
     "ammo, rations, spell slots, gold.\n"
     "\n"
     "F / X  -  choose a counter\n"
@@ -144,10 +145,10 @@ const char* kCountersGuide =
     "D  -  duplicate,  BKSP twice  -  delete\n"
     "1 2 3 or TAB  -  Timers, Counters, Rounds\n"
     "\n"
-    "The bar shows how full a counter is when it has both a lowest and a highest value.";
+    "The bar shows how full a counter is when it has both a lowest and a highest value.");
 
 const char* kRoundsGuide =
-    "Track rounds and whose turn it is. The order is sorted by initiative, "
+    i18n::tr("Track rounds and whose turn it is. The order is sorted by initiative, "
     "highest first; ties keep the order they were added in.\n"
     "\n"
     "ENTER, SPACE or C  -  next turn. After the last one a new round starts\n"
@@ -159,7 +160,7 @@ const char* kRoundsGuide =
     "D  -  duplicate (Goblin 2, Goblin 3...)\n"
     "BKSP twice  -  remove\n"
     "R twice  -  back to round 1,  W twice  -  clear the list\n"
-    "1 2 3 or TAB  -  Timers, Counters, Rounds";
+    "1 2 3 or TAB  -  Timers, Counters, Rounds");
 
 } // namespace
 
@@ -450,8 +451,8 @@ void TimersScreen::open_sound_picker(std::optional<std::size_t> timer_index) {
     if (timer_index) {
         const auto* fallback = model::table::find_alarm_sound(t.sound_for(Timer{}));
         Choice choice;
-        choice.title = std::string("Default (") + (fallback ? fallback->label : "Beeps") + ")";
-        choice.subtitle = "Follows S on the Timers tab";
+        choice.title = std::string(i18n::tr("Default (")) + (fallback ? fallback->label : i18n::tr("Beeps")) + i18n::tr(")");
+        choice.subtitle = i18n::tr("Follows S on the Timers tab");
         choice.on_select = [this]() { preview_sound(tools().sound_for(Timer{})); };
         choice.action = [this, timer_index]() {
             if (*timer_index < tools().timers().size()) {
@@ -469,7 +470,7 @@ void TimersScreen::open_sound_picker(std::optional<std::size_t> timer_index) {
         }
         Choice choice;
         choice.title = sound.label;
-        choice.subtitle = id == "none" ? "No sound, only the message" : "Plays when you move here";
+        choice.subtitle = id == "none" ? i18n::tr("No sound, only the message") : i18n::tr("Plays when you move here");
         choice.on_select = [this, id]() { preview_sound(id); };
         choice.action = [this, id, timer_index]() {
             const auto* picked = model::table::find_alarm_sound(id);
@@ -483,13 +484,13 @@ void TimersScreen::open_sound_picker(std::optional<std::size_t> timer_index) {
                 tools().default_sound = id;
                 save();
                 refresh();
-                message(std::string("Default alarm: ") + (picked ? picked->label : id.c_str()));
+                message(std::string(i18n::tr("Default alarm: ")) + (picked ? picked->label : id.c_str()));
             }
         };
         choices.push_back(std::move(choice));
     }
-    const std::string header = timer_index ? "Alarm sound for " + t.timers()[*timer_index].name
-                                           : std::string("Default alarm sound for all timers");
+    const std::string header = timer_index ? i18n::tr("Alarm sound for ") + t.timers()[*timer_index].name
+                                           : std::string(i18n::tr("Default alarm sound for all timers"));
     mode_ = Mode::Main;  // so open_choices does not keep an old selection
     open_choices(header, std::move(choices));
     list_->set_on_selection_changed(nullptr);
@@ -510,11 +511,11 @@ void TimersScreen::open_new_menu() {
                 Choice choice;
                 choice.title = tmpl.label;
                 if (tmpl.kind == TimerKind::Stopwatch) {
-                    choice.subtitle = "Counts up from 0:00";
+                    choice.subtitle = i18n::tr("Counts up from 0:00");
                 } else if (tmpl.duration == 0) {
-                    choice.subtitle = "Type a length and a name";
+                    choice.subtitle = i18n::tr("Type a length and a name");
                 } else {
-                    choice.subtitle = "Counts down from " + model::table::format_duration(tmpl.duration);
+                    choice.subtitle = i18n::tr("Counts down from ") + model::table::format_duration(tmpl.duration);
                 }
                 choice.action = [this, tmpl]() {
                     Timer timer;
@@ -522,18 +523,18 @@ void TimersScreen::open_new_menu() {
                     timer.kind = tmpl.kind;
                     timer.duration = tmpl.duration;
                     if (tmpl.kind == TimerKind::Countdown && tmpl.duration == 0) {
-                        prompt("Length of the countdown", "", "e.g. 10m, 90s, 1:30, 1h", 16,
+                        prompt(i18n::tr("Length of the countdown"), "", i18n::tr("e.g. 10m, 90s, 1:30, 1h"), 16,
                                [this, timer](const std::string& text) mutable {
                                    const auto length = model::table::parse_duration(text);
                                    if (!length) {
-                                       message("Try 10m, 90s, 1:30 or 1h", ToastTone::Error);
+                                       message(i18n::tr("Try 10m, 90s, 1:30 or 1h"), ToastTone::Error);
                                        return;
                                    }
                                    timer.duration = *length;
                                    defer([this, timer]() {
-                                       prompt("Name the timer", "", "e.g. Ritual, Guards return", 32,
+                                       prompt(i18n::tr("Name the timer"), "", i18n::tr("e.g. Ritual, Guards return"), 32,
                                               [this, timer](const std::string& name) mutable {
-                                                  timer.name = name.empty() ? "Timer" : name;
+                                                  timer.name = name.empty() ? i18n::tr("Timer") : name;
                                                   add_timer(timer);
                                               });
                                    });
@@ -544,30 +545,30 @@ void TimersScreen::open_new_menu() {
                 };
                 choices.push_back(std::move(choice));
             }
-            open_choices("New timer: it starts right away", std::move(choices));
+            open_choices(i18n::tr("New timer: it starts right away"), std::move(choices));
             break;
         case Tab::Counters:
             for (const auto& tmpl : model::table::counter_templates()) {
                 Choice choice;
                 choice.title = tmpl.label;
                 const auto& c = tmpl.counter;
-                choice.subtitle = "Starts at " + std::to_string(c.start) + ", " + counter_range(c) +
-                                  (c.step != 1 ? ", step " + std::to_string(c.step) : std::string());
-                const bool ask_max = std::string(tmpl.label) == "Hit points";
-                const bool ask_name = std::string(tmpl.label) == "Custom";
+                choice.subtitle = i18n::tr("Starts at ") + std::to_string(c.start) + i18n::tr(", ") + counter_range(c) +
+                                  (c.step != 1 ? i18n::tr(", step ") + std::to_string(c.step) : std::string());
+                const bool ask_max = std::string(tmpl.label) == i18n::tr("Hit points");
+                const bool ask_name = std::string(tmpl.label) == i18n::tr("Custom");
                 if (ask_max) {
-                    choice.subtitle = "Type the maximum (number or dice)";
+                    choice.subtitle = i18n::tr("Type the maximum (number or dice)");
                 } else if (ask_name) {
-                    choice.subtitle = "Type a name, no limits";
+                    choice.subtitle = i18n::tr("Type a name, no limits");
                 }
                 choice.action = [this, c, ask_max, ask_name]() {
                     if (ask_max) {
-                        prompt("Maximum hit points", "", "e.g. 24, or dice: 3d8+3", 24,
+                        prompt(i18n::tr("Maximum hit points"), "", i18n::tr("e.g. 24, or dice: 3d8+3"), 24,
                                [this, c](const std::string& text) {
                                    std::string error;
                                    const auto value = model::table::roll_number(text, services().random, &error);
                                    if (!value || *value < 1) {
-                                       message(value ? "Must be 1 or more" : error, ToastTone::Error);
+                                       message(value ? i18n::tr("Must be 1 or more") : error, ToastTone::Error);
                                        return;
                                    }
                                    Counter counter = c;
@@ -579,10 +580,10 @@ void TimersScreen::open_new_menu() {
                         return;
                     }
                     if (ask_name) {
-                        prompt("Name the counter", "", "e.g. Arrows, Doom, Spell slots", 32,
+                        prompt(i18n::tr("Name the counter"), "", i18n::tr("e.g. Arrows, Doom, Spell slots"), 32,
                                [this, c](const std::string& text) {
                                    Counter counter = c;
-                                   counter.name = text.empty() ? "Counter" : text;
+                                   counter.name = text.empty() ? i18n::tr("Counter") : text;
                                    add_counter(counter);
                                });
                         return;
@@ -591,7 +592,7 @@ void TimersScreen::open_new_menu() {
                 };
                 choices.push_back(std::move(choice));
             }
-            open_choices("New counter", std::move(choices));
+            open_choices(i18n::tr("New counter"), std::move(choices));
             break;
         case Tab::Rounds:
             add_combatant_flow();
@@ -611,9 +612,9 @@ void TimersScreen::open_edit_menu() {
                 return;
             }
             const auto& timer = t.timers()[index];
-            header = "Edit " + timer.name;
-            choices.push_back({"Name", timer.name, [this, index]() {
-                                   prompt("Rename timer", tools().timers()[index].name, "", 32,
+            header = i18n::tr("Edit ") + timer.name;
+            choices.push_back({i18n::tr("Name"), timer.name, [this, index]() {
+                                   prompt(i18n::tr("Rename timer"), tools().timers()[index].name, "", 32,
                                           [this, index](const std::string& text) {
                                               if (!text.empty() && index < tools().timers().size()) {
                                                   tools().timers()[index].name = text;
@@ -624,14 +625,14 @@ void TimersScreen::open_edit_menu() {
                                }});
             if (timer.is_countdown()) {
                 choices.push_back(
-                    {"Length", model::table::describe_duration(timer.duration) + ", ENTER changes it and resets",
+                    {i18n::tr("Length"), model::table::describe_duration(timer.duration) + i18n::tr(", ENTER changes it and resets"),
                      [this, index]() {
-                         prompt("Length of the countdown",
+                         prompt(i18n::tr("Length of the countdown"),
                                 model::table::format_duration(tools().timers()[index].duration),
-                                "e.g. 10m, 90s, 1:30, 1h", 16, [this, index](const std::string& text) {
+                                i18n::tr("e.g. 10m, 90s, 1:30, 1h"), 16, [this, index](const std::string& text) {
                                     const auto length = model::table::parse_duration(text);
                                     if (!length) {
-                                        message("Try 10m, 90s, 1:30 or 1h", ToastTone::Error);
+                                        message(i18n::tr("Try 10m, 90s, 1:30 or 1h"), ToastTone::Error);
                                     } else if (index < tools().timers().size()) {
                                         auto& timer = tools().timers()[index];
                                         const bool was_running = timer.running();
@@ -646,9 +647,9 @@ void TimersScreen::open_edit_menu() {
                                 });
                      }});
                 const auto* sound = model::table::find_alarm_sound(t.sound_for(timer));
-                choices.push_back({"Alarm sound",
-                                   std::string(sound ? sound->label : "Beeps") +
-                                       (timer.sound.empty() ? " (default)" : ""),
+                choices.push_back({i18n::tr("Alarm sound"),
+                                   std::string(sound ? sound->label : i18n::tr("Beeps")) +
+                                       (timer.sound.empty() ? i18n::tr(" (default)") : ""),
                                    [this, index]() { open_sound_picker(index); }});
             }
             break;
@@ -658,7 +659,7 @@ void TimersScreen::open_edit_menu() {
                 return;
             }
             const auto& c = t.counters()[index];
-            header = "Edit " + c.name;
+            header = i18n::tr("Edit ") + c.name;
             auto field = [this, index](const char* title, const char* hint, std::string text,
                                        std::function<bool(Counter&, const std::string&)> apply) {
                 return [this, index, title, hint, text, apply]() {
@@ -667,15 +668,15 @@ void TimersScreen::open_edit_menu() {
                             if (apply(tools().counters()[index], typed)) {
                                 save();
                             } else {
-                                message("That is not a whole number", ToastTone::Error);
+                                message(i18n::tr("That is not a whole number"), ToastTone::Error);
                             }
                         }
                         open_edit_menu();
                     });
                 };
             };
-            choices.push_back({"Name", c.name, [this, index]() {
-                                   prompt("Rename counter", tools().counters()[index].name, "", 32,
+            choices.push_back({i18n::tr("Name"), c.name, [this, index]() {
+                                   prompt(i18n::tr("Rename counter"), tools().counters()[index].name, "", 32,
                                           [this, index](const std::string& text) {
                                               if (!text.empty() && index < tools().counters().size()) {
                                                   tools().counters()[index].name = text;
@@ -684,32 +685,32 @@ void TimersScreen::open_edit_menu() {
                                               open_edit_menu();
                                           });
                                }});
-            choices.push_back({"Value", std::to_string(c.value),
-                               field("Value", "e.g. 12", std::to_string(c.value),
+            choices.push_back({i18n::tr("Value"), std::to_string(c.value),
+                               field(i18n::tr("Value"), i18n::tr("e.g. 12"), std::to_string(c.value),
                                      [](Counter& counter, const std::string& typed) {
                                          int v = 0;
                                          if (!parse_int(typed, v)) return false;
                                          counter.set(v);
                                          return true;
                                      })});
-            choices.push_back({"Start value", std::to_string(c.start) + ", R resets to it",
-                               field("Start value (R resets to it)", "e.g. 10", std::to_string(c.start),
+            choices.push_back({i18n::tr("Start value"), std::to_string(c.start) + i18n::tr(", R resets to it"),
+                               field(i18n::tr("Start value (R resets to it)"), i18n::tr("e.g. 10"), std::to_string(c.start),
                                      [](Counter& counter, const std::string& typed) {
                                          int v = 0;
                                          if (!parse_int(typed, v)) return false;
                                          counter.start = v;
                                          return true;
                                      })});
-            choices.push_back({"Step", std::to_string(c.step) + ", how much Z / C change it",
-                               field("Step for Z / C", "e.g. 1 or 5", std::to_string(c.step),
+            choices.push_back({i18n::tr("Step"), std::to_string(c.step) + i18n::tr(", how much Z / C change it"),
+                               field(i18n::tr("Step for Z / C"), i18n::tr("e.g. 1 or 5"), std::to_string(c.step),
                                      [](Counter& counter, const std::string& typed) {
                                          int v = 0;
                                          if (!parse_int(typed, v) || v < 1) return false;
                                          counter.step = v;
                                          return true;
                                      })});
-            choices.push_back({"Lowest", optional_text(c.min) + ", empty for none",
-                               field("Lowest value (empty: none)", "e.g. 0", c.min ? std::to_string(*c.min) : "",
+            choices.push_back({i18n::tr("Lowest"), optional_text(c.min) + i18n::tr(", empty for none"),
+                               field(i18n::tr("Lowest value (empty: none)"), i18n::tr("e.g. 0"), c.min ? std::to_string(*c.min) : "",
                                      [](Counter& counter, const std::string& typed) {
                                          std::optional<int> v;
                                          if (!parse_limit(typed, v)) return false;
@@ -718,8 +719,8 @@ void TimersScreen::open_edit_menu() {
                                          counter.set(counter.value);
                                          return true;
                                      })});
-            choices.push_back({"Highest", optional_text(c.max) + ", empty for none",
-                               field("Highest value (empty: none)", "e.g. 20", c.max ? std::to_string(*c.max) : "",
+            choices.push_back({i18n::tr("Highest"), optional_text(c.max) + i18n::tr(", empty for none"),
+                               field(i18n::tr("Highest value (empty: none)"), i18n::tr("e.g. 20"), c.max ? std::to_string(*c.max) : "",
                                      [](Counter& counter, const std::string& typed) {
                                          std::optional<int> v;
                                          if (!parse_limit(typed, v)) return false;
@@ -735,16 +736,16 @@ void TimersScreen::open_edit_menu() {
             if (index >= order.size()) {
                 return;
             }
-            header = "Edit " + order[index].name;
-            choices.push_back({"Name", order[index].name, [this, index]() {
-                                   prompt("Rename", tools().tracker().order()[index].name, "", 32,
+            header = i18n::tr("Edit ") + order[index].name;
+            choices.push_back({i18n::tr("Name"), order[index].name, [this, index]() {
+                                   prompt(i18n::tr("Rename"), tools().tracker().order()[index].name, "", 32,
                                           [this, index](const std::string& text) {
                                               tools().tracker().rename(index, text);
                                               save();
                                               open_edit_menu();
                                           });
                                }});
-            choices.push_back({"Initiative", std::to_string(order[index].initiative),
+            choices.push_back({i18n::tr("Initiative"), std::to_string(order[index].initiative),
                                [this, index]() { set_initiative(index); }});
             break;
         }
@@ -758,15 +759,15 @@ void TimersScreen::open_edit_menu() {
 void TimersScreen::open_help() {
     switch (tab()) {
         case Tab::Timers:
-            guide_->set_title("Timers");
+            guide_->set_title(i18n::tr("Timers"));
             guide_->set_body(kTimersGuide);
             break;
         case Tab::Counters:
-            guide_->set_title("Counters");
+            guide_->set_title(i18n::tr("Counters"));
             guide_->set_body(kCountersGuide);
             break;
         case Tab::Rounds:
-            guide_->set_title("Rounds and initiative");
+            guide_->set_title(i18n::tr("Rounds and initiative"));
             guide_->set_body(kRoundsGuide);
             break;
     }
@@ -823,19 +824,19 @@ void TimersScreen::add_timer(Timer timer) {
     timer.name = unique_timer_name(timer.name);
     timer.start(model::table::wall_clock_now());
     if (!tools().add_timer(timer)) {
-        message("Timer list is full", ToastTone::Warning);
+        message(i18n::tr("Timer list is full"), ToastTone::Warning);
         return;
     }
     tools().timer_selected = tools().timers().size() - 1;
     save();
     refresh();
-    message(timer.name + " started", ToastTone::Success);
+    message(timer.name + i18n::tr(" started"), ToastTone::Success);
 }
 
 void TimersScreen::add_counter(Counter counter) {
     counter.name = unique_counter_name(counter.name);
     if (!tools().add_counter(counter)) {
-        message("Counter list is full", ToastTone::Warning);
+        message(i18n::tr("Counter list is full"), ToastTone::Warning);
         return;
     }
     tools().counter_selected = tools().counters().size() - 1;
@@ -845,15 +846,15 @@ void TimersScreen::add_counter(Counter counter) {
 
 void TimersScreen::add_combatant_flow() {
     if (tools().tracker().order().size() >= model::table::Tracker::kMaxCombatants) {
-        message("The list is full", ToastTone::Warning);
+        message(i18n::tr("The list is full"), ToastTone::Warning);
         return;
     }
-    prompt("Add to the order: name", "", "e.g. Goblin, Aria", 32, [this](const std::string& name) {
+    prompt(i18n::tr("Add to the order: name"), "", i18n::tr("e.g. Goblin, Aria"), 32, [this](const std::string& name) {
         if (name.empty()) {
             return;
         }
         defer([this, name]() {
-            prompt("Initiative for " + name, "", "15, d20+2, empty rolls d20", 24,
+            prompt(i18n::tr("Initiative for ") + name, "", i18n::tr("15, d20+2, empty rolls d20"), 24,
                    [this, name](const std::string& text) { add_combatant(name, text); });
         });
     });
@@ -869,7 +870,7 @@ void TimersScreen::add_combatant(const std::string& name, const std::string& ini
     }
     const auto index = tools().tracker().add({name, *value});
     if (!index) {
-        message("The list is full", ToastTone::Warning);
+        message(i18n::tr("The list is full"), ToastTone::Warning);
         return;
     }
     tools().combatant_selected = *index;
@@ -877,7 +878,7 @@ void TimersScreen::add_combatant(const std::string& name, const std::string& ini
     refresh();
     const bool rolled = model::table::roll_number(text, services().random).has_value() &&
                         text.find_first_of("dD") != std::string::npos;
-    message(name + ": initiative " + std::to_string(*value) + (rolled ? " (" + text + ")" : ""),
+    message(name + i18n::tr(": initiative ") + std::to_string(*value) + (rolled ? i18n::tr(" (") + text + i18n::tr(")") : ""),
             ToastTone::Success);
 }
 
@@ -887,7 +888,7 @@ void TimersScreen::set_initiative(std::size_t index) {
         return;
     }
     const std::string name = order[index].name;
-    prompt("Initiative for " + name, std::to_string(order[index].initiative), "15 or d20+2", 24,
+    prompt(i18n::tr("Initiative for ") + name, std::to_string(order[index].initiative), i18n::tr("15 or d20+2"), 24,
            [this, index](const std::string& text) {
                std::string error;
                const auto value =
@@ -913,7 +914,7 @@ void TimersScreen::set_counter_value() {
         return;
     }
     const auto& c = tools().counters()[index];
-    prompt(c.name + ": now " + std::to_string(c.value), "", "7 sets, +3 / -5 change, -2d6 rolls", 24,
+    prompt(c.name + i18n::tr(": now ") + std::to_string(c.value), "", i18n::tr("7 sets, +3 / -5 change, -2d6 rolls"), 24,
            [this, index](const std::string& text) {
                if (text.empty() || index >= tools().counters().size()) {
                    return;
@@ -931,7 +932,7 @@ void TimersScreen::set_counter_value() {
                if (!entry.detail.empty()) {
                    message(entry.detail + " = " + std::to_string(entry.amount));
                } else if (entry.relative && change != entry.amount) {
-                   message("Stopped at " + std::to_string(counter.value), ToastTone::Warning);
+                   message(i18n::tr("Stopped at ") + std::to_string(counter.value), ToastTone::Warning);
                }
            });
 }
@@ -966,9 +967,9 @@ void TimersScreen::duplicate_selected() {
                     t.combatant_selected = *added;
                     save();
                     refresh();
-                    message("Added " + copy.name);
+                    message(i18n::tr("Added ") + copy.name);
                 } else {
-                    message("The list is full", ToastTone::Warning);
+                    message(i18n::tr("The list is full"), ToastTone::Warning);
                 }
             }
             break;
@@ -980,7 +981,7 @@ void TimersScreen::delete_selected() {
     if (index >= item_count()) {
         return;
     }
-    const char* what = tab() == Tab::Rounds ? "remove it" : "delete it";
+    const char* what = tab() == Tab::Rounds ? i18n::tr("remove it") : i18n::tr("delete it");
     if (!confirm(what)) {
         return;
     }
@@ -1003,7 +1004,7 @@ void TimersScreen::delete_selected() {
     }
     save();
     refresh();
-    message((tab() == Tab::Rounds ? "Removed " : "Deleted ") + name);
+    message((tab() == Tab::Rounds ? i18n::tr("Removed ") : i18n::tr("Deleted ")) + name);
 }
 
 bool TimersScreen::confirm(const char* what) {
@@ -1014,7 +1015,7 @@ bool TimersScreen::confirm(const char* what) {
     }
     pending_confirm_ = what;
     pending_confirm_at_ = now;
-    message(std::string("Press again to ") + what, ToastTone::Warning);
+    message(std::string(i18n::tr("Press again to ")) + what, ToastTone::Warning);
     return false;
 }
 
@@ -1115,7 +1116,7 @@ bool TimersScreen::handle_common_key(uint32_t key, char c) {
             tools().muted = !tools().muted;
             save();
             refresh();
-            message(tools().muted ? "Alarm sound off" : "Alarm sound on");
+            message(tools().muted ? i18n::tr("Alarm sound off") : i18n::tr("Alarm sound on"));
             return true;
         default:
             break;
@@ -1149,7 +1150,7 @@ bool TimersScreen::handle_timer_key(uint32_t key, char c) {
         save();
         refresh();
         if (was_finished) {
-            message(timer.name + " reset");
+            message(timer.name + i18n::tr(" reset"));
         }
         return true;
     }
@@ -1157,7 +1158,7 @@ bool TimersScreen::handle_timer_key(uint32_t key, char c) {
         timer.reset();
         save();
         refresh();
-        message(timer.name + " reset");
+        message(timer.name + i18n::tr(" reset"));
         return true;
     }
     if (view::keys::is_left(key) || c == '-' || c == '_') {
@@ -1215,7 +1216,7 @@ bool TimersScreen::handle_counter_key(uint32_t key, char c) {
         save();
         refresh();
         pop_value();
-        message(counter.name + " back to " + std::to_string(counter.value));
+        message(counter.name + i18n::tr(" back to ") + std::to_string(counter.value));
         return true;
     }
     return false;
@@ -1230,7 +1231,7 @@ bool TimersScreen::handle_round_key(uint32_t key, char c) {
         refresh();
         pop_value();
         if (new_round) {
-            message("Round " + std::to_string(tracker.round()), ToastTone::Success);
+            message(i18n::tr("Round ") + std::to_string(tracker.round()), ToastTone::Success);
         }
         return true;
     }
@@ -1246,22 +1247,22 @@ bool TimersScreen::handle_round_key(uint32_t key, char c) {
         return true;
     }
     if (c == 'r') {
-        if (confirm("go back to round 1")) {
+        if (confirm(i18n::tr("go back to round 1"))) {
             tracker.restart();
             tools().combatant_selected = 0;
             save();
             refresh();
-            message("Round 1");
+            message(i18n::tr("Round 1"));
         }
         return true;
     }
     if (c == 'w') {
-        if (!tracker.order().empty() && confirm("clear the list")) {
+        if (!tracker.order().empty() && confirm(i18n::tr("clear the list"))) {
             tracker.clear();
             tools().combatant_selected = 0;
             save();
             refresh();
-            message("List cleared");
+            message(i18n::tr("List cleared"));
         }
         return true;
     }
@@ -1270,40 +1271,40 @@ bool TimersScreen::handle_round_key(uint32_t key, char c) {
 
 view::KeyHints TimersScreen::hints() const {
     if (prompt_ && prompt_->is_open()) {
-        return {{"ENT", "OK"}, {"ESC", "Cancel"}};
+        return {{"ENT", i18n::tr("OK")}, {"ESC", i18n::tr("Cancel")}};
     }
     switch (mode_) {
         case Mode::Picker:
-            return {{"F/X", "Choose"}, {"ENT", "Pick"}, {"ESC", "Cancel"}};
+            return {{"F/X", i18n::tr("Choose")}, {"ENT", i18n::tr("Pick")}, {"ESC", i18n::tr("Cancel")}};
         case Mode::Edit:
-            return {{"F/X", "Choose"}, {"ENT", "Change"}, {"ESC", "Done"}};
+            return {{"F/X", i18n::tr("Choose")}, {"ENT", i18n::tr("Change")}, {"ESC", i18n::tr("Done")}};
         case Mode::Help:
-            return {{"F/X", "Scroll"}, {"ESC", "Back"}};
+            return {{"F/X", i18n::tr("Scroll")}, {"ESC", i18n::tr("Back")}};
         case Mode::Main:
             break;
     }
     switch (tab()) {
         case Tab::Timers:
-            return {{"ENT", "Start/Stop"}, {"Z/C", "-/+ 1 min"}, {"N", "New"}, {"H", "Help"}};
+            return {{"ENT", i18n::tr("Start/Stop")}, {"Z/C", i18n::tr("-/+ 1 min")}, {"N", i18n::tr("New")}, {"H", i18n::tr("Help")}};
         case Tab::Counters:
-            return {{"Z/C", "-/+"}, {"ENT", "Type"}, {"N", "New"}, {"H", "Help"}};
+            return {{"Z/C", "-/+"}, {"ENT", i18n::tr("Type")}, {"N", i18n::tr("New")}, {"H", i18n::tr("Help")}};
         case Tab::Rounds:
             break;
     }
-    return {{"ENT", "Next turn"}, {"Z", "Back"}, {"N", "Add"}, {"H", "Help"}};
+    return {{"ENT", i18n::tr("Next turn")}, {"Z", i18n::tr("Back")}, {"N", i18n::tr("Add")}, {"H", i18n::tr("Help")}};
 }
 
 view::KeyHints TimersScreen::help() const {
     if (prompt_ && prompt_->is_open()) {
-        return {{"ENTER", "OK"}, {"ESC", "Cancel"}, {"Fn+Z / Fn+C", "Move the cursor"}};
+        return {{"ENTER", i18n::tr("OK")}, {"ESC", i18n::tr("Cancel")}, {"Fn+Z / Fn+C", i18n::tr("Move the cursor")}};
     }
     switch (mode_) {
         case Mode::Picker:
-            return {{"F / X", "Choose; each sound plays"}, {"ENTER", "Pick it"}, {"ESC", "Cancel"}};
+            return {{"F / X", i18n::tr("Choose; each sound plays")}, {"ENTER", i18n::tr("Pick it")}, {"ESC", i18n::tr("Cancel")}};
         case Mode::Edit:
-            return {{"F / X", "Choose a field"}, {"ENTER", "Change it"}, {"ESC", "Done"}};
+            return {{"F / X", i18n::tr("Choose a field")}, {"ENTER", i18n::tr("Change it")}, {"ESC", i18n::tr("Done")}};
         case Mode::Help:
-            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
+            return {{"F / X", i18n::tr("Scroll")}, {"Fn+L / Fn+M", i18n::tr("Page up / down")}, {i18n::tr("ESC or H"), i18n::tr("Back")}};
         case Mode::Main:
             break;
     }
@@ -1311,43 +1312,43 @@ view::KeyHints TimersScreen::help() const {
     switch (tab()) {
         case Tab::Timers:
             rows = {
-                {"", "Timers"},
-                {"ENTER or SPACE", "Start / pause; reset if done"},
-                {"Z / C  or  - / =", "One minute less / more"},
-                {"R", "Reset the timer"},
-                {"S", "Default alarm sound"},
-                {"M", "Alarm sound on / off"},
+                {"", i18n::tr("Timers")},
+                {"ENTER or SPACE", i18n::tr("Start / pause; reset if done")},
+                {"Z / C  or  - / =", i18n::tr("One minute less / more")},
+                {"R", i18n::tr("Reset the timer")},
+                {"S", i18n::tr("Default alarm sound")},
+                {"M", i18n::tr("Alarm sound on / off")},
             };
             break;
         case Tab::Counters:
             rows = {
-                {"", "Counters"},
-                {"Z / C  or  - / =", "Down / up by the step"},
-                {"ENTER or SPACE", "Type 7, +3, -5 or -2d6"},
-                {"R", "Back to the start value"},
+                {"", i18n::tr("Counters")},
+                {"Z / C  or  - / =", i18n::tr("Down / up by the step")},
+                {"ENTER or SPACE", i18n::tr("Type 7, +3, -5 or -2d6")},
+                {"R", i18n::tr("Back to the start value")},
             };
             break;
         case Tab::Rounds:
             rows = {
-                {"", "Rounds"},
-                {"ENTER SPACE C", "Next turn"},
-                {"Z or B", "Back one turn"},
-                {"I", "Set initiative"},
-                {"R twice", "Back to round 1"},
-                {"W twice", "Clear the list"},
+                {"", i18n::tr("Rounds")},
+                {"ENTER SPACE C", i18n::tr("Next turn")},
+                {"Z or B", i18n::tr("Back one turn")},
+                {"I", i18n::tr("Set initiative")},
+                {"R twice", i18n::tr("Back to round 1")},
+                {"W twice", i18n::tr("Clear the list")},
             };
             break;
     }
     const view::KeyHints common = {
-        {"", "Every tab"},
-        {"1 2 3 or TAB", "Timers, counters, rounds"},
-        {"F / X", "Choose a row"},
-        {"Fn+K / Fn+N", "First / last row"},
-        {"N", tab() == Tab::Rounds ? "Add a combatant" : "New, from a template"},
-        {"E", "Edit the selected row"},
-        {"D", "Duplicate it"},
-        {"BKSP twice", "Delete it"},
-        {"H or ?", "Full guide for the tab"},
+        {"", i18n::tr("Every tab")},
+        {"1 2 3 or TAB", i18n::tr("Timers, counters, rounds")},
+        {"F / X", i18n::tr("Choose a row")},
+        {"Fn+K / Fn+N", i18n::tr("First / last row")},
+        {"N", tab() == Tab::Rounds ? i18n::tr("Add a combatant") : i18n::tr("New, from a template")},
+        {"E", i18n::tr("Edit the selected row")},
+        {"D", i18n::tr("Duplicate it")},
+        {i18n::tr("BKSP twice"), i18n::tr("Delete it")},
+        {i18n::tr("H or ?"), i18n::tr("Full guide for the tab")},
     };
     rows.insert(rows.end(), common.begin(), common.end());
     return rows;
@@ -1371,10 +1372,10 @@ void TimersScreen::refresh_tabs() {
     std::string status;
     const auto running = t.running_count();
     if (running > 0) {
-        status = std::to_string(running) + " running";
+        status = std::to_string(running) + i18n::tr(" running");
     }
     if (t.muted) {
-        status += status.empty() ? "mute" : " mute";
+        status += status.empty() ? i18n::tr("mute") : i18n::tr(" mute");
     }
     set_text(status_, status);
 }
@@ -1411,7 +1412,7 @@ void TimersScreen::refresh_rows() {
             case Tab::Timers: {
                 const auto& timer = t.timers()[index];
                 name = timer.name;
-                value = timer.finished(now) ? "UP" : model::table::format_duration(timer.shown(now));
+                value = timer.finished(now) ? i18n::tr("UP") : model::table::format_duration(timer.shown(now));
                 break;
             }
             case Tab::Counters: {
@@ -1437,13 +1438,13 @@ void TimersScreen::refresh_rows() {
     show(empty_, count == 0);
     switch (tab()) {
         case Tab::Timers:
-            set_text(empty_, "No timers yet.\nPress N to add a countdown or a stopwatch.");
+            set_text(empty_, i18n::tr("No timers yet.\nPress N to add a countdown or a stopwatch."));
             break;
         case Tab::Counters:
-            set_text(empty_, "No counters yet.\nPress N for hit points, torches, ammo...");
+            set_text(empty_, i18n::tr("No counters yet.\nPress N for hit points, torches, ammo..."));
             break;
         case Tab::Rounds:
-            set_text(empty_, "Nobody in the order yet.\nPress N to add a combatant.");
+            set_text(empty_, i18n::tr("Nobody in the order yet.\nPress N to add a combatant."));
             break;
     }
 }
@@ -1462,32 +1463,32 @@ void TimersScreen::refresh_panel() {
     switch (tab()) {
         case Tab::Timers: {
             if (index >= t.timers().size()) {
-                caption = "TIMERS";
+                caption = i18n::tr("TIMERS");
                 big = "-";
-                line1 = "N adds one";
+                line1 = i18n::tr("N adds one");
                 break;
             }
             const auto& timer = t.timers()[index];
             caption = timer.name;
             big = model::table::format_duration(timer.shown(now));
             if (timer.finished(now)) {
-                line1 = "TIME'S UP";
-                line2 = "ENTER resets";
+                line1 = i18n::tr("TIME'S UP");
+                line2 = i18n::tr("ENTER resets");
                 big_alert_ = true;
             } else if (timer.is_countdown()) {
-                line1 = timer.running() ? "RUNNING" : (timer.elapsed(now) > 0 ? "PAUSED" : "READY");
+                line1 = timer.running() ? i18n::tr("RUNNING") : (timer.elapsed(now) > 0 ? i18n::tr("PAUSED") : i18n::tr("READY"));
                 bar = static_cast<int>((1.0 - timer.progress(now)) * 1000.0);
             } else {
-                line1 = timer.running() ? "COUNTING UP" : (timer.elapsed(now) > 0 ? "PAUSED" : "STOPWATCH");
-                line2 = timer.running() || timer.elapsed(now) > 0 ? "" : "ENTER starts it";
+                line1 = timer.running() ? i18n::tr("COUNTING UP") : (timer.elapsed(now) > 0 ? i18n::tr("PAUSED") : i18n::tr("STOPWATCH"));
+                line2 = timer.running() || timer.elapsed(now) > 0 ? "" : i18n::tr("ENTER starts it");
             }
             break;
         }
         case Tab::Counters: {
             if (index >= t.counters().size()) {
-                caption = "COUNTERS";
+                caption = i18n::tr("COUNTERS");
                 big = "-";
-                line1 = "N adds one";
+                line1 = i18n::tr("N adds one");
                 break;
             }
             const auto& c = t.counters()[index];
@@ -1495,26 +1496,26 @@ void TimersScreen::refresh_panel() {
             big = std::to_string(c.value);
             line1 = counter_range(c);
             if (c.step != 1) {
-                line1 += ", step " + std::to_string(c.step);
+                line1 += i18n::tr(", step ") + std::to_string(c.step);
             }
             if (const auto fraction = c.fraction()) {
                 bar = static_cast<int>(*fraction * 1000.0);
             } else {
-                line2 = "start " + std::to_string(c.start);
+                line2 = i18n::tr("start ") + std::to_string(c.start);
             }
             break;
         }
         case Tab::Rounds: {
             const auto& tracker = t.tracker();
-            caption = "ROUND";
+            caption = i18n::tr("ROUND");
             big = std::to_string(tracker.round());
             if (const auto* current = tracker.current()) {
-                line1 = "Now: " + current->name;
+                line1 = i18n::tr("Now: ") + current->name;
                 if (const auto* next = tracker.next_up()) {
-                    line2 = "Next: " + next->name;
+                    line2 = i18n::tr("Next: ") + next->name;
                 }
             } else {
-                line1 = "ENTER: next round";
+                line1 = i18n::tr("ENTER: next round");
             }
             break;
         }

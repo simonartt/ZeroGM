@@ -2,16 +2,16 @@
   "id": "dungeon.now.theme.crypt",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: crypt",
-  "category": "Dungeons",
+  "name": "地下城居民：墓穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the restless dead, woken by grave robbers who never left",
-    "a necromancer's apprentice, practising where nobody will check",
-    "ghouls who have eaten their way through the old sections",
-    "a cult that worships the founder's corpse",
-    "grave robbers fighting over the last sealed tombs",
-    "a mournful spirit and the vermin that fear it",
-    "something that wears the founder's face"
+    "不安的死者，被再也没能离开的盗墓人唤醒",
+    "死灵师的学徒，在没人查得到的地方练手",
+    "把旧区一路吃穿的食尸鬼",
+    "崇拜奠基者尸身的教团",
+    "为最后几座封死的墓室互斗的盗墓人",
+    "一个哀伤的亡魂，以及惧怕它的虫鼠",
+    "某个戴着奠基者脸孔的东西"
   ]
 }

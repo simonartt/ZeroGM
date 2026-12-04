@@ -2,9 +2,9 @@
   "id": "dungeon.list.wandering",
   "type": "roll_table",
   "version": 1,
-  "name": "Wandering encounters",
-  "category": "Dungeons",
-  "description": "What turns up while the party explores",
+  "name": "漫游遭遇",
+  "category": "地下城",
+  "description": "队伍探索时撞上的东西",
   "entries": [
     "{@dungeon.wandering}"
   ]

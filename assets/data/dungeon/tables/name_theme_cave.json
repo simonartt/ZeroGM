@@ -2,13 +2,13 @@
   "id": "dungeon.name.theme.cave",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: cave",
-  "category": "Dungeons",
+  "name": "地下城名：洞穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The {Black|Dripping|Echoing|Glittering|Whispering} {Caves|Hollows|Grotto|Deeps}",
-    "{Wolf|Bat|Bear|Serpent|Troll} {Hole|Den|Throat|Caves}",
-    "The {Long|Narrow|Cold} {Dark|Gullet|Crawl}",
-    "{@dungeon.founder}'s {Folly|Drop|Hollow}"
+    "{漆黑|滴水|回声|闪光|低语}的{洞穴|空窟|岩窟|深渊}",
+    "{狼|蝠|熊|蛇|巨魔}{洞|巢|咽喉|洞穴}",
+    "{漫长|狭窄|冰冷}的{黑暗|喉道|爬道}",
+    "{@dungeon.founder}的{愚行|深坑|空窟}"
   ]
 }

@@ -2,13 +2,13 @@
   "id": "npc.options.people",
   "type": "option_list",
   "version": 1,
-  "label": "People",
+  "label": "种族",
   "options": [
     {
       "id": "human",
-      "name": "Human",
+      "name": "人类",
       "weight": 12,
-      "description": "Short-lived, everywhere, endlessly varied.",
+      "description": "寿短，遍地都是，花样无穷。",
       "sets": {
         "style": [
           "hearth",
@@ -20,9 +20,9 @@
     },
     {
       "id": "elf",
-      "name": "Elf",
+      "name": "精灵",
       "weight": 2,
-      "description": "Long-lived, graceful folk with long memories.",
+      "description": "寿长、优雅，记性也长得惊人。",
       "sets": {
         "style": [
           "sylvan"
@@ -31,9 +31,9 @@
     },
     {
       "id": "dwarf",
-      "name": "Dwarf",
+      "name": "矮人",
       "weight": 2,
-      "description": "Stout, stubborn folk of stone, craft and clan.",
+      "description": "敦实固执，属于石头、手艺与氏族。",
       "sets": {
         "style": [
           "deep"
@@ -42,9 +42,9 @@
     },
     {
       "id": "halfling",
-      "name": "Halfling",
+      "name": "半身人",
       "weight": 2,
-      "description": "Small, cheerful folk who love comfort and stories.",
+      "description": "矮小快活，爱舒适也爱故事。",
       "sets": {
         "style": [
           "burrow",
@@ -54,9 +54,9 @@
     },
     {
       "id": "gnome",
-      "name": "Gnome",
+      "name": "侏儒",
       "weight": 1,
-      "description": "Tiny, curious tinkerers and tricksters.",
+      "description": "小巧好奇的捣鼓匠与恶作剧高手。",
       "sets": {
         "style": [
           "tinker"
@@ -65,9 +65,9 @@
     },
     {
       "id": "orc",
-      "name": "Orc",
+      "name": "兽人",
       "weight": 1,
-      "description": "Strong, proud folk with tusks and long grudges.",
+      "description": "强壮骄傲，有獠牙，也记得很久的仇。",
       "sets": {
         "style": [
           "warband"
@@ -76,9 +76,9 @@
     },
     {
       "id": "goblin",
-      "name": "Goblin",
+      "name": "地精",
       "weight": 1,
-      "description": "Small, quick, crafty and always hungry.",
+      "description": "矮小、灵活、狡猾，永远饿着。",
       "sets": {
         "style": [
           "warren"
@@ -87,9 +87,9 @@
     },
     {
       "id": "beastfolk",
-      "name": "Beastfolk",
+      "name": "兽民",
       "weight": 1,
-      "description": "People with the heads and hides of animals.",
+      "description": "长着兽首与兽皮的人。",
       "sets": {
         "style": [
           "wild"
@@ -98,9 +98,9 @@
     },
     {
       "id": "scalekin",
-      "name": "Scalekin",
+      "name": "鳞裔",
       "weight": 1,
-      "description": "Cold-blooded, scaled people of marsh and desert.",
+      "description": "沼泽与荒漠里冷血的鳞皮之民。",
       "sets": {
         "style": [
           "scale"
@@ -109,9 +109,9 @@
     },
     {
       "id": "mixed",
-      "name": "Mixed heritage",
+      "name": "混血",
       "weight": 2,
-      "description": "Born of two peoples, at home in neither.",
+      "description": "两个种族所生，却在哪边都不算归处。",
       "sets": {
         "style": [
           "hearth",

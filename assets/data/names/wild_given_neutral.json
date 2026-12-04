@@ -2,15 +2,15 @@
   "id": "names.wild.given.neutral",
   "type": "roll_table",
   "version": 1,
-  "name": "Wild neutral given names",
-  "category": "Names",
+  "name": "荒野中性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {
-      "text": "{Swift|Quiet|Grey|Red|Long|Rain|Thorn|Moon|Ember|Storm|Dust|Frost}-{Tail|Paw|Ear|Mane|Hide|Horn|Whisker|Claw|Eye|Song|Step|Fang}",
+      "text": "{迅捷|安静|灰|红|长|雨|刺|月|余烬|暴风|尘|霜}-{尾|掌|耳|鬃|皮|角|须|爪|眼|歌|步|牙}",
       "weight": 4
     },
     "One-Who-{Listens|Runs-Ahead|Waits|Hunts-at-Dusk|Finds-Water|Watches|Remembers}",
-    "{Rain|Ash|Dawn|Snow|Wind}-in-{Grass|Reeds|Pines|Stone|Fur}"
+    "{雨|灰|黎明|雪|风}-in-{草|芦苇|松|石|毛}"
   ]
 }

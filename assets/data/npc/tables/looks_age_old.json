@@ -2,15 +2,15 @@
   "id": "npc.looks.age.old",
   "type": "roll_table",
   "version": 1,
-  "name": "Age: old",
-  "category": "NPCs",
+  "name": "年龄：老年",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "white-haired",
-    "stooped with age",
-    "with paper-thin skin",
-    "with a cane they rarely need",
-    "with hands knotted by years",
-    "old, but sharp as a tack"
+    "一头白发",
+    "被年岁压驼了背",
+    "皮肤薄如纸",
+    "拄着根其实很少用得上的拐杖",
+    "一双手被岁月结成了疙瘩",
+    "年纪大了，脑子却利得很"
   ]
 }

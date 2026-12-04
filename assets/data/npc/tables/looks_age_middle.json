@@ -2,15 +2,15 @@
   "id": "npc.looks.age.middle",
   "type": "roll_table",
   "version": 1,
-  "name": "Age: middle",
-  "category": "NPCs",
+  "name": "年龄：中年",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "grey at the temples",
-    "thickening around the middle",
-    "with a lined, patient face",
-    "with a slight limp",
-    "with reading eyes",
-    "going bald and not minding"
+    "两鬓灰白",
+    "腰身渐渐发福",
+    "一张有了纹路、耐性十足的脸",
+    "走路有点跛",
+    "一双读书人的眼睛",
+    "正在秃顶，也不在意"
   ]
 }

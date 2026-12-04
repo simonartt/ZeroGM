@@ -2,8 +2,8 @@
   "id": "names.warren.given.neutral",
   "type": "roll_table",
   "version": 1,
-  "name": "Warren neutral given names",
-  "category": "Names",
+  "name": "巢穴中性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     "{Bitey|Fizz|Grot|Jink|Mold|Pip|Rusty|Scraps|Snik|Twitch|Soot|Nibble|Squeak|Lint}"

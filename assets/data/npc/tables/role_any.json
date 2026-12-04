@@ -2,9 +2,9 @@
   "id": "npc.role.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Occupations",
-  "category": "NPCs",
-  "description": "What they do for a living",
+  "name": "职业",
+  "category": "NPC",
+  "description": "他们靠什么过活",
   "entries": [
     "{@npc.role.commoner}",
     "{@npc.role.trade}",

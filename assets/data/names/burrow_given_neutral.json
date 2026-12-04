@@ -2,8 +2,8 @@
   "id": "names.burrow.given.neutral",
   "type": "roll_table",
   "version": 1,
-  "name": "Burrow neutral given names",
-  "category": "Names",
+  "name": "穴居中性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     "{Bramble|Button|Clem|Dill|Fig|Kettle|Maple|Pip|Rue|Sprout|Thistle|Tuck|Wick|Nutmeg|Pebble|Hob}"

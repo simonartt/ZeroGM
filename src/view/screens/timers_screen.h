@@ -19,6 +19,7 @@
 #include "table_tools.h"
 #include "text_prompt.h"
 #include "toast.h"
+#include "i18n.h"
 
 #include <array>
 #include <functional>
@@ -38,7 +39,7 @@ public:
     bool text_entry_active() const override;
     view::KeyHints hints() const override;
     view::KeyHints help() const override;
-    std::string help_badge() const override { return "TIMERS"; }
+    std::string help_badge() const override { return tr(i18n::tr("TIMERS")); }
 
 private:
     enum class Tab { Timers = 0, Counters = 1, Rounds = 2 };

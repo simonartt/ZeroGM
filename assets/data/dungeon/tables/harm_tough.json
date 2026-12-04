@@ -2,14 +2,14 @@
   "id": "dungeon.harm.tough",
   "type": "roll_table",
   "version": 1,
-  "name": "Trap harm: tough",
-  "category": "Dungeons",
+  "name": "陷阱伤势：严重",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a serious wound",
-    "a poison that lingers until treated",
-    "a fall that could break bones",
-    "trapped until help arrives",
-    "a serious wound to everyone in the room"
+    "一处重伤",
+    "一种不医治就不退的毒",
+    "一次可能摔断骨头的坠落",
+    "被困到有人来救",
+    "房间里所有人各受一处重伤"
   ]
 }

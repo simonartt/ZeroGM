@@ -2,9 +2,9 @@
   "id": "names.burrow",
   "type": "roll_table",
   "version": 1,
-  "name": "Burrow names",
-  "category": "Names",
-  "description": "Cosy halfling-style names, e.g. Clover Teakettle, Bartle Underbank",
+  "name": "穴居人名",
+  "category": "人名",
+  "description": "安逸的半身人式名字，如 Clover Teakettle、Bartle Underbank",
   "entries": [
     {
       "text": "{@names.burrow.given.$gender} {@names.burrow.family}",

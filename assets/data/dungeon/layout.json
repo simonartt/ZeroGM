@@ -2,34 +2,34 @@
   "id": "dungeon.options.layout",
   "type": "option_list",
   "version": 1,
-  "label": "Layout",
+  "label": "布局",
   "options": [
     {
       "id": "branching",
-      "name": "Branching",
-      "description": "Passages split into side wings.",
+      "name": "分叉",
+      "description": "通道分岔出侧翼。",
       "grow": "random",
       "loops": 8,
       "weight": 2
     },
     {
       "id": "winding",
-      "name": "Winding",
-      "description": "One long path with a few short spurs.",
+      "name": "蜿蜒",
+      "description": "一条长路，带几条短岔。",
       "grow": "newest",
       "loops": 0
     },
     {
       "id": "looping",
-      "name": "Looping",
-      "description": "Circuits and second ways round.",
+      "name": "环行",
+      "description": "环路，以及第二、第三条绕行路。",
       "grow": "random",
       "loops": 35
     },
     {
       "id": "hub",
-      "name": "Hub",
-      "description": "A great hall with wings off it.",
+      "name": "枢纽",
+      "description": "一座大厅，四向伸出侧翼。",
       "grow": "hub",
       "loops": 12
     }

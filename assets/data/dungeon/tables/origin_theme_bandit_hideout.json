@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.bandit_hideout",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: bandit hideout",
-  "category": "Dungeons",
+  "name": "地下城来历：强盗窝",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the cellars of a burned coaching inn",
-    "a smugglers' cave under a cliff",
-    "an old watchtower's undercroft",
-    "a quarry the bandits dug into",
-    "a forgotten wine merchant's vaults",
-    "a hunting lodge that the outlaws took over"
+    "一间烧毁的驿马客栈的地窖",
+    "崖下的走私者洞穴",
+    "旧瞭望塔的地下室",
+    "盗匪往里挖深了的采石场",
+    "被遗忘的酒商酒窖",
+    "被亡命徒占据的狩猎小屋"
   ]
 }

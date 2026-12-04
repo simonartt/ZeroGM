@@ -25,6 +25,8 @@ struct Settings {
     bool roll_sound{true};
     // Formula the dice roller starts with. Empty: the last one typed.
     std::string start_formula;
+    // UI language: "zh" for Chinese, "en" for the original English text.
+    std::string language{"zh"};
 
     services::Json to_json() const;
     static Settings from_json(const services::Json& json);
@@ -32,6 +34,9 @@ struct Settings {
 
 // Formulas offered for "Dice start with". The first entry is empty (last used).
 const std::vector<std::string>& start_formulas();
+
+// Languages offered in Settings, as ids: "zh", "en".
+const std::vector<std::string>& languages();
 
 // Missing file: defaults. The first time, the old per-tool mute switches in
 // dice.json and roll_history.json are carried over.

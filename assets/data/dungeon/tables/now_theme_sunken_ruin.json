@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.sunken_ruin",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: sunken ruin",
-  "category": "Dungeons",
+  "name": "地下城居民：沉没遗迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "fish-folk who have made it their home",
-    "drowned dead who still walk the halls",
-    "salvagers with diving bells and no scruples",
-    "a sea witch and her servants",
-    "eels, crabs and something much larger",
-    "a merfolk court in exile"
+    "把这里当家的鱼人",
+    "仍在厅堂间行走的溺亡者",
+    "带着潜水钟、毫无底线的打捞客",
+    "一位海女巫和她的仆从",
+    "鳗、蟹，还有大得多的东西",
+    "流亡的人鱼宫廷"
   ]
 }

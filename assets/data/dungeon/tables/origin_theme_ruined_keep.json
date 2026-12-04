@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.ruined_keep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: ruined keep",
-  "category": "Dungeons",
+  "name": "地下城来历：废弃要塞",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a border fort built to watch a pass that nobody uses any more",
-    "the seat of a lord whose line ended badly",
-    "a fortress raised in a single summer by forced labour",
-    "a royal hunting lodge, fortified in a war",
-    "a castle built over an older ruin, which it never quite covered",
-    "the stronghold of a knightly order that was disbanded"
+    "为看守一条早已无人通行的隘口而建的边堡",
+    "一脉结局惨淡的领主的居城",
+    "靠强征劳役在一个夏天内建成的要塞",
+    "王家狩猎行宫，战时被加固成堡垒",
+    "建在更古老废墟上的城堡，始终没能盖住它",
+    "一个被解散的骑士团的据点"
   ]
 }

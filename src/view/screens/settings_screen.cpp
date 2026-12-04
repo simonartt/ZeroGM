@@ -6,6 +6,7 @@
 
 #include "asset_manager.h"
 #include "dice_book.h"
+#include "i18n.h"
 #include "logger.h"
 #include "motion_sensor.h"
 #include "table_tools.h"
@@ -28,16 +29,21 @@ constexpr const char* kDiceStore = "dice";
 std::size_t g_last_selected = 0;
 
 const char* on_off(bool on) {
-    return on ? "On" : "Off";
+    return on ? i18n::tr("On") : i18n::tr("Off");
 }
 
 std::string formula_label(const std::string& formula) {
-    return formula.empty() ? "Last used" : formula;
+    return formula.empty() ? i18n::tr("Last used") : formula;
 }
 
 std::string sound_label(const std::string& id) {
     const auto* sound = model::table::find_alarm_sound(id);
     return sound ? sound->label : id;
+}
+
+// The badge shows the name of the language in that language.
+std::string language_label(const std::string& id) {
+    return id == "en" ? "English" : i18n::tr("Chinese");
 }
 
 } // namespace
@@ -53,7 +59,7 @@ SettingsScreen::SettingsScreen(viewmodel::BaseViewModel& view_model,
 
 void SettingsScreen::build_content(lv_obj_t* content) {
     rows_ = {
-        {Row::Theme}, {Row::RollSound}, {Row::AlarmSound}, {Row::DefaultAlarm},
+        {Row::Theme}, {Row::Language}, {Row::RollSound}, {Row::AlarmSound}, {Row::DefaultAlarm},
         {Row::StartFormula}, {Row::ShakeToRoll},
     };
     for (std::size_t i = 0; i < model::settings::reset_targets().size(); ++i) {
@@ -84,52 +90,58 @@ void SettingsScreen::refresh() {
         switch (info.row) {
             case Row::Theme:
                 item.icon = view_model().is_dark_mode() ? view::ICON_MOON : view::ICON_SUN;
-                item.title = "Theme";
-                item.subtitle = "T on the home screen also switches";
-                item.badge = view_model().is_dark_mode() ? "Dark" : "Light";
+                item.title = i18n::tr("Theme");
+                item.subtitle = i18n::tr("T on the home screen also switches");
+                item.badge = view_model().is_dark_mode() ? i18n::tr("Dark") : i18n::tr("Light");
+                break;
+            case Row::Language:
+                item.icon = view::ICON_CHAT_TEXT;
+                item.title = i18n::tr("Language");
+                item.subtitle = i18n::tr("Chinese or English text");
+                item.badge = language_label(settings_.language);
                 break;
             case Row::RollSound:
                 item.icon = view::ICON_DICE;
-                item.title = "Roll sounds";
-                item.subtitle = "Dice and roll tables (M there)";
+                item.title = i18n::tr("Roll sounds");
+                item.subtitle = i18n::tr("Dice and roll tables (M there)");
                 item.badge = on_off(settings_.roll_sound);
                 break;
             case Row::AlarmSound:
                 item.icon = view::ICON_HOURGLASS;
-                item.title = "Timer alarms";
-                item.subtitle = "Sound when a countdown ends";
+                item.title = i18n::tr("Timer alarms");
+                item.subtitle = i18n::tr("Sound when a countdown ends");
                 item.badge = on_off(!tools.muted);
                 break;
             case Row::DefaultAlarm:
                 item.icon = view::ICON_HOURGLASS;
-                item.title = "Alarm sound";
-                item.subtitle = "Default for timers, plays on change";
+                item.title = i18n::tr("Alarm sound");
+                item.subtitle = i18n::tr("Default for timers, plays on change");
                 item.badge = sound_label(tools.default_sound);
                 break;
             case Row::StartFormula:
                 item.icon = view::ICON_DICE;
-                item.title = "Dice start with";
-                item.subtitle = "Formula when the roller opens";
+                item.title = i18n::tr("Dice start with");
+                item.subtitle = i18n::tr("Formula when the roller opens");
                 item.badge = formula_label(settings_.start_formula);
                 break;
             case Row::ShakeToRoll:
                 item.icon = view::ICON_DICE;
-                item.title = "Shake to roll";
-                item.subtitle = motion_available_ ? "Shake the device to roll" : "No motion sensor found";
+                item.title = i18n::tr("Shake to roll");
+                item.subtitle = motion_available_ ? i18n::tr("Shake the device to roll") : i18n::tr("No motion sensor found");
                 item.badge = on_off(dice_shake());
                 item.dimmed = !motion_available_;
                 break;
             case Row::Reset: {
                 const auto& target = model::settings::reset_targets()[info.index];
                 item.icon = view::ICON_TRASH;
-                item.title = std::string("Erase ") + target.label;
+                item.title = std::string(i18n::tr("Erase ")) + target.label;
                 item.subtitle = target.detail;
                 break;
             }
             case Row::About:
                 item.icon = view::ICON_INFO;
                 item.title = std::string("ZeroGM ") + ZEROGM_VERSION;
-                item.subtitle = "Data: " + services().store.root().string();
+                item.subtitle = i18n::tr("Data: ") + services().store.root().string();
                 break;
         }
         items.push_back(std::move(item));
@@ -180,6 +192,16 @@ void SettingsScreen::change(int delta) {
         case Row::Theme:
             view_model().toggle_dark_mode();
             break;
+        case Row::Language: {
+            const auto& ids = model::settings::languages();
+            const auto it = std::find(ids.begin(), ids.end(), settings_.language);
+            const auto count = static_cast<int>(ids.size());
+            const int at = it == ids.end() ? 0 : static_cast<int>(it - ids.begin());
+            settings_.language = ids[static_cast<std::size_t>(((at + delta) % count + count) % count)];
+            model::settings::save(services().store, settings_);
+            i18n::set_language(i18n::language_from_id(settings_.language));
+            break;
+        }
         case Row::RollSound:
             settings_.roll_sound = !settings_.roll_sound;
             model::settings::save(services().store, settings_);
@@ -214,13 +236,13 @@ void SettingsScreen::change(int delta) {
         }
         case Row::ShakeToRoll:
             if (!motion_available_) {
-                message("No motion sensor found", ToastTone::Warning);
+                message(i18n::tr("No motion sensor found"), ToastTone::Warning);
                 return;
             }
             save_dice_shake(!dice_shake());
             break;
         case Row::Reset:
-            message("ENTER twice erases this", ToastTone::Warning);
+            message(i18n::tr("ENTER twice erases this"), ToastTone::Warning);
             return;
         case Row::About:
             return;
@@ -241,7 +263,7 @@ void SettingsScreen::activate() {
         return;
     }
     if (info->row == Row::About) {
-        message("Your own tables go in " + (services().store.root() / "content").string());
+        message(i18n::tr("Your own tables go in ") + (services().store.root() / "content").string());
         return;
     }
     change(1);
@@ -265,11 +287,11 @@ void SettingsScreen::erase(std::size_t target_index) {
     refresh();
     if (!error.empty()) {
         LOG_WARN("settings: reset: {}", error);
-        message("Could not erase everything: " + error, ToastTone::Error);
+        message(i18n::tr("Could not erase everything: ") + error, ToastTone::Error);
     } else if (count == 0 && target.target != ResetTarget::Timers) {
-        message("Nothing saved there yet");
+        message(i18n::tr("Nothing saved there yet"));
     } else {
-        message("Erased " + std::string(target.label), ToastTone::Success);
+        message(i18n::tr("Erased ") + std::string(target.label), ToastTone::Success);
     }
 }
 
@@ -281,7 +303,7 @@ bool SettingsScreen::confirm(const std::string& what) {
     }
     pending_confirm_ = what;
     pending_confirm_at_ = now;
-    message("Press ENTER again to " + what, ToastTone::Warning);
+    message(i18n::tr("Press ENTER again to ") + what, ToastTone::Warning);
     return false;
 }
 
@@ -313,25 +335,25 @@ bool SettingsScreen::handle_key(uint32_t key, bool long_pressed) {
 view::KeyHints SettingsScreen::hints() const {
     const auto* info = selected_row();
     if (info && info->row == Row::Reset) {
-        return {{"F/X", "Move"}, {"ENT x2", "Erase"}, {"ESC", "Home"}};
+        return {{"F/X", i18n::tr("Move")}, {"ENT x2", i18n::tr("Erase")}, {"ESC", i18n::tr("Home")}};
     }
     if (info && info->row == Row::About) {
-        return {{"F/X", "Move"}, {"ESC", "Home"}};
+        return {{"F/X", i18n::tr("Move")}, {"ESC", i18n::tr("Home")}};
     }
-    return {{"F/X", "Move"}, {"Z/C ENT", "Change"}, {"ESC", "Home"}};
+    return {{"F/X", i18n::tr("Move")}, {"Z/C ENT", i18n::tr("Change")}, {"ESC", i18n::tr("Home")}};
 }
 
 view::KeyHints SettingsScreen::help() const {
     return {
-        {"F / X", "Choose a setting"},
-        {"Fn+L / Fn+M", "Page up / down"},
-        {"Z / C", "Change it (back / forward)"},
-        {"ENTER or SPACE", "Change it"},
-        {"", "Reset rows"},
-        {"ENTER twice", "Erase that data"},
-        {"", "Campaigns go to campaigns/deleted"},
-        {"", "Your own tables are always kept"},
-        {"ESC", "Back to home"},
+        {"F / X", i18n::tr("Choose a setting")},
+        {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+        {"Z / C", i18n::tr("Change it (back / forward)")},
+        {"ENTER or SPACE", i18n::tr("Change it")},
+        {"", i18n::tr("Reset rows")},
+        {"ENTER twice", i18n::tr("Erase that data")},
+        {"", i18n::tr("Campaigns go to campaigns/deleted")},
+        {"", i18n::tr("Your own tables are always kept")},
+        {"ESC", i18n::tr("Back to home")},
     };
 }
 

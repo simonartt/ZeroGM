@@ -2,8 +2,8 @@
   "id": "names.warband.given.masculine",
   "type": "roll_table",
   "version": 1,
-  "name": "Warband masculine given names",
-  "category": "Names",
+  "name": "战团男性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

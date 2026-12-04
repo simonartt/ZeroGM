@@ -40,6 +40,12 @@ if(NOT APP_CONFIG_FILE)
 endif()
 
 
+if(MSVC)
+    # The UI translations and the generated table are UTF-8: without this MSVC
+    # reads them in the local ANSI code page and the labels turn to mush.
+    add_compile_options(/utf-8)
+endif()
+
 include(FetchContent)
 
 

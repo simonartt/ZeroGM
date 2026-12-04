@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.wizard_tower",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: wizard tower",
-  "category": "Dungeons",
+  "name": "地下城居民：法师塔",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the mage's constructs, still following old orders",
-    "an apprentice who stayed too long and changed",
-    "rival treasure hunters with a stolen key",
-    "summoned things that were never sent back",
-    "the mage, after a fashion",
-    "a spirit who claims to be the mage's heir"
+    "法师的构装体，仍在执行旧命令",
+    "待得太久、已经变样的学徒",
+    "握着偷来的钥匙的敌对寻宝人",
+    "从未被送回去的召唤物",
+    "多少还算是法师的那位",
+    "自称法师继承者的幽魂"
   ]
 }

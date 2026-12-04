@@ -2,9 +2,9 @@
   "id": "npc.wants.any",
   "type": "roll_table",
   "version": 1,
-  "name": "NPC motives",
-  "category": "NPCs",
-  "description": "What they want",
+  "name": "NPC 动机",
+  "category": "NPC",
+  "description": "他们想要什么",
   "entries": [
     "{@npc.wants.everyday}",
     "{@npc.wants.grim}",

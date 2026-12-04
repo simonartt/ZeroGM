@@ -1,7 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=@APP_DISPLAY_NAME@
+Name[zh_CN]=@APP_DISPLAY_NAME@ 主持人工具
 Comment=@APP_PACKAGE_DESCRIPTION@
+Comment[zh_CN]=桌游主持人工具: 掷骰、计时、掷骰表、战役、NPC 与地下城生成器
 Exec=/usr/bin/@PROJECT_NAME@
 Icon=share/images/zerogm.png
 Terminal=false

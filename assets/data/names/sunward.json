@@ -2,15 +2,15 @@
   "id": "names.sunward",
   "type": "roll_table",
   "version": 1,
-  "name": "Sunward names",
-  "category": "Names",
-  "description": "Warm, flowing southern names, e.g. Zeyra Kelarim, Kaveh Amadi",
+  "name": "向阳人名",
+  "category": "人名",
+  "description": "温暖流畅的南方名字，如 Zeyra Kelarim、Kaveh Amadi",
   "entries": [
     {
       "text": "{@names.sunward.given.$gender} {@names.sunward.family}",
       "weight": 6
     },
     "{@names.sunward.given.$gender}",
-    "{@names.sunward.given.$gender} {Far-Walker|the Patient|Who-Was-Promised|of Two Rivers|Sun-Touched|Many-Keys}"
+    "{@names.sunward.given.$gender} {远行者|有耐性的|曾受许诺者|双河人|沐日者|多钥者}"
   ]
 }

@@ -2,10 +2,10 @@
   "id": "dungeon.quick_room",
   "type": "roll_table",
   "version": 1,
-  "name": "Quick room",
-  "category": "Dungeons",
-  "description": "A room with a feature, for when you need one fast",
+  "name": "速成房间",
+  "category": "地下城",
+  "description": "带一个特征的房间，赶时间的时候正好",
   "entries": [
-    "{@dungeon.room.theme.$theme} With {@dungeon.feature.theme.$theme}."
+    "{@dungeon.room.theme.$theme}，附带{@dungeon.feature.theme.$theme}。"
   ]
 }

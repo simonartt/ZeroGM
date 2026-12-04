@@ -2,15 +2,15 @@
   "id": "names.deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Deep names",
-  "category": "Names",
-  "description": "Dwarvish-sounding names, e.g. Dagna Coalbrow, Barek Anvilhold",
+  "name": "深岩人名",
+  "category": "人名",
+  "description": "带矮人腔的名字，如 Dagna Coalbrow、Barek Anvilhold",
   "entries": [
     {
       "text": "{@names.deep.given.$gender} {@names.deep.family}",
       "weight": 6
     },
     "{@names.deep.given.$gender}",
-    "{@names.deep.given.$gender}, {daughter|son|child} of {@names.deep.given.any}"
+    "{@names.deep.given.$gender}, {女儿|儿子|孩子} of {@names.deep.given.any}"
   ]
 }

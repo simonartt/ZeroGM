@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.temple",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: temple",
-  "category": "Dungeons",
+  "name": "地下城守卫者：神殿",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the high priest of the cult, wreathed in borrowed power",
-    "an avatar of the god, more angry than divine",
-    "a guardian angel turned to stone and rage",
-    "the oracle, possessed",
-    "the thing the fallen priest prayed to"
+    "邪教高阶祭司，周身缠着借来的神力",
+    "神明的化身，愤怒多过神圣",
+    "化为石头与暴怒的守护天使",
+    "被附身的神谕者",
+    "堕落祭司所祈祷的那个东西"
   ]
 }

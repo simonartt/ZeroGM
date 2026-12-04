@@ -2,16 +2,16 @@
   "id": "dungeon.origin.theme.crypt",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: crypt",
-  "category": "Dungeons",
+  "name": "地下城来历：墓穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a family tomb for a line of proud nobles, extended for ten generations",
-    "a plague pit, later walled in and blessed in a hurry",
-    "the burial vaults beneath a vanished abbey",
-    "a war grave for an army that lost and was not allowed home",
-    "a tomb built by a ruler who planned to come back",
-    "a paupers' charnel house run by an order of gravediggers",
-    "the resting place of a hero, now half forgotten"
+    "一脉傲慢贵族的家族墓，十代人不断扩建",
+    "瘟疫坑，后来仓促砌墙封起并做了祝祷",
+    "一座消失的修道院地下的墓库",
+    "战败而不许归乡的一支军队的阵亡墓",
+    "一位打算归来的统治者为自己修筑的陵墓",
+    "由掘墓人修会打理的贫民藏骨堂",
+    "一位英雄的安息地，如今已被忘掉一半"
   ]
 }

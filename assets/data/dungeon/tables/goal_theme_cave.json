@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.cave",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: cave",
-  "category": "Dungeons",
+  "name": "地下城目标：洞穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "find the missing children who went in on a dare",
-    "kill or drive off the beast that raids the farms",
-    "bring back a glowing crystal from the deepest grotto",
-    "map the caves for a mining guild",
-    "find the source of the poisoned stream",
-    "copy the old paintings before the roof falls"
+    "找出打赌进洞后失踪的孩子",
+    "杀死或赶走袭扰农庄的野兽",
+    "从最深处的洞窟取回一块发光的水晶",
+    "为矿业公会勘测这些洞穴",
+    "找到被下毒溪水的源头",
+    "在顶塌之前临摹下那些古画"
   ]
 }

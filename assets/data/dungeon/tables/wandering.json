@@ -2,18 +2,18 @@
   "id": "dungeon.wandering",
   "type": "roll_table",
   "version": 1,
-  "name": "Wandering encounters",
-  "category": "Dungeons",
+  "name": "漫游遭遇",
+  "category": "地下城",
   "hidden": true,
   "entries": [
     {
-      "text": "{@dungeon.creature.theme.$theme}, {@dungeon.activity}",
+      "text": "{@dungeon.creature.theme.$theme}，{@dungeon.activity}",
       "weight": 3
     },
     {
-      "text": "Signs: {@dungeon.omen}",
+      "text": "踪迹：{@dungeon.omen}",
       "weight": 2
     },
-    "Someone alone, coming the other way. {@dungeon.npc.situation}"
+    "有人独自迎面走来。{@dungeon.npc.situation}"
   ]
 }

@@ -2,8 +2,8 @@
   "id": "dungeon.feature.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Room features: any",
-  "category": "Dungeons",
+  "name": "房间特征：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
     "{@dungeon.feature.common}"

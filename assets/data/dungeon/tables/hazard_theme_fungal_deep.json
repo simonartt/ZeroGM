@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.fungal_deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: fungal deep",
-  "category": "Dungeons",
+  "name": "地下城危险：真菌深窟",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "spores that bring sleep",
-    "a slick of digestive slime",
-    "puffballs that burst into choking clouds",
-    "fungus that grows over anyone who stays still",
+    "让人昏睡的孢子",
+    "一滩消化黏液",
+    "爆开呛人云雾的马勃",
+    "谁站着不动就长满谁的真菌",
     "{@dungeon.hazard.common}"
   ]
 }

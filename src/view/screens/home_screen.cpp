@@ -6,6 +6,7 @@
 
 #include "dev_tools.h"
 #include "ui_const.h"
+#include "i18n.h"
 
 namespace screen {
 namespace {
@@ -58,7 +59,7 @@ void HomeScreen::build_content(lv_obj_t* content) {
         item.subtitle = tool.summary;
         if (tool.page == model::AppPage::Timers) {
             if (const auto running = view_model().table_tools().running_count(); running > 0) {
-                item.subtitle = std::to_string(running) + (running == 1 ? " timer running" : " timers running");
+                item.subtitle = std::to_string(running) + (running == 1 ? i18n::tr(" timer running") : i18n::tr(" timers running"));
             }
         }
         if (!tool.available) {
@@ -98,17 +99,17 @@ bool HomeScreen::handle_key(uint32_t key, bool long_pressed) {
 }
 
 view::KeyHints HomeScreen::hints() const {
-    return {{"F/X", "Move"}, {"ENT", "Open"}, {"1-7", "Jump"}, {"HOLD ESC", "Quit"}};
+    return {{"F/X", i18n::tr("Move")}, {"ENT", i18n::tr("Open")}, {"1-7", i18n::tr("Jump")}, {"HOLD ESC", i18n::tr("Quit")}};
 }
 
 view::KeyHints HomeScreen::help() const {
     return {
-        {"F / X  or arrows", "Choose a tool"},
-        {"ENTER", "Open the tool"},
-        {"1 - 6", "Open a tool directly"},
-        {"7", "Settings"},
-        {"T", "Light / dark theme"},
-        {"HOLD ESC", "Quit ZeroGM"},
+        {"F / X  or arrows", i18n::tr("Choose a tool")},
+        {"ENTER", i18n::tr("Open the tool")},
+        {"1 - 6", i18n::tr("Open a tool directly")},
+        {"7", i18n::tr("Settings")},
+        {"T", i18n::tr("Light / dark theme")},
+        {"HOLD ESC", i18n::tr("Quit ZeroGM")},
     };
 }
 

@@ -9,6 +9,7 @@
 #include "application_config.h"
 #include "asset_manager.h"
 #include "help_popup.h"
+#include "i18n.h"
 #include "keys.h"
 #include "logger.h"
 #include "linux_input.h"
@@ -82,7 +83,7 @@ std::string config_path_in(const char* folder) {
             return (root / folder / "zerogm.conf").string();
         }
     }
-    if (const char* home = std::getenv("HOME")) {
+    if (const char* home = std::getenv(i18n::tr("HOME"))) {
         const std::filesystem::path root(home);
         if (!root.empty() && root.is_absolute()) {
             return (root / ".config" / folder / "zerogm.conf").string();
@@ -165,7 +166,7 @@ private:
                 const auto result = platform::screenshot::capture_active_screen();
                 if (result.success) {
                     LOG_INFO("screenshot saved: {}", result.path);
-                    toast_->show_highlighted("Saved to ",
+                    toast_->show_highlighted(i18n::tr("Saved to "),
                                              result.path,
                                              "",
                                              view::widgets::ToastTone::Success,
@@ -174,7 +175,7 @@ private:
                 }
                 else {
                     LOG_WARN("screenshot failed: {}", result.error);
-                    toast_->show("Screenshot failed: " + result.error,
+                    toast_->show(i18n::tr("Screenshot failed: ") + result.error,
                                  view::widgets::ToastTone::Error,
                                  3200);
                 }
@@ -227,9 +228,9 @@ private:
             exit_key_pressed_ = key;
             exit_armed_ = view_model_.is_home();
             if (exit_armed_) {
-                toast_->show_persistent_highlighted("Hold ",
+                toast_->show_persistent_highlighted(i18n::tr("Hold "),
                                                     "ESC",
-                                                    " to exit",
+                                                    i18n::tr(" to exit"),
                                                     view::widgets::ToastTone::Warning);
             }
             else {
@@ -380,10 +381,16 @@ int Application::run() {
 
     services::Services app_services;
     LOG_INFO("data dir: {}", app_services.store.root().string());
+
+    // The UI language is known before any screen or content is built.
+    const auto app_settings = model::settings::load(app_services.store);
+    i18n::set_language(i18n::language_from_id(app_settings.language));
+    LOG_INFO("startup: ui language {}", i18n::language_id(i18n::language()));
+
     load_content(app_services.content, assets, app_services.store);
     LOG_INFO("startup: content loaded at {} ms", elapsed_ms());
     app_services.sound.set_player(make_sound_player());
-    app_services.sound.set_effects_enabled(model::settings::load(app_services.store).roll_sound);
+    app_services.sound.set_effects_enabled(app_settings.roll_sound);
 
     // Load the timers before any screen can show them.
     TimerAlerts timer_alerts(view_model, assets, app_services);
@@ -393,8 +400,8 @@ int Application::run() {
     ShortcutController shortcuts(view_model, assets, screen_manager);
     if (!app_services.content.issues().empty()) {
         const auto count = app_services.content.issues().size();
-        shortcuts.toast().show(std::to_string(count) + (count == 1 ? " content file has" : " content files have") +
-                                   " problems, see the log",
+        shortcuts.toast().show(std::to_string(count) + (count == 1 ? i18n::tr(" content file has") : i18n::tr(" content files have")) +
+                                   i18n::tr(" problems, see the log"),
                                view::widgets::ToastTone::Warning,
                                4000);
     }

@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.sewer",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: sewer",
-  "category": "Dungeons",
+  "name": "地下城入口：下水道",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A grate in an alley, its bolts already loosened.",
-    "A storm drain outlet on the riverbank.",
-    "A cellar door behind a shuttered tavern.",
-    "A maintenance shaft with iron rungs.",
-    "A collapsed street, opening onto the tunnels below."
+    "巷子里的一处铁栅，螺栓已经松了。",
+    "河岸上的雨水排口。",
+    "打烊酒馆后头的地窖门。",
+    "一口装有铁踏棍的检修竖井。",
+    "塌陷的街道，露出下面的隧道。"
   ]
 }

@@ -6,46 +6,46 @@
   "options": [
     {
       "key": "people",
-      "label": "People",
+      "label": "种族",
       "list": "npc.options.people",
       "tag": true
     },
     {
       "key": "gender",
-      "label": "Gender",
+      "label": "性别",
       "list": "npc.options.gender"
     },
     {
       "key": "age",
-      "label": "Age",
+      "label": "年龄",
       "list": "npc.options.age"
     },
     {
       "key": "role",
-      "label": "Role",
+      "label": "身份",
       "list": "npc.options.role",
       "tag": true
     },
     {
       "key": "disposition",
-      "label": "Disposition",
+      "label": "态度倾向",
       "list": "npc.options.disposition"
     },
     {
       "key": "style",
-      "label": "Names",
+      "label": "人名",
       "list": "npc.options.style"
     },
     {
       "key": "tone",
-      "label": "Tone",
+      "label": "语气",
       "list": "npc.options.tone",
       "any": false,
       "default": "mixed"
     },
     {
       "key": "detail",
-      "label": "Detail",
+      "label": "细节",
       "list": "npc.options.detail",
       "any": false,
       "default": "standard"
@@ -54,45 +54,45 @@
   "fields": [
     {
       "key": "name",
-      "label": "Name",
+      "label": "姓名",
       "table": "names.$style",
       "option": "style",
       "hub": "name"
     },
     {
       "key": "role",
-      "label": "Role",
+      "label": "身份",
       "table": "npc.role.$role",
       "option": "role",
       "hub": "role"
     },
     {
       "key": "attitude",
-      "label": "Attitude",
+      "label": "态度",
       "table": "npc.attitude.$disposition",
       "option": "disposition",
       "hub": "attitude"
     },
     {
       "key": "looks",
-      "label": "Looks",
+      "label": "外貌",
       "table": "npc.looks",
       "hub": "looks"
     },
     {
       "key": "trait",
-      "label": "Personality",
+      "label": "性格",
       "table": "npc.trait"
     },
     {
       "key": "wants",
-      "label": "Wants",
+      "label": "想要",
       "table": "npc.wants.$tone",
       "hub": "wants"
     },
     {
       "key": "voice",
-      "label": "Voice",
+      "label": "声音",
       "table": "npc.voice",
       "hub": "voice",
       "when": {
@@ -104,7 +104,7 @@
     },
     {
       "key": "secret",
-      "label": "Secret",
+      "label": "秘密",
       "table": "npc.secret.$tone",
       "hub": "secret",
       "when": {
@@ -116,7 +116,7 @@
     },
     {
       "key": "hook",
-      "label": "Hook",
+      "label": "引子",
       "table": "npc.hook.$tone",
       "when": {
         "detail": [
@@ -126,7 +126,7 @@
     },
     {
       "key": "carries",
-      "label": "Carries",
+      "label": "随身物品",
       "table": "npc.carries.$role",
       "when": {
         "detail": [
@@ -136,7 +136,7 @@
     },
     {
       "key": "ties",
-      "label": "Ties",
+      "label": "关系",
       "table": "npc.tie",
       "when": {
         "detail": [
@@ -146,17 +146,17 @@
     },
     {
       "key": "people",
-      "label": "People",
+      "label": "种族",
       "option": "people"
     },
     {
       "key": "gender",
-      "label": "Gender",
+      "label": "性别",
       "option": "gender"
     },
     {
       "key": "age",
-      "label": "Age",
+      "label": "年龄",
       "option": "age"
     }
   ]

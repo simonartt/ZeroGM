@@ -2,15 +2,15 @@
   "id": "npc.looks.age.ancient",
   "type": "roll_table",
   "version": 1,
-  "name": "Age: ancient",
-  "category": "NPCs",
+  "name": "年龄：耄耋",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "ancient beyond counting",
-    "so old they seem made of roots",
-    "with skin like old parchment",
-    "older than the oldest building in town",
-    "frail, but with eyes that miss nothing",
-    "carrying centuries lightly"
+    "老得数不清岁数",
+    "老得像由树根长成的",
+    "皮肤像旧羊皮纸",
+    "比镇上最老的房子还老",
+    "身子衰弱，眼睛却什么都不漏",
+    "轻轻松松背着几个世纪"
   ]
 }

@@ -2,8 +2,8 @@
   "id": "dungeon.founder",
   "type": "roll_table",
   "version": 1,
-  "name": "Founders",
-  "category": "Dungeons",
+  "name": "奠基者",
+  "category": "地下城",
   "hidden": true,
   "entries": [
     "{@names.hearth.given.any}",

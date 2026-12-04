@@ -9,6 +9,7 @@
 #include "campaign_screen_util.h"
 #include "logger.h"
 #include "table_tools.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -181,7 +182,7 @@ bool CampaignScreen::key_list(uint32_t key, char c) {
     }
     if (is_delete(key)) {
         if (row) {
-            if (const auto* entry = campaign_.find(row->id); entry && confirm("delete " + entry->name)) {
+            if (const auto* entry = campaign_.find(row->id); entry && confirm(i18n::tr("delete ") + entry->name)) {
                 delete_entry(row->id);
             }
         }
@@ -240,7 +241,7 @@ bool CampaignScreen::key_entry(uint32_t key, char c) {
         return true;
     }
     if (is_delete(key)) {
-        if (const auto* entry = campaign_.find(id); entry && confirm("delete " + entry->name)) {
+        if (const auto* entry = campaign_.find(id); entry && confirm(i18n::tr("delete ") + entry->name)) {
             delete_entry(id);
         }
         return true;
@@ -294,21 +295,21 @@ bool CampaignScreen::key_edit(uint32_t key, char c) {
             case RowKind::Field:
                 if (!entry->field(row->id).empty()) {
                     const auto* def = model::campaign::find_field(entry->type, row->id);
-                    what = std::string("clear ") + (def ? def->label : row->id.c_str());
+                    what = std::string(i18n::tr("clear ")) + (def ? def->label : row->id.c_str());
                 }
                 break;
             case RowKind::Tags:
-                what = entry->tags.empty() ? "" : "clear the tags";
+                what = entry->tags.empty() ? "" : i18n::tr("clear the tags");
                 break;
             case RowKind::Notes:
-                what = entry->notes.empty() ? "" : "clear the notes";
+                what = entry->notes.empty() ? "" : i18n::tr("clear the notes");
                 break;
             default:
-                message("ENTER changes this one");
+                message(i18n::tr("ENTER changes this one"));
                 return true;
         }
         if (what.empty()) {
-            message("Already empty");
+            message(i18n::tr("Already empty"));
             return true;
         }
         if (confirm(what)) {
@@ -322,7 +323,7 @@ bool CampaignScreen::key_edit(uint32_t key, char c) {
             entry->updated = now();
             save();
             render();
-            message("Cleared");
+            message(i18n::tr("Cleared"));
         }
         return true;
     }
@@ -348,7 +349,7 @@ bool CampaignScreen::key_links(uint32_t key, char c) {
     }
     if (c == 'a') {
         Picker picker;
-        picker.title = "Link to";
+        picker.title = i18n::tr("Link to");
         picker.exclude_id = id;
         picker.on_pick = [this, id](const Entry& picked) {
             if (campaign_.add_link(id, picked.id)) {
@@ -357,9 +358,9 @@ bool CampaignScreen::key_links(uint32_t key, char c) {
                 }
                 save();
                 render();
-                message("Linked " + picked.name, ToastTone::Success);
+                message(i18n::tr("Linked ") + picked.name, ToastTone::Success);
             } else {
-                message(picked.name + " is already linked");
+                message(picked.name + i18n::tr(" is already linked"));
             }
         };
         open_picker(std::move(picker));
@@ -372,17 +373,17 @@ bool CampaignScreen::key_links(uint32_t key, char c) {
         }
         const auto& link = links[row->index];
         if (link.label == "Related") {
-            if (confirm("remove the link to " + link.entry->name)) {
+            if (confirm(i18n::tr("remove the link to ") + link.entry->name)) {
                 campaign_.remove_link(id, link.entry->id);
                 save();
                 render();
-                message("Link removed");
+                message(i18n::tr("Link removed"));
             }
         } else if (link.label == "Mentioned" || link.label == "Mentions it") {
-            message("Take [[" + (link.incoming ? std::string(campaign_.find(id)->name) : link.entry->name) +
-                    "]] out of the notes to drop this link");
+            message(i18n::tr("Take [[") + (link.incoming ? std::string(campaign_.find(id)->name) : link.entry->name) +
+                    i18n::tr("]] out of the notes to drop this link"));
         } else {
-            message("This link is the " + link.label + " field: change it with E on " +
+            message(i18n::tr("This link is the ") + i18n::tr(link.label) + i18n::tr(" field: change it with E on ") +
                     (link.incoming ? link.entry->name : campaign_.find(id)->name));
         }
         return true;
@@ -450,7 +451,7 @@ bool CampaignScreen::key_log(uint32_t key, char c) {
                 const auto name = session.name;
                 save();
                 render();
-                message(name + " started", ToastTone::Success);
+                message(name + i18n::tr(" started"), ToastTone::Success);
             }
             return true;
         }
@@ -486,7 +487,7 @@ bool CampaignScreen::key_log(uint32_t key, char c) {
         return true;
     }
     if (is_delete(key)) {
-        if (row && confirm("delete this line")) {
+        if (row && confirm(i18n::tr("delete this line"))) {
             if (auto* session = campaign_.find(row->id); session && row->index < session->log.size()) {
                 session->log.erase(session->log.begin() + static_cast<std::ptrdiff_t>(row->index));
                 session->updated = now();
@@ -495,7 +496,7 @@ bool CampaignScreen::key_log(uint32_t key, char c) {
                     log_list_focus_ = false;
                 }
                 render();
-                message("Line deleted");
+                message(i18n::tr("Line deleted"));
             }
         }
         return true;
@@ -503,17 +504,17 @@ bool CampaignScreen::key_log(uint32_t key, char c) {
     if (c == 'd') {
         const auto* session = campaign_.running_session();
         if (!session || (!log_session_.empty() && log_session_ != session->id)) {
-            message("This session is not running");
+            message(i18n::tr("This session is not running"));
             return true;
         }
-        if (confirm("end " + session->name)) {
+        if (confirm(i18n::tr("end ") + session->name)) {
             const auto name = session->name;
             campaign_.end_session();
             save();
             log_list_focus_ = false;
             log_session_.clear();
             render();
-            message(name + " ended. The next note starts a new one.");
+            message(name + i18n::tr(" ended. The next note starts a new one."));
         }
         return true;
     }
@@ -540,7 +541,7 @@ bool CampaignScreen::key_campaigns(uint32_t key, char c) {
         if (row) {
             const auto all = store_.list();
             const auto it = std::find_if(all.begin(), all.end(), [&](const auto& s) { return s.id == row->id; });
-            if (it != all.end() && confirm("delete " + it->name)) {
+            if (it != all.end() && confirm(i18n::tr("delete ") + it->name)) {
                 delete_campaign(row->id);
             }
         }
@@ -586,7 +587,7 @@ bool CampaignScreen::key_import(uint32_t key, char c) {
     }
     if (c == 'u') {
         render();
-        message(std::to_string(import_files_.size()) + " files found");
+        message(std::to_string(import_files_.size()) + i18n::tr(" files found"));
         return true;
     }
     list_->handle_key(key);
@@ -605,12 +606,12 @@ void CampaignScreen::open_entry(const std::string& id) {
 void CampaignScreen::new_entry(EntryType type) {
     std::string suggestion;
     if (type == EntryType::Session) {
-        suggestion = "Session " + std::to_string(campaign_.next_session_number());
+        suggestion = i18n::tr("Session ") + std::to_string(campaign_.next_session_number());
     }
-    prompt(std::string("New ") + model::campaign::type_name(type), suggestion, "Name", [this, type](const std::string& text) {
+    prompt(std::string(i18n::tr("New ")) + model::campaign::type_name(type), suggestion, i18n::tr("Name"), [this, type](const std::string& text) {
         const auto name = trim_copy(text);
         if (name.empty()) {
-            message("Nothing added: it needs a name");
+            message(i18n::tr("Nothing added: it needs a name"));
             return;
         }
         const auto at = now();
@@ -624,7 +625,7 @@ void CampaignScreen::new_entry(EntryType type) {
         // Straight to the fields, with the read view underneath.
         push(View{Mode::Entry, type, id});
         push(View{Mode::Edit, type, id});
-        message("Added " + name + ". Fill in what you know.", ToastTone::Success);
+        message(i18n::tr("Added ") + name + i18n::tr(". Fill in what you know."), ToastTone::Success);
     });
 }
 
@@ -673,7 +674,7 @@ void CampaignScreen::edit_field(const std::string& id, const std::string& key) {
                 target->updated = now();
                 save();
                 render();
-                message(label + ": " + picked.name, ToastTone::Success);
+                message(label + i18n::tr(": ") + picked.name, ToastTone::Success);
             }
         };
         picker.on_clear = [this, id, key, label]() {
@@ -682,7 +683,7 @@ void CampaignScreen::edit_field(const std::string& id, const std::string& key) {
                 target->updated = now();
                 save();
                 render();
-                message(label + " cleared");
+                message(label + i18n::tr(" cleared"));
             }
         };
         // Free text from an import or a deleted entry: offer it as the filter.
@@ -690,7 +691,7 @@ void CampaignScreen::edit_field(const std::string& id, const std::string& key) {
         open_picker(std::move(picker), campaign_.find(value) ? "" : value);
         return;
     }
-    prompt(label + " of " + entry->name, entry->field(key), def ? def->hint : "", [this, id, key](const std::string& text) {
+    prompt(label + i18n::tr(" of ") + entry->name, entry->field(key), def ? def->hint : "", [this, id, key](const std::string& text) {
         if (auto* target = campaign_.find(id)) {
             target->set_field(key, text);
             target->updated = now();
@@ -705,7 +706,7 @@ void CampaignScreen::edit_tags(const std::string& id) {
     if (!entry) {
         return;
     }
-    prompt("Tags of " + entry->name, model::campaign::join_tags(entry->tags), "comma separated, e.g. ally, noble",
+    prompt(i18n::tr("Tags of ") + entry->name, model::campaign::join_tags(entry->tags), i18n::tr("comma separated, e.g. ally, noble"),
            [this, id](const std::string& text) {
                if (auto* target = campaign_.find(id)) {
                    target->tags = model::campaign::parse_tags(text);
@@ -721,10 +722,10 @@ void CampaignScreen::rename_entry(const std::string& id) {
     if (!entry) {
         return;
     }
-    prompt("Rename", entry->name, "Name", [this, id](const std::string& text) {
+    prompt(i18n::tr("Rename"), entry->name, i18n::tr("Name"), [this, id](const std::string& text) {
         const auto name = trim_copy(text);
         if (name.empty()) {
-            message("Name not changed: it cannot be empty");
+            message(i18n::tr("Name not changed: it cannot be empty"));
             return;
         }
         if (auto* target = campaign_.find(id)) {
@@ -744,7 +745,7 @@ void CampaignScreen::edit_notes(const std::string& id) {
     editor_->set_on_link([this, id]() {
         editor_->suspend();
         Picker picker;
-        picker.title = "Link to";
+        picker.title = i18n::tr("Link to");
         picker.exclude_id = id;
         picker.on_pick = [this](const Entry& picked) {
             editor_->insert_text(picked.name + "]]");
@@ -758,14 +759,14 @@ void CampaignScreen::edit_notes(const std::string& id) {
         open_picker(std::move(picker));
     });
     editor_->open(
-        "Notes: " + entry->name, entry->notes,
+        i18n::tr("Notes: ") + entry->name, entry->notes,
         [this, id](const std::string& text) {
             if (auto* target = campaign_.find(id)) {
                 if (target->notes != text) {
                     target->notes = text;
                     target->updated = now();
                     save();
-                    message("Notes saved", ToastTone::Success);
+                    message(i18n::tr("Notes saved"), ToastTone::Success);
                 }
             }
         },
@@ -787,7 +788,7 @@ void CampaignScreen::delete_entry(const std::string& id) {
         stack_.pop_back();
     }
     render();
-    message("Deleted " + name);
+    message(i18n::tr("Deleted ") + name);
 }
 
 void CampaignScreen::step_entry(int delta) {
@@ -802,7 +803,7 @@ void CampaignScreen::step_entry(int delta) {
     }
     const auto index = static_cast<int>(it - siblings.begin()) + delta;
     if (index < 0 || index >= static_cast<int>(siblings.size())) {
-        message(delta < 0 ? "This is the first one" : "This is the last one");
+        message(delta < 0 ? i18n::tr("This is the first one") : i18n::tr("This is the last one"));
         return;
     }
     top().entry_id = siblings[static_cast<std::size_t>(index)]->id;
@@ -894,7 +895,7 @@ void CampaignScreen::add_log_line(const std::string& text) {
     top().selected = 0;
     render();
     if (started) {
-        message(name + " started", ToastTone::Success);
+        message(name + i18n::tr(" started"), ToastTone::Success);
     }
 }
 
@@ -908,8 +909,8 @@ void CampaignScreen::edit_log_line(std::size_t index) {
     if (!session || index >= session->log.size()) {
         return;
     }
-    prompt("Log line, " + model::campaign::format_clock(session->log[index].time), session->log[index].text,
-           "empty removes the line", [this, session_id, index](const std::string& text) {
+    prompt(i18n::tr("Log line, ") + model::campaign::format_clock(session->log[index].time), session->log[index].text,
+           i18n::tr("empty removes the line"), [this, session_id, index](const std::string& text) {
                auto* target = campaign_.find(session_id);
                if (!target || index >= target->log.size()) {
                    return;
@@ -917,7 +918,7 @@ void CampaignScreen::edit_log_line(std::size_t index) {
                const auto value = trim_copy(text);
                if (value.empty()) {
                    target->log.erase(target->log.begin() + static_cast<std::ptrdiff_t>(index));
-                   message("Line deleted");
+                   message(i18n::tr("Line deleted"));
                } else {
                    target->log[index].text = value;
                }
@@ -944,7 +945,7 @@ void CampaignScreen::switch_campaign(const std::string& id) {
         std::string error;
         auto loaded = store_.load(id, &error);
         if (!loaded) {
-            message("Could not open: " + error, ToastTone::Error);
+            message(i18n::tr("Could not open: ") + error, ToastTone::Error);
             return;
         }
         campaign_ = std::move(*loaded);
@@ -954,14 +955,14 @@ void CampaignScreen::switch_campaign(const std::string& id) {
     stack_.push_back(View{});
     hub_selected_ = 0;
     render();
-    message("Opened " + campaign_.name);
+    message(i18n::tr("Opened ") + campaign_.name);
 }
 
 void CampaignScreen::new_campaign() {
-    prompt("New campaign", "", "Name", [this](const std::string& text) {
+    prompt(i18n::tr("New campaign"), "", i18n::tr("Name"), [this](const std::string& text) {
         const auto name = trim_copy(text);
         if (name.empty()) {
-            message("No campaign made: it needs a name");
+            message(i18n::tr("No campaign made: it needs a name"));
             return;
         }
         const auto created = store_.create(name, now(), services().random);
@@ -978,10 +979,10 @@ void CampaignScreen::rename_campaign(const std::string& id) {
     } else {
         return;
     }
-    prompt("Rename campaign", current_name, "Name", [this, id](const std::string& text) {
+    prompt(i18n::tr("Rename campaign"), current_name, i18n::tr("Name"), [this, id](const std::string& text) {
         const auto name = trim_copy(text);
         if (name.empty()) {
-            message("Name not changed: it cannot be empty");
+            message(i18n::tr("Name not changed: it cannot be empty"));
             return;
         }
         if (id == campaign_.id) {
@@ -1001,7 +1002,7 @@ void CampaignScreen::delete_campaign(const std::string& id) {
         name = loaded->name;
     }
     if (auto result = store_.remove(id); !result) {
-        message("Could not delete: " + result.error, ToastTone::Error);
+        message(i18n::tr("Could not delete: ") + result.error, ToastTone::Error);
         return;
     }
     if (id == campaign_.id) {
@@ -1009,7 +1010,7 @@ void CampaignScreen::delete_campaign(const std::string& id) {
     }
     top().selected = 0;
     render();
-    message("Deleted " + name + " (kept in campaigns/deleted)");
+    message(i18n::tr("Deleted ") + name + i18n::tr(" (kept in campaigns/deleted)"));
 }
 
 void CampaignScreen::export_campaign(const std::string& id) {
@@ -1020,19 +1021,19 @@ void CampaignScreen::export_campaign(const std::string& id) {
         loaded = store_.load(id);
     }
     if (!loaded) {
-        message("Could not read that campaign", ToastTone::Error);
+        message(i18n::tr("Could not read that campaign"), ToastTone::Error);
         return;
     }
     std::string error;
     const auto md = store_.export_markdown(*loaded, &error);
     const auto json = md ? store_.export_json(*loaded, &error) : std::nullopt;
     if (!md || !json) {
-        message("Export failed: " + error, ToastTone::Error);
+        message(i18n::tr("Export failed: ") + error, ToastTone::Error);
         return;
     }
     LOG_INFO("campaign: exported {} and {}", md->string(), json->string());
     if (toast_) {
-        toast_->show("Saved " + md->stem().string() + ".md and .json in " + store_.export_folder().string(),
+        toast_->show(i18n::tr("Saved ") + md->stem().string() + i18n::tr(".md and .json in ") + store_.export_folder().string(),
                      ToastTone::Success, 4000);
     }
 }
@@ -1044,7 +1045,7 @@ void CampaignScreen::import_file(std::size_t index) {
     std::string error;
     auto imported = store_.read_import(import_files_[index].path, &error);
     if (!imported) {
-        message("Cannot import: " + error, ToastTone::Error);
+        message(i18n::tr("Cannot import: ") + error, ToastTone::Error);
         return;
     }
     if (!safe_id(imported->id)) {
@@ -1066,7 +1067,7 @@ void CampaignScreen::import_file(std::size_t index) {
         if (const auto old = store_.load(imported->id)) {
             existing = old->name;
         }
-        if (!confirm("replace " + existing)) {
+        if (!confirm(i18n::tr("replace ") + existing)) {
             return;
         }
     }
@@ -1075,12 +1076,12 @@ void CampaignScreen::import_file(std::size_t index) {
         imported->created = at;
     }
     if (auto result = store_.save(*imported, at); !result) {
-        message("Import failed: " + result.error, ToastTone::Error);
+        message(i18n::tr("Import failed: ") + result.error, ToastTone::Error);
         return;
     }
     const auto count = imported->size();
     switch_campaign(imported->id);
-    message("Imported " + campaign_.name + ": " + std::to_string(count) + " entries", ToastTone::Success);
+    message(i18n::tr("Imported ") + campaign_.name + i18n::tr(": ") + std::to_string(count) + i18n::tr(" entries"), ToastTone::Success);
 }
 
 // ---------------------------------------------------------------------------
@@ -1108,7 +1109,7 @@ void CampaignScreen::prompt(const std::string& title, const std::string& text, c
 void CampaignScreen::save() {
     if (auto result = store_.save(campaign_, now()); !result) {
         LOG_WARN("campaign: could not save: {}", result.error);
-        message("Could not save: " + result.error, ToastTone::Error);
+        message(i18n::tr("Could not save: ") + result.error, ToastTone::Error);
     }
 }
 
@@ -1126,7 +1127,7 @@ bool CampaignScreen::confirm(const std::string& what) {
     }
     pending_confirm_ = what;
     pending_confirm_at_ = tick;
-    message("Press again to " + what, ToastTone::Warning);
+    message(i18n::tr("Press again to ") + what, ToastTone::Warning);
     return false;
 }
 
@@ -1136,7 +1137,7 @@ std::string CampaignScreen::entry_summary(const Entry& entry) const {
         summary = entry.field("date");
         const std::string latest = !entry.log.empty() ? entry.log.back().text : first_line(entry.notes);
         if (!latest.empty()) {
-            summary += (summary.empty() ? "" : ": ") + latest;
+            summary += (summary.empty() ? "" : i18n::tr(": ")) + latest;
         }
         return summary;
     }
@@ -1146,7 +1147,7 @@ std::string CampaignScreen::entry_summary(const Entry& entry) const {
         if (value.empty()) {
             continue;
         }
-        summary += (summary.empty() ? "" : ", ") + value;
+        summary += (summary.empty() ? "" : i18n::tr(", ")) + value;
         if (++used == 2) {
             break;
         }
@@ -1178,166 +1179,166 @@ model::campaign::Entry* CampaignScreen::current_entry() {
 
 view::KeyHints CampaignScreen::hints() const {
     if (prompt_ && prompt_->is_open()) {
-        return {{"ENT", "Save"}, {"ESC", "Cancel"}};
+        return {{"ENT", i18n::tr("Save")}, {"ESC", i18n::tr("Cancel")}};
     }
     switch (top().mode) {
         case Mode::Hub:
-            return {{"ENT", "Open"}, {"S", "Search"}, {"L", "Log"}, {"H", "Help"}};
+            return {{"ENT", i18n::tr("Open")}, {"S", i18n::tr("Search")}, {"L", i18n::tr("Log")}, {"H", i18n::tr("Help")}};
         case Mode::List:
-            return {{"ENT", "Open"}, {"N", "New"}, {"BKSP x2", "Delete"}, {"H", "Help"}};
+            return {{"ENT", i18n::tr("Open")}, {"N", i18n::tr("New")}, {"BKSP x2", i18n::tr("Delete")}, {"H", i18n::tr("Help")}};
         case Mode::Entry:
-            return {{"E", "Edit"}, {"N", "Notes"}, {"L", "Links"}, {"H", "Help"}};
+            return {{"E", i18n::tr("Edit")}, {"N", i18n::tr("Notes")}, {"L", i18n::tr("Links")}, {"H", i18n::tr("Help")}};
         case Mode::Edit:
-            return {{"ENT", "Change"}, {"BKSP x2", "Clear"}, {"ESC", "Done"}, {"H", "Help"}};
+            return {{"ENT", i18n::tr("Change")}, {"BKSP x2", i18n::tr("Clear")}, {"ESC", i18n::tr("Done")}, {"H", i18n::tr("Help")}};
         case Mode::Links:
-            return {{"ENT", "Open"}, {"A", "Add"}, {"BKSP x2", "Remove"}, {"H", "Help"}};
+            return {{"ENT", i18n::tr("Open")}, {"A", i18n::tr("Add")}, {"BKSP x2", i18n::tr("Remove")}, {"H", i18n::tr("Help")}};
         case Mode::Search:
-            return {{"Fn+F/X", "Move"}, {"ENT", "Open"}, {"ESC", "Back"}};
+            return {{"Fn+F/X", i18n::tr("Move")}, {"ENT", i18n::tr("Open")}, {"ESC", i18n::tr("Back")}};
         case Mode::Picker:
-            return {{"Fn+F/X", "Move"}, {"ENT", "Pick"}, {"ESC", "Cancel"}};
+            return {{"Fn+F/X", i18n::tr("Move")}, {"ENT", i18n::tr("Pick")}, {"ESC", i18n::tr("Cancel")}};
         case Mode::Log:
             if (log_list_focus_) {
-                return {{"E", "Edit"}, {"BKSP x2", "Delete"}, {"D x2", "End"}, {"TAB", "Type"}};
+                return {{"E", i18n::tr("Edit")}, {"BKSP x2", i18n::tr("Delete")}, {"D x2", i18n::tr("End")}, {"TAB", i18n::tr("Type")}};
             }
-            return {{"ENT", "Add"}, {"TAB", "Lines"}, {"ESC", "Back"}};
+            return {{"ENT", i18n::tr("Add")}, {"TAB", i18n::tr("Lines")}, {"ESC", i18n::tr("Back")}};
         case Mode::Campaigns:
-            return {{"ENT", "Open"}, {"N", "New"}, {"E", "Export"}, {"I", "Import"}};
+            return {{"ENT", i18n::tr("Open")}, {"N", i18n::tr("New")}, {"E", i18n::tr("Export")}, {"I", i18n::tr("Import")}};
         case Mode::Import:
-            return {{"ENT", "Import"}, {"ESC", "Back"}, {"H", "Help"}};
+            return {{"ENT", i18n::tr("Import")}, {"ESC", i18n::tr("Back")}, {"H", i18n::tr("Help")}};
         case Mode::Help:
             break;
     }
-    return {{"F/X", "Scroll"}, {"ESC", "Back"}};
+    return {{"F/X", i18n::tr("Scroll")}, {"ESC", i18n::tr("Back")}};
 }
 
 view::KeyHints CampaignScreen::help() const {
     if (editor_ && editor_->is_open()) {
         return {
-            {"Type", "Write the notes"},
-            {"TAB (Fn+M)", "Save the notes and close"},
-            {"ESC", "Close without saving"},
-            {"", "(twice when there are changes)"},
-            {"Fn+F/X/Z/C", "Move the cursor"},
-            {"Fn+K / Fn+N", "Line start / end"},
-            {"", "(twice: start / end of the note)"},
-            {"Fn+L", "Page up"},
-            {"ENTER", "New line"},
-            {"[[", "Link another entry"},
+            {i18n::tr("Type"), i18n::tr("Write the notes")},
+            {"TAB (Fn+M)", i18n::tr("Save the notes and close")},
+            {"ESC", i18n::tr("Close without saving")},
+            {"", i18n::tr("(twice when there are changes)")},
+            {"Fn+F/X/Z/C", i18n::tr("Move the cursor")},
+            {"Fn+K / Fn+N", i18n::tr("Line start / end")},
+            {"", i18n::tr("(twice: start / end of the note)")},
+            {"Fn+L", i18n::tr("Page up")},
+            {"ENTER", i18n::tr("New line")},
+            {"[[", i18n::tr("Link another entry")},
         };
     }
     if (prompt_ && prompt_->is_open()) {
-        return {{"ENTER", "Save"}, {"ESC", "Cancel"}, {"Fn+Z / Fn+C", "Move the cursor"}};
+        return {{"ENTER", i18n::tr("Save")}, {"ESC", i18n::tr("Cancel")}, {"Fn+Z / Fn+C", i18n::tr("Move the cursor")}};
     }
-    const view::KeyHints guide = {{"H or ?", "Full guide"}};
+    const view::KeyHints guide = {{i18n::tr("H or ?"), i18n::tr("Full guide")}};
     view::KeyHints rows;
     switch (top().mode) {
         case Mode::Hub:
             rows = {
-                {"F X Z C", "Choose a type"},
-                {"ENTER or SPACE", "Open the type"},
-                {"1 - 6", "Open a type directly"},
-                {"N", "New entry of the chosen type"},
-                {"S or /", "Search everything"},
-                {"L", "Session log for notes in play"},
-                {"P", "Campaigns, export, import"},
+                {"F X Z C", i18n::tr("Choose a type")},
+                {"ENTER or SPACE", i18n::tr("Open the type")},
+                {"1 - 6", i18n::tr("Open a type directly")},
+                {"N", i18n::tr("New entry of the chosen type")},
+                {"S or /", i18n::tr("Search everything")},
+                {"L", i18n::tr("Session log for notes in play")},
+                {"P", i18n::tr("Campaigns, export, import")},
             };
             break;
         case Mode::List:
             rows = {
-                {"F / X", "Choose an entry"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"ENTER", "Open it"},
-                {"N", "New entry"},
-                {"BKSP twice", "Delete it"},
-                {"S or /", "Search"},
-                {"ESC", "Back to the hub"},
+                {"F / X", i18n::tr("Choose an entry")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"ENTER", i18n::tr("Open it")},
+                {"N", i18n::tr("New entry")},
+                {i18n::tr("BKSP twice"), i18n::tr("Delete it")},
+                {"S or /", i18n::tr("Search")},
+                {"ESC", i18n::tr("Back to the hub")},
             };
             break;
         case Mode::Entry:
             rows = {
-                {"F / X", "Scroll"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"Z / C", "Previous / next entry"},
-                {"E or ENTER", "Edit name, fields, tags"},
-                {"N", "Write notes"},
-                {"L", "Links to and from it"},
-                {"T", "Tags"},
-                {"R", "Rename"},
-                {"BKSP twice", "Delete it"},
-                {"S or /", "Search"},
-                {"ESC", "Back to the list"},
+                {"F / X", i18n::tr("Scroll")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"Z / C", i18n::tr("Previous / next entry")},
+                {"E or ENTER", i18n::tr("Edit name, fields, tags")},
+                {"N", i18n::tr("Write notes")},
+                {"L", i18n::tr("Links to and from it")},
+                {"T", i18n::tr("Tags")},
+                {"R", i18n::tr("Rename")},
+                {i18n::tr("BKSP twice"), i18n::tr("Delete it")},
+                {"S or /", i18n::tr("Search")},
+                {"ESC", i18n::tr("Back to the list")},
             };
             break;
         case Mode::Edit:
             rows = {
-                {"F / X", "Choose a field"},
-                {"ENTER or E", "Change it"},
-                {"BKSP twice", "Clear it"},
-                {"ESC", "Back to the entry"},
+                {"F / X", i18n::tr("Choose a field")},
+                {"ENTER or E", i18n::tr("Change it")},
+                {i18n::tr("BKSP twice"), i18n::tr("Clear it")},
+                {"ESC", i18n::tr("Back to the entry")},
             };
             break;
         case Mode::Links:
             rows = {
-                {"F / X", "Choose a link"},
-                {"ENTER", "Go to that entry"},
-                {"A", "Link another entry"},
-                {"BKSP twice", "Remove a Related link"},
-                {"ESC", "Back"},
+                {"F / X", i18n::tr("Choose a link")},
+                {"ENTER", i18n::tr("Go to that entry")},
+                {"A", i18n::tr("Link another entry")},
+                {i18n::tr("BKSP twice"), i18n::tr("Remove a Related link")},
+                {"ESC", i18n::tr("Back")},
             };
             break;
         case Mode::Search:
             return {
-                {"Type", "Words to find, or #tag"},
-                {"Fn+F / Fn+X", "Choose a result"},
-                {"ENTER", "Open it"},
-                {"ESC", "Back"},
+                {i18n::tr("Type"), i18n::tr("Words to find, or #tag")},
+                {"Fn+F / Fn+X", i18n::tr("Choose a result")},
+                {"ENTER", i18n::tr("Open it")},
+                {"ESC", i18n::tr("Back")},
             };
         case Mode::Picker:
             return {
-                {"Type", "Narrow the list"},
-                {"Fn+F / Fn+X", "Choose"},
-                {"ENTER", "Pick it, or make a new one"},
-                {"ESC", "Cancel"},
+                {i18n::tr("Type"), i18n::tr("Narrow the list")},
+                {"Fn+F / Fn+X", i18n::tr("Choose")},
+                {"ENTER", i18n::tr("Pick it, or make a new one")},
+                {"ESC", i18n::tr("Cancel")},
             };
         case Mode::Log:
             if (log_list_focus_) {
                 rows = {
-                    {"F / X", "Choose a line"},
-                    {"E or ENTER", "Edit the line"},
-                    {"BKSP twice", "Delete the line"},
-                    {"D twice", "End the session"},
-                    {"TAB or ESC", "Back to typing"},
+                    {"F / X", i18n::tr("Choose a line")},
+                    {"E or ENTER", i18n::tr("Edit the line")},
+                    {i18n::tr("BKSP twice"), i18n::tr("Delete the line")},
+                    {"D twice", i18n::tr("End the session")},
+                    {"TAB or ESC", i18n::tr("Back to typing")},
                 };
                 break;
             }
             return {
-                {"Type, ENTER", "Add a note with the time"},
-                {"ENTER (empty)", "Start a session"},
-                {"TAB or Fn+X", "Go to the lines to edit"},
-                {"ESC", "Back"},
+                {i18n::tr("Type, ENTER"), i18n::tr("Add a note with the time")},
+                {i18n::tr("ENTER (empty)"), i18n::tr("Start a session")},
+                {"TAB or Fn+X", i18n::tr("Go to the lines to edit")},
+                {"ESC", i18n::tr("Back")},
             };
         case Mode::Campaigns:
             rows = {
-                {"F / X", "Choose a campaign"},
-                {"ENTER", "Open the campaign"},
-                {"N", "New campaign"},
-                {"R", "Rename"},
-                {"E", "Export as Markdown and JSON"},
-                {"I", "Import from import/"},
-                {"BKSP twice", "Delete (kept in deleted/)"},
-                {"ESC", "Back"},
+                {"F / X", i18n::tr("Choose a campaign")},
+                {"ENTER", i18n::tr("Open the campaign")},
+                {"N", i18n::tr("New campaign")},
+                {"R", i18n::tr("Rename")},
+                {"E", i18n::tr("Export as Markdown and JSON")},
+                {"I", i18n::tr("Import from import/")},
+                {i18n::tr("BKSP twice"), i18n::tr("Delete (kept in deleted/)")},
+                {"ESC", i18n::tr("Back")},
             };
             break;
         case Mode::Import:
             rows = {
-                {"F / X", "Choose a file"},
-                {"ENTER", "Import it"},
-                {"U", "Look for files again"},
-                {"ESC", "Back"},
+                {"F / X", i18n::tr("Choose a file")},
+                {"ENTER", i18n::tr("Import it")},
+                {"U", i18n::tr("Look for files again")},
+                {"ESC", i18n::tr("Back")},
             };
             break;
         case Mode::Help:
-            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
+            return {{"F / X", i18n::tr("Scroll")}, {"Fn+L / Fn+M", i18n::tr("Page up / down")}, {i18n::tr("ESC or H"), i18n::tr("Back")}};
     }
     rows.insert(rows.end(), guide.begin(), guide.end());
     return rows;

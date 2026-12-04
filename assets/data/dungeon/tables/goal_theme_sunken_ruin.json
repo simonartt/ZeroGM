@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.sunken_ruin",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: sunken ruin",
-  "category": "Dungeons",
+  "name": "地下城目标：沉没遗迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "raise the drowned king's crown",
-    "find the reason the tide keeps rising",
-    "rescue the salvagers trapped by the tide",
-    "bring back a sealed book from the dry library",
-    "return a pearl to the sea folk to end a curse",
-    "map the ruin before the next storm buries it"
+    "打捞起溺亡之王的王冠",
+    "查明潮水为何不断上涨",
+    "救出被潮水困住的打捞者",
+    "从干燥的书库带回一本封着的书",
+    "把一颗珍珠还给海族以解诅咒",
+    "在下一场风暴埋掉它之前绘成图"
   ]
 }

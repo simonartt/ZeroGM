@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.temple",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: temple",
-  "category": "Dungeons",
+  "name": "地下城入口：神殿",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "Great bronze doors, ajar, with a step worn by many feet.",
-    "A pilgrims' stair carved into the cliff.",
-    "A hidden door behind a waterfall shrine.",
-    "A side gate used by servants.",
-    "A crack in the dome, reached from the roof."
+    "巨大的青铜门半开着，门槛被无数脚步磨凹。",
+    "崖壁上凿出的朝圣者石阶。",
+    "瀑布神龛后面的暗门。",
+    "仆役走的侧门。",
+    "穹顶上的一道裂缝，要从屋顶过去。"
   ]
 }

@@ -2,15 +2,15 @@
   "id": "names.northern",
   "type": "roll_table",
   "version": 1,
-  "name": "Northern names",
-  "category": "Names",
-  "description": "Hard, cold-country names, e.g. Sigrun Ravenhelm, Kolbjorn of Kaldvik",
+  "name": "北方人名",
+  "category": "人名",
+  "description": "硬朗的寒地名字，如 Sigrun Ravenhelm、Kolbjorn of Kaldvik",
   "entries": [
     {
       "text": "{@names.northern.given.$gender} {@names.northern.family}",
       "weight": 6
     },
     "{@names.northern.given.$gender}",
-    "{@names.northern.given.$gender} {the Unbowed|Half-Frozen|Twice-Drowned|Oathkeeper|the Tall|Whale-Rider|Ice-Walker}"
+    "{@names.northern.given.$gender} {不屈者|半冻人|两度溺死者|守誓人|高个|驭鲸人|踏冰人}"
   ]
 }

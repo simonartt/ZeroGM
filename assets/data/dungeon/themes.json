@@ -2,58 +2,58 @@
   "id": "dungeon.themes",
   "type": "option_list",
   "version": 1,
-  "label": "Theme",
+  "label": "主题",
   "options": [
     {
       "id": "crypt",
-      "name": "Crypt",
-      "description": "Tombs, ossuaries and restless dead."
+      "name": "墓穴",
+      "description": "陵墓、骨库，以及不得安宁的亡者。"
     },
     {
       "id": "cave",
-      "name": "Cave",
-      "description": "Natural tunnels, pools and things that live in the dark.",
+      "name": "洞穴",
+      "description": "天然隧道、水潭，还有栖身黑暗的活物。",
       "shape": "round"
     },
     {
       "id": "ruined_keep",
-      "name": "Ruined keep",
-      "description": "Collapsed halls of a fallen stronghold."
+      "name": "废墟要塞",
+      "description": "倾覆要塞的坍塌厅堂。"
     },
     {
       "id": "sewer",
-      "name": "Sewer",
-      "description": "Tunnels, sluices and the city's forgotten underside."
+      "name": "下水道",
+      "description": "隧道、水闸，以及城市被遗忘的底层。"
     },
     {
       "id": "wizard_tower",
-      "name": "Wizard tower",
-      "description": "Stacked chambers, wards and failed experiments."
+      "name": "法师塔",
+      "description": "层叠的密室、结界与失败的实验。"
     },
     {
       "id": "temple",
-      "name": "Temple",
-      "description": "Shrines and sanctums of a god, living or dead."
+      "name": "神庙",
+      "description": "某位神祇的神龛与圣所，无论祂仍在或已逝。"
     },
     {
       "id": "mine",
-      "name": "Mine",
-      "description": "Shafts, cart tracks and whatever was dug up."
+      "name": "矿坑",
+      "description": "竖井、矿车道，以及被挖出来的无论什么东西。"
     },
     {
       "id": "bandit_hideout",
-      "name": "Bandit hideout",
-      "description": "Hidden cellars and caves full of thieves and loot."
+      "name": "强盗窝",
+      "description": "隐秘的地窖与山洞，塞满盗贼和赃物。"
     },
     {
       "id": "sunken_ruin",
-      "name": "Sunken ruin",
-      "description": "Half-flooded halls under a lake, a marsh or the sea."
+      "name": "沉没遗迹",
+      "description": "半淹在湖底、沼泽或海下的厅堂。"
     },
     {
       "id": "fungal_deep",
-      "name": "Fungal deep",
-      "description": "Glowing caverns where the spores think together.",
+      "name": "真菌深渊",
+      "description": "发光的洞窟，孢子在其中一同思考。",
       "shape": "round"
     }
   ]

@@ -2,15 +2,15 @@
   "id": "dungeon.origin.theme.fungal_deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon origins: fungal deep",
-  "category": "Dungeons",
+  "name": "地下城来历：真菌深渊",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a cave system taken over by one vast fungus",
-    "a dwarven farm for cave crops, run wild",
-    "the cellars of a village that the spores swallowed",
-    "a druid's grove that grew underground",
-    "a crashed star, and the life that grew from it",
-    "a mine that broke into something soft and alive"
+    "被一株庞大真菌占据的洞穴群",
+    "矮人种植洞穴作物的农场，如今野化",
+    "被孢子吞没的村庄的地窖",
+    "长到地下去的德鲁伊林地",
+    "一颗坠落的星辰，以及由它长出的生命",
+    "挖穿了某种柔软活物的矿坑"
   ]
 }

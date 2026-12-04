@@ -2,19 +2,19 @@
   "id": "dungeon.hazard.common",
   "type": "roll_table",
   "version": 1,
-  "name": "Hazards: common",
-  "category": "Dungeons",
+  "name": "危险：通用",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a pit hidden under a rotten floor",
-    "crumbling ledge over a long drop",
-    "a section of ceiling that is about to fall",
-    "thick smoke from a slow fire",
-    "a swarm of biting insects in the walls",
-    "deep, cold water that must be crossed",
-    "a slope of loose rubble",
-    "darkness that swallows lantern light",
-    "yellow mould that bursts into spores",
-    "a gas that makes everyone feel afraid"
+    "朽烂地板下的暗坑",
+    "长落差上方一段坍塌的边沿",
+    "一块随时会塌下来的顶板",
+    "阴火冒出的浓烟",
+    "墙里的一群咬人虫",
+    "非涉过不可的冰冷深水",
+    "一段松散的碎石坡",
+    "吞掉提灯光的黑暗",
+    "爆开孢子的黄色霉菌",
+    "一种让人心生恐惧的气体"
   ]
 }

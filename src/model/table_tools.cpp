@@ -5,6 +5,7 @@
 #include "table_tools.h"
 
 #include "dice.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <chrono>
@@ -337,14 +338,14 @@ void Timer::set_duration(Millis length) {
 
 const std::vector<TimerTemplate>& timer_templates() {
     static const std::vector<TimerTemplate> templates = {
-        {"Countdown...", "Timer", TimerKind::Countdown, 0},
-        {"Stopwatch", "Stopwatch", TimerKind::Stopwatch, 0},
-        {"Torch (1 hour)", "Torch", TimerKind::Countdown, kHour},
-        {"Lantern (4 hours)", "Lantern", TimerKind::Countdown, 4 * kHour},
-        {"Short rest (10 min)", "Short rest", TimerKind::Countdown, 10 * kMinute},
-        {"Effect (1 min)", "Effect", TimerKind::Countdown, kMinute},
-        {"Turn limit (30 s)", "Turn", TimerKind::Countdown, 30 * kSecond},
-        {"Break (15 min)", "Break", TimerKind::Countdown, 15 * kMinute},
+        {i18n::tr("Countdown..."), i18n::tr("Timer"), TimerKind::Countdown, 0},
+        {i18n::tr("Stopwatch"), i18n::tr("Stopwatch"), TimerKind::Stopwatch, 0},
+        {i18n::tr("Torch (1 hour)"), i18n::tr("Torch"), TimerKind::Countdown, kHour},
+        {i18n::tr("Lantern (4 hours)"), i18n::tr("Lantern"), TimerKind::Countdown, 4 * kHour},
+        {i18n::tr("Short rest (10 min)"), i18n::tr("Short rest"), TimerKind::Countdown, 10 * kMinute},
+        {i18n::tr("Effect (1 min)"), i18n::tr("Effect"), TimerKind::Countdown, kMinute},
+        {i18n::tr("Turn limit (30 s)"), i18n::tr("Turn"), TimerKind::Countdown, 30 * kSecond},
+        {i18n::tr("Break (15 min)"), i18n::tr("Break"), TimerKind::Countdown, 15 * kMinute},
     };
     return templates;
 }
@@ -354,13 +355,13 @@ const std::vector<TimerTemplate>& timer_templates() {
 
 const std::vector<AlarmSound>& alarm_sounds() {
     static const std::vector<AlarmSound> sounds = {
-        {"beeps", "Beeps"},
-        {"chime", "Chime"},
-        {"bell", "Bell"},
-        {"gong", "Gong"},
-        {"horn", "Horn"},
-        {"drums", "War drums"},
-        {"none", "Silent"},
+        {"beeps", i18n::tr("Beeps")},
+        {"chime", i18n::tr("Chime")},
+        {"bell", i18n::tr("Bell")},
+        {"gong", i18n::tr("Gong")},
+        {"horn", i18n::tr("Horn")},
+        {"drums", i18n::tr("War drums")},
+        {"none", i18n::tr("Silent")},
     };
     return sounds;
 }
@@ -399,13 +400,13 @@ std::optional<double> Counter::fraction() const {
 
 const std::vector<CounterTemplate>& counter_templates() {
     static const std::vector<CounterTemplate> templates = {
-        {"Hit points", {"HP", 10, 10, 1, 0, 10}},
-        {"Torches", {"Torches", 6, 6, 1, 0, std::nullopt}},
-        {"Ammo", {"Ammo", 20, 20, 1, 0, std::nullopt}},
-        {"Rations", {"Rations", 7, 7, 1, 0, std::nullopt}},
-        {"Gold", {"Gold", 0, 0, 10, 0, std::nullopt}},
-        {"Uses per day", {"Uses", 3, 3, 1, 0, 3}},
-        {"Custom", {"Counter", 0, 0, 1, std::nullopt, std::nullopt}},
+        {i18n::tr("Hit points"), {i18n::tr("HP"), 10, 10, 1, 0, 10}},
+        {i18n::tr("Torches"), {i18n::tr("Torches"), 6, 6, 1, 0, std::nullopt}},
+        {i18n::tr("Ammo"), {i18n::tr("Ammo"), 20, 20, 1, 0, std::nullopt}},
+        {i18n::tr("Rations"), {i18n::tr("Rations"), 7, 7, 1, 0, std::nullopt}},
+        {i18n::tr("Gold"), {i18n::tr("Gold"), 0, 0, 10, 0, std::nullopt}},
+        {i18n::tr("Uses per day"), {i18n::tr("Uses"), 3, 3, 1, 0, 3}},
+        {i18n::tr("Custom"), {i18n::tr("Counter"), 0, 0, 1, std::nullopt, std::nullopt}},
     };
     return templates;
 }
@@ -419,7 +420,7 @@ std::optional<int> roll_number(const std::string& raw, services::Random& random,
     const auto result = model::dice::roll(text, random, &message);
     if (!result) {
         if (error) {
-            *error = message.empty() ? "Type a number or dice, e.g. d20+2" : message;
+            *error = message.empty() ? i18n::tr("Type a number or dice, e.g. d20+2") : message;
         }
         return std::nullopt;
     }
@@ -430,7 +431,7 @@ CounterEntry parse_counter_entry(const std::string& raw, services::Random& rando
     CounterEntry entry;
     std::string text = trim(raw);
     if (text.empty()) {
-        entry.error = "Type a number, +3, -5 or -2d6";
+        entry.error = i18n::tr("Type a number, +3, -5 or -2d6");
         return entry;
     }
     int sign = 1;
@@ -440,7 +441,7 @@ CounterEntry parse_counter_entry(const std::string& raw, services::Random& rando
         text = trim(text.substr(1));
     }
     if (text.empty() || text[0] == '+' || text[0] == '-') {
-        entry.error = "Type a number, +3, -5 or -2d6";
+        entry.error = i18n::tr("Type a number, +3, -5 or -2d6");
         return entry;
     }
     if (const auto value = plain_int(text)) {
@@ -451,7 +452,7 @@ CounterEntry parse_counter_entry(const std::string& raw, services::Random& rando
     std::string message;
     const auto result = model::dice::roll(text, random, &message);
     if (!result) {
-        entry.error = message.empty() ? "Type a number, +3, -5 or -2d6" : message;
+        entry.error = message.empty() ? i18n::tr("Type a number, +3, -5 or -2d6") : message;
         return entry;
     }
     entry.amount = sign * result->total;
@@ -760,7 +761,7 @@ services::Json TableTools::to_json() const {
 TableTools TableTools::with_defaults() {
     TableTools tools;
     Timer torch;
-    torch.name = "Torch";
+    torch.name = i18n::tr("Torch");
     torch.duration = kHour;
     tools.timers_.push_back(torch);
     tools.counters_.push_back(counter_templates()[0].counter);

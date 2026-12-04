@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.wizard_tower",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: wizard tower",
-  "category": "Dungeons",
+  "name": "地下城守卫者：法师塔",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the mage's greatest construct, a giant of brass and glass",
-    "the imprisoned creature, almost free",
-    "the mage, kept alive by the tower",
-    "a demon summoned for one task and never dismissed",
-    "the apprentice, now more spell than person"
+    "法师最伟大的构造体，黄铜与玻璃的巨人",
+    "被囚的造物，几乎要挣脱",
+    "法师，靠这座塔维持着性命",
+    "为一个任务被召来、却从未被遣返的恶魔",
+    "学徒，如今更像是法术而非人"
   ]
 }

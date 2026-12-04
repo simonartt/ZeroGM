@@ -2,19 +2,19 @@
   "id": "npc.trait",
   "type": "roll_table",
   "version": 1,
-  "name": "Personality",
-  "category": "NPCs",
-  "description": "A virtue and a flaw",
+  "name": "性格",
+  "category": "NPC",
+  "description": "一项美德与一项缺陷",
   "entries": [
     {
-      "text": "{@npc.trait.virtue}, but {@npc.trait.flaw}",
+      "text": "{@npc.trait.virtue}，但{@npc.trait.flaw}",
       "weight": 5
     },
     {
-      "text": "{@npc.trait.flaw}, though {@npc.trait.virtue}",
+      "text": "{@npc.trait.flaw}，不过{@npc.trait.virtue}",
       "weight": 3
     },
-    "{@npc.trait.virtue} and {@npc.trait.virtue}",
-    "{@npc.trait.flaw} and {@npc.trait.flaw}"
+    "{@npc.trait.virtue}，而且{@npc.trait.virtue}",
+    "{@npc.trait.flaw}，而且{@npc.trait.flaw}"
   ]
 }

@@ -2,15 +2,15 @@
   "id": "dungeon.goal.theme.bandit_hideout",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon goals: bandit hideout",
-  "category": "Dungeons",
+  "name": "地下城目标：强盗窝点",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "recover the stolen tax money",
-    "rescue a merchant's daughter held for ransom",
-    "find out who in town feeds the bandits information",
-    "capture the bandit leader alive for trial",
-    "return a stolen family heirloom",
-    "join the gang, or pretend to"
+    "追回被抢走的税金",
+    "救出被绑票的商人之女",
+    "查出镇上谁在给强盗递消息",
+    "活捉强盗头子送去受审",
+    "归还一件被抢的传家宝",
+    "混进这伙人，或者假装混进去"
   ]
 }

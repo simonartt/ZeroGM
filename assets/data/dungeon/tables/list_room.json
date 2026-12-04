@@ -2,9 +2,9 @@
   "id": "dungeon.list.room",
   "type": "roll_table",
   "version": 1,
-  "name": "Rooms",
-  "category": "Dungeons",
-  "description": "A room type and what it looks like, any theme",
+  "name": "房间",
+  "category": "地下城",
+  "description": "房间的类型与它长什么样，不限主题",
   "entries": [
     "{@dungeon.room.theme.crypt}",
     "{@dungeon.room.theme.cave}",

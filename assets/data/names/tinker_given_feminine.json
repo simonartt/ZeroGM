@@ -2,8 +2,8 @@
   "id": "names.tinker.given.feminine",
   "type": "roll_table",
   "version": 1,
-  "name": "Tinker feminine given names",
-  "category": "Names",
+  "name": "巧匠女性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

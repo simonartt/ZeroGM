@@ -9,6 +9,7 @@
 #include "logger.h"
 #include "settings.h"
 #include "theme.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -144,25 +145,25 @@ void DiceScreen::build_content(lv_obj_t* content) {
 
     notation_ = std::make_unique<view::widgets::DetailView>(content, view_model(), assets());
     notation_->build();
-    notation_->set_title("Dice notation");
+    notation_->set_title(i18n::tr("Dice notation"));
     notation_->set_body(
-        "2d6+3  -  two six-sided dice plus 3\n"
-        "d20  -  one die, the count defaults to 1\n"
-        "2d6+1d4-1  -  mix groups and numbers\n"
-        "d%  or  d100  -  percentile, 1 to 100\n"
-        "4dF  -  Fudge dice, each -1, 0 or +1\n"
-        "4d6kh3  -  keep the 3 highest (k3 also works)\n"
-        "2d20kl1  -  keep the lowest (disadvantage)\n"
-        "4d6dl1  -  drop the lowest; dh drops the highest\n"
-        "3d6!  -  exploding: a 6 adds another die\n"
-        "d10!>=9  -  explode on 9 or more\n"
-        "2d6r1  -  reroll 1s once; r<3 rerolls 1 and 2\n"
-        "6d10>=8  -  count hits: dice showing 8 or more\n"
-        "5d6<=2  -  count dice showing 2 or less\n"
+        i18n::tr("2d6+3  -  two six-sided dice plus 3\n")
+        i18n::tr("d20  -  one die, the count defaults to 1\n")
+        i18n::tr("2d6+1d4-1  -  mix groups and numbers\n")
+        i18n::tr("d%  or  d100  -  percentile, 1 to 100\n")
+        i18n::tr("4dF  -  Fudge dice, each -1, 0 or +1\n")
+        i18n::tr("4d6kh3  -  keep the 3 highest (k3 also works)\n")
+        i18n::tr("2d20kl1  -  keep the lowest (disadvantage)\n")
+        i18n::tr("4d6dl1  -  drop the lowest; dh drops the highest\n")
+        i18n::tr("3d6!  -  exploding: a 6 adds another die\n")
+        i18n::tr("d10!>=9  -  explode on 9 or more\n")
+        i18n::tr("2d6r1  -  reroll 1s once; r<3 rerolls 1 and 2\n")
+        i18n::tr("6d10>=8  -  count hits: dice showing 8 or more\n")
+        i18n::tr("5d6<=2  -  count dice showing 2 or less\n")
         "\n"
-        "On the dice: green is the highest face, red is a 1, grey was dropped, "
-        "an amber outline is an extra die from an explosion and a blue outline "
-        "was rerolled. History (H) shows every die of every roll.");
+        i18n::tr("On the dice: green is the highest face, red is a 1, grey was dropped, ")
+        i18n::tr("an amber outline is an extra die from an explosion and a blue outline ")
+        i18n::tr("was rerolled. History (H) shows every die of every roll."));
     lv_obj_add_flag(notation_->root(), LV_OBJ_FLAG_HIDDEN);
 
     auto* screen_root = lv_obj_get_screen(content);
@@ -180,7 +181,7 @@ void DiceScreen::build_roller(lv_obj_t* parent) {
     formula_ = std::make_unique<view::widgets::TextInput>(parent, view_model(), assets());
     formula_->build();
     formula_->set_label("");
-    formula_->set_placeholder("Type a formula, e.g. 2d6+3");
+    formula_->set_placeholder(i18n::tr("Type a formula, e.g. 2d6+3"));
     formula_->set_max_length(80);
     // Settings can pin the formula the roller starts with.
     const auto start = model::settings::load(services().store).start_formula;
@@ -193,7 +194,7 @@ void DiceScreen::build_roller(lv_obj_t* parent) {
     formula_->set_on_change([this](const std::string& text) {
         const auto parsed = model::dice::parse(text);
         if (parsed.ok()) {
-            set_status("ENTER to roll\nTAB: notation help");
+            set_status(i18n::tr("ENTER to roll\nTAB: notation help"));
         } else {
             set_status(parsed.error, true);
         }
@@ -238,7 +239,7 @@ void DiceScreen::build_roller(lv_obj_t* parent) {
     lv_obj_set_style_text_align(caption_, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_set_style_text_font(caption_, small_font, 0);
     lv_obj_align(caption_, LV_ALIGN_TOP_MID, 0, 4);
-    lv_label_set_text(caption_, "READY");
+    lv_label_set_text(caption_, i18n::tr("READY"));
 
     total_ = lv_label_create(total_box_);
     lv_obj_set_style_text_font(total_, or_default(assets().load_standard_font(32), &lv_font_montserrat_28), 0);
@@ -365,7 +366,7 @@ void DiceScreen::start_animation() {
     }
 
     lv_obj_add_flag(hint_, LV_OBJ_FLAG_HIDDEN);
-    lv_label_set_text(caption_, result_label_.empty() ? "ROLLING" : result_label_.c_str());
+    lv_label_set_text(caption_, result_label_.empty() ? i18n::tr("ROLLING") : result_label_.c_str());
     lv_label_set_text(total_, "?");
     lv_anim_delete(total_, nullptr);
     lv_obj_set_style_transform_scale(total_, LV_SCALE_NONE, 0);
@@ -529,13 +530,13 @@ void DiceScreen::show_total(bool animate) {
         const bool single_d20 = !terms.empty() && terms[0].is_dice && terms[0].dice.size() <= 2 &&
                                 !terms[0].dice.empty() && terms[0].dice[0].sides == 20 && !terms[0].dice[0].fudge;
         if (single_d20 && result_->any_natural_max()) {
-            caption = "NATURAL 20";
+            caption = i18n::tr("NATURAL 20");
         } else if (single_d20 && result_->any_natural_min()) {
-            caption = "NATURAL 1";
+            caption = i18n::tr("NATURAL 1");
         } else if (counts_successes) {
-            caption = result_->total == 1 ? "HIT" : "HITS";
+            caption = result_->total == 1 ? i18n::tr("HIT") : i18n::tr("HITS");
         } else {
-            caption = "TOTAL";
+            caption = i18n::tr("TOTAL");
         }
     }
     lv_label_set_text(caption_, caption.c_str());
@@ -605,7 +606,7 @@ void DiceScreen::begin_edit() {
     edit_backup_ = current_formula();
     set_mode(Mode::Editing);
     formula_->set_text(edit_backup_);
-    set_status("Type a formula, e.g. 2d6+3 or 4d6kh3\nTAB: notation help");
+    set_status(i18n::tr("Type a formula, e.g. 2d6+3 or 4d6kh3\nTAB: notation help"));
 }
 
 void DiceScreen::end_edit(bool roll_it) {
@@ -629,18 +630,18 @@ void DiceScreen::refresh_history() {
     for (const auto& entry : book_.history()) {
         view::widgets::ListItem item;
         item.title = std::to_string(entry.total) + "   " +
-                     (entry.label.empty() ? entry.formula : entry.label + "  (" + entry.formula + ")");
+                     (entry.label.empty() ? entry.formula : entry.label + "  (" + entry.formula + i18n::tr(")"));
         item.subtitle = entry.breakdown;
         if (entry.natural_max && !entry.natural_min) {
-            item.badge = "MAX";
+            item.badge = i18n::tr("MAX");
         } else if (entry.natural_min && !entry.natural_max) {
-            item.badge = "MIN";
+            item.badge = i18n::tr("MIN");
         } else {
             item.badge = clock_text(entry.time);
         }
         items.push_back(std::move(item));
     }
-    list_->set_empty_text("No rolls yet");
+    list_->set_empty_text(i18n::tr("No rolls yet"));
     list_->set_items(std::move(items));
     list_->set_on_activate([this](std::size_t index) {
         if (index < book_.history().size()) {
@@ -659,7 +660,7 @@ void DiceScreen::refresh_presets() {
         item.subtitle = preset.formula;
         items.push_back(std::move(item));
     }
-    list_->set_empty_text("No presets. Press N to add one");
+    list_->set_empty_text(i18n::tr("No presets. Press N to add one"));
     list_->set_items(std::move(items));
     list_->set_on_activate([this](std::size_t index) {
         if (index < book_.presets().size()) {
@@ -672,19 +673,19 @@ void DiceScreen::refresh_presets() {
 
 void DiceScreen::new_preset(const std::string& formula) {
     if (book_.presets().size() >= DiceBook::kMaxPresets) {
-        message("Preset list is full", ToastTone::Warning);
+        message(i18n::tr("Preset list is full"), ToastTone::Warning);
         return;
     }
     view::widgets::TextPromptOptions name_options;
-    name_options.title = "Preset name";
-    name_options.placeholder = formula.empty() ? "e.g. Fireball" : formula;
+    name_options.title = i18n::tr("Preset name");
+    name_options.placeholder = formula.empty() ? i18n::tr("e.g. Fireball") : formula;
     name_options.max_length = 32;
     prompt_->open(name_options, [this, formula](const std::string& typed_name) {
         defer([this, formula, typed_name]() {
             view::widgets::TextPromptOptions formula_options;
-            formula_options.title = "Formula for " + (typed_name.empty() ? std::string("preset") : typed_name);
+            formula_options.title = i18n::tr("Formula for ") + (typed_name.empty() ? std::string(i18n::tr("preset")) : typed_name);
             formula_options.text = formula;
-            formula_options.placeholder = "e.g. 8d6";
+            formula_options.placeholder = i18n::tr("e.g. 8d6");
             formula_options.max_length = 80;
             prompt_->open(formula_options, [this, typed_name](const std::string& typed_formula) {
                 const auto parsed = model::dice::parse(typed_formula);
@@ -699,7 +700,7 @@ void DiceScreen::new_preset(const std::string& formula) {
                         refresh_presets();
                         list_->set_selected(book_.presets().size() - 1);
                     }
-                    message("Saved preset " + name, ToastTone::Success);
+                    message(i18n::tr("Saved preset ") + name, ToastTone::Success);
                 }
             });
         });
@@ -711,7 +712,7 @@ void DiceScreen::edit_preset_formula(std::size_t index) {
         return;
     }
     view::widgets::TextPromptOptions options;
-    options.title = "Formula for " + book_.presets()[index].name;
+    options.title = i18n::tr("Formula for ") + book_.presets()[index].name;
     options.text = book_.presets()[index].formula;
     options.max_length = 80;
     prompt_->open(options, [this, index](const std::string& text) {
@@ -734,7 +735,7 @@ void DiceScreen::rename_preset(std::size_t index) {
         return;
     }
     view::widgets::TextPromptOptions options;
-    options.title = "Rename preset";
+    options.title = i18n::tr("Rename preset");
     options.text = book_.presets()[index].name;
     options.max_length = 32;
     prompt_->open(options, [this, index](const std::string& text) {
@@ -758,7 +759,7 @@ bool DiceScreen::confirm(const char* what) {
     }
     pending_confirm_ = what;
     pending_confirm_at_ = now;
-    message(std::string("Press again to ") + what, ToastTone::Warning);
+    message(std::string(i18n::tr("Press again to ")) + what, ToastTone::Warning);
     return false;
 }
 
@@ -789,7 +790,7 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
         if (key == LV_KEY_ESC) {
             set_mode(notation_return_);
             if (notation_return_ == Mode::Editing) {
-                set_status("Type a formula, e.g. 2d6+3 or 4d6kh3\nTAB: notation help");
+                set_status(i18n::tr("Type a formula, e.g. 2d6+3 or 4d6kh3\nTAB: notation help"));
             }
         } else {
             notation_->handle_key(key);
@@ -819,11 +820,11 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
         }
         if (mode_ == Mode::History) {
             if (key == LV_KEY_BACKSPACE || key == LV_KEY_DEL) {
-                if (!book_.history().empty() && confirm("clear history")) {
+                if (!book_.history().empty() && confirm(i18n::tr("clear history"))) {
                     book_.clear_history();
                     save();
                     refresh_history();
-                    message("History cleared");
+                    message(i18n::tr("History cleared"));
                 }
                 return true;
             }
@@ -867,12 +868,12 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
                 break;
         }
         if ((key == LV_KEY_BACKSPACE || key == LV_KEY_DEL) && has_preset) {
-            if (confirm("delete preset")) {
+            if (confirm(i18n::tr("delete preset"))) {
                 const auto name = book_.presets()[index].name;
                 book_.remove_preset(index);
                 save();
                 refresh_presets();
-                message("Deleted " + name);
+                message(i18n::tr("Deleted ") + name);
             }
             return true;
         }
@@ -920,10 +921,10 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
             open_notation();
             return true;
         case 'a':
-            roll(model::dice::with_advantage(current_formula(), true), "ADVANTAGE");
+            roll(model::dice::with_advantage(current_formula(), true), i18n::tr("ADVANTAGE"));
             return true;
         case 'd':
-            roll(model::dice::with_advantage(current_formula(), false), "DISADVANTAGE");
+            roll(model::dice::with_advantage(current_formula(), false), i18n::tr("DISADVANTAGE"));
             return true;
         case 'e':
             begin_edit();
@@ -942,16 +943,16 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
         case 'm':
             services().sound.set_effects_enabled(model::settings::toggle_roll_sound(services().store));
             update_status();
-            message(services().sound.effects_enabled() ? "Roll sound on" : "Roll sound off");
+            message(services().sound.effects_enabled() ? i18n::tr("Roll sound on") : i18n::tr("Roll sound off"));
             return true;
         case 'k':
             if (!motion_.available()) {
-                message("No motion sensor found", ToastTone::Warning);
+                message(i18n::tr("No motion sensor found"), ToastTone::Warning);
                 return true;
             }
             book_.set_shake_to_roll(!book_.shake_to_roll());
             save();
-            message(book_.shake_to_roll() ? "Shake to roll on" : "Shake to roll off");
+            message(book_.shake_to_roll() ? i18n::tr("Shake to roll on") : i18n::tr("Shake to roll off"));
             return true;
         default:
             break;
@@ -962,77 +963,77 @@ bool DiceScreen::handle_key(uint32_t key, bool long_pressed) {
 view::KeyHints DiceScreen::hints() const {
     switch (mode_) {
         case Mode::Editing:
-            return {{"ENT", "Roll"}, {"ESC", "Cancel"}, {"TAB", "Notation"}};
+            return {{"ENT", i18n::tr("Roll")}, {"ESC", i18n::tr("Cancel")}, {"TAB", i18n::tr("Notation")}};
         case Mode::History:
-            return {{"ENT", "Reroll"}, {"BKSP x2", "Clear"}, {"P", "Presets"}, {"ESC", "Back"}};
+            return {{"ENT", i18n::tr("Reroll")}, {"BKSP x2", i18n::tr("Clear")}, {"P", i18n::tr("Presets")}, {"ESC", i18n::tr("Back")}};
         case Mode::Presets:
-            return {{"ENT", "Roll"}, {"N", "New"}, {"E/R", "Edit/Name"}, {"ESC", "Back"}};
+            return {{"ENT", i18n::tr("Roll")}, {"N", i18n::tr("New")}, {"E/R", i18n::tr("Edit/Name")}, {"ESC", i18n::tr("Back")}};
         case Mode::Notation:
-            return {{"F/X", "Scroll"}, {"ESC", "Back"}};
+            return {{"F/X", i18n::tr("Scroll")}, {"ESC", i18n::tr("Back")}};
         case Mode::Roller:
             break;
     }
-    return {{"1-8", "Quick"}, {"E", "Edit"}, {"H/P", "Hist/Saved"}, {"?/N", "Notation"}};
+    return {{"1-8", i18n::tr("Quick")}, {"E", i18n::tr("Edit")}, {"H/P", i18n::tr("Hist/Saved")}, {"?/N", i18n::tr("Notation")}};
 }
 
 view::KeyHints DiceScreen::help() const {
     switch (mode_) {
         case Mode::Editing:
             return {
-                {"ENTER", "Roll the formula"},
-                {"ESC", "Cancel editing"},
-                {"Fn+Z / Fn+C", "Move the cursor"},
-                {"BKSP", "Delete a character"},
-                {"TAB", "Dice notation guide"},
+                {"ENTER", i18n::tr("Roll the formula")},
+                {"ESC", i18n::tr("Cancel editing")},
+                {"Fn+Z / Fn+C", i18n::tr("Move the cursor")},
+                {"BKSP", i18n::tr("Delete a character")},
+                {"TAB", i18n::tr("Dice notation guide")},
             };
         case Mode::History:
             return {
-                {"F / X", "Choose a roll"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"ENTER", "Roll that formula again"},
-                {"BKSP twice", "Clear the history"},
-                {"P", "Presets"},
-                {"ESC", "Back to the roller"},
+                {"F / X", i18n::tr("Choose a roll")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"ENTER", i18n::tr("Roll that formula again")},
+                {i18n::tr("BKSP twice"), i18n::tr("Clear the history")},
+                {"P", i18n::tr("Presets")},
+                {"ESC", i18n::tr("Back to the roller")},
             };
         case Mode::Presets:
             return {
-                {"F / X", "Choose a preset"},
-                {"ENTER", "Roll the preset"},
-                {"N", "New preset from the formula"},
-                {"E", "Edit the formula"},
-                {"R", "Rename"},
-                {", / .", "Move up / down the list"},
-                {"BKSP twice", "Delete the preset"},
-                {"H", "History"},
-                {"ESC", "Back to the roller"},
+                {"F / X", i18n::tr("Choose a preset")},
+                {"ENTER", i18n::tr("Roll the preset")},
+                {"N", i18n::tr("New preset from the formula")},
+                {"E", i18n::tr("Edit the formula")},
+                {"R", i18n::tr("Rename")},
+                {", / .", i18n::tr("Move up / down the list")},
+                {i18n::tr("BKSP twice"), i18n::tr("Delete the preset")},
+                {"H", i18n::tr("History")},
+                {"ESC", i18n::tr("Back to the roller")},
             };
         case Mode::Notation:
             return {
-                {"F / X", "Scroll"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"ESC", "Back"},
+                {"F / X", i18n::tr("Scroll")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"ESC", i18n::tr("Back")},
             };
         case Mode::Roller:
             break;
     }
     return {
-        {"", "Quick rolls"},
-        {"1 2 3 4", "Roll d4, d6, d8, d10"},
-        {"5 6 7 8", "Roll d12, d20, d100, dF"},
-        {"Z / C  or  - / =", "Fewer / more dice for 1-8"},
-        {"0", "Back to one die"},
-        {"", "Formula"},
-        {"ENTER SPACE R", "Roll the formula again"},
-        {"A", "Roll with advantage"},
-        {"D", "Roll with disadvantage"},
-        {"E", "Type a formula"},
-        {"? / or N", "Dice notation guide"},
-        {"", "More"},
-        {"H", "History of rolls"},
-        {"P", "Presets"},
-        {"S", "Save the formula as a preset"},
-        {"M", "Roll sound on / off"},
-        {"K", "Shake to roll on / off"},
+        {"", i18n::tr("Quick rolls")},
+        {"1 2 3 4", i18n::tr("Roll d4, d6, d8, d10")},
+        {"5 6 7 8", i18n::tr("Roll d12, d20, d100, dF")},
+        {"Z / C  or  - / =", i18n::tr("Fewer / more dice for 1-8")},
+        {"0", i18n::tr("Back to one die")},
+        {"", i18n::tr("Formula")},
+        {"ENTER SPACE R", i18n::tr("Roll the formula again")},
+        {"A", i18n::tr("Roll with advantage")},
+        {"D", i18n::tr("Roll with disadvantage")},
+        {"E", i18n::tr("Type a formula")},
+        {"? / or N", i18n::tr("Dice notation guide")},
+        {"", i18n::tr("More")},
+        {"H", i18n::tr("History of rolls")},
+        {"P", i18n::tr("Presets")},
+        {"S", i18n::tr("Save the formula as a preset")},
+        {"M", i18n::tr("Roll sound on / off")},
+        {"K", i18n::tr("Shake to roll on / off")},
     };
 }
 
@@ -1056,13 +1057,13 @@ void DiceScreen::set_status(const std::string& text, bool error) {
 }
 
 void DiceScreen::update_status() {
-    std::string count = "1-8: x" + std::to_string(book_.quick_count());
+    std::string count = i18n::tr("1-8: x") + std::to_string(book_.quick_count());
     if (!services().sound.effects_enabled()) {
-        count += "  mute";
+        count += i18n::tr("  mute");
     }
     lv_label_set_text(count_, count.c_str());
     if (mode_ == Mode::Roller && tile_count_ == 0 && !result_) {
-        set_status("Press 1-8 to roll a die\nE types a formula, ? or N explains them");
+        set_status(i18n::tr("Press 1-8 to roll a die\nE types a formula, ? or N explains them"));
     } else if (mode_ == Mode::Roller && tile_count_ > 0) {
         lv_obj_add_flag(hint_, LV_OBJ_FLAG_HIDDEN);
     }

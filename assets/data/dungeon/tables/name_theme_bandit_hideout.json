@@ -2,13 +2,13 @@
   "id": "dungeon.name.theme.bandit_hideout",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: bandit hideout",
-  "category": "Dungeons",
+  "name": "地下城名：强盗窝",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{Red|One-Eye|Black|Smiling|Grey} {Jack|Meg|Tom|Sal}'s {Hole|Den|Roost|Cellars}",
-    "The {Thieves'|Robbers'|Outlaws'} {Rest|Hollow|Den|Kitchen}",
-    "The {Wolf's|Fox's|Crow's|Rat's} {Lair|Cellar|Larder}",
-    "{Hangman|Gallows|Coin|Knife} {Cellar|Hollow|Hole}"
+    "{红发|独眼|黑|笑脸|灰}{杰克|梅格|汤姆|萨尔}的{窝|巢穴|栖息处|地窖}",
+    "{盗贼|强盗|亡命徒}的{歇脚处|巢穴|安乐窝|厨房}",
+    "{狼|狐|鸦|鼠}的{巢穴|地窖|储食间}",
+    "{绞刑吏|绞架|钱币|刀}{地窖|空窟|洞穴}"
   ]
 }

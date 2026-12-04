@@ -2,9 +2,9 @@
   "id": "names.scale",
   "type": "roll_table",
   "version": 1,
-  "name": "Scale names",
-  "category": "Names",
-  "description": "Sibilant scalekin names, e.g. Ssarith, Ixakka of the Warm Stone clutch",
+  "name": "鳞族人名",
+  "category": "人名",
+  "description": "带嘶音的鳞裔名字，如 Ssarith、Ixakka of the Warm Stone clutch",
   "entries": [
     {
       "text": "{@names.scale.given.$gender} {@names.scale.family}",

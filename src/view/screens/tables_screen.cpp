@@ -12,6 +12,7 @@
 #include "table_tools.h"
 #include "theme.h"
 #include "ui_const.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -76,17 +77,17 @@ std::string clock_time(std::int64_t ms) {
 }
 
 const char* category_icon(const std::string& category) {
-    if (category == "Encounters") return view::ICON_USERS;
-    if (category == "Events") return view::ICON_WARNING;
-    if (category == "Travel") return view::ICON_CARET_RIGHT;
-    if (category == "Towns") return view::ICON_CASTLE;
-    if (category == "Rumours") return view::ICON_NOTE_PENCIL;
-    if (category == "Loot") return view::ICON_BOOK;
+    if (category == i18n::tr("Encounters")) return view::ICON_USERS;
+    if (category == i18n::tr("Events")) return view::ICON_WARNING;
+    if (category == i18n::tr("Travel")) return view::ICON_CARET_RIGHT;
+    if (category == i18n::tr("Towns")) return view::ICON_CASTLE;
+    if (category == i18n::tr("Rumours")) return view::ICON_NOTE_PENCIL;
+    if (category == i18n::tr("Loot")) return view::ICON_BOOK;
     return view::ICON_TABLE;
 }
 
 const char* kGuide =
-    "Pick a category, then a table, and ENTER rolls on it. The result opens on its "
+    i18n::tr("Pick a category, then a table, and ENTER rolls on it. The result opens on its "
     "own screen; ENTER there rolls again on the same table.\n"
     "\n"
     "F / X  -  move, or scroll a long result\n"
@@ -110,7 +111,7 @@ const char* kGuide =
     "{1d6} rolls dice, {a|b} picks one, {@tables.loot.trinkets} rolls on another "
     "table. Add \"dice\": \"d20\" and give entries \"range\": \"1-4\" for a dice table. "
     "Use the id of a built-in table to replace it. Full details are in "
-    "assets/data/README.md.";
+    "assets/data/README.md.");
 
 } // namespace
 
@@ -290,7 +291,7 @@ void TablesScreen::show_categories() {
         item.title = category;
         std::string names;
         for (const auto* table : tables) {
-            if (!names.empty()) names += ", ";
+            if (!names.empty()) names += i18n::tr(", ");
             names += table->name;
             if (names.size() > 60) break;
         }
@@ -298,15 +299,15 @@ void TablesScreen::show_categories() {
         item.badge = std::to_string(tables.size());
         items.push_back(std::move(item));
     }
-    list_->set_empty_text("No tables found. Press U to reload, H for help.");
+    list_->set_empty_text(i18n::tr("No tables found. Press U to reload, H for help."));
     list_->set_items(std::move(items));
     list_->set_selected(std::min(g_category_index, categories_.empty() ? 0 : categories_.size() - 1));
-    set_text(header_, "Categories");
+    set_text(header_, i18n::tr("Categories"));
     std::size_t count = 0;
     for (const auto& category : categories_) {
         count += library_.in_category(category).size();
     }
-    set_text(header_badge_, std::to_string(count) + " tables");
+    set_text(header_badge_, std::to_string(count) + i18n::tr(" tables"));
     set_mode(Mode::Categories);
 }
 
@@ -323,11 +324,11 @@ void TablesScreen::show_tables(const std::string& category) {
         item.badge = table->uses_dice() ? table->dice : std::string();
         items.push_back(std::move(item));
     }
-    list_->set_empty_text("No tables in this category.");
+    list_->set_empty_text(i18n::tr("No tables in this category."));
     list_->set_items(std::move(items));
     list_->set_selected(std::min(g_table_index, tables_.empty() ? 0 : tables_.size() - 1));
     set_text(header_, category);
-    set_text(header_badge_, "ENTER rolls");
+    set_text(header_badge_, i18n::tr("ENTER rolls"));
     set_mode(Mode::Tables);
 }
 
@@ -338,16 +339,16 @@ void TablesScreen::show_log() {
     std::vector<view::widgets::ListItem> items;
     for (const auto& result : history_.results()) {
         view::widgets::ListItem item;
-        item.title = result.table_name + (result.roll.empty() ? "" : "  (" + result.roll + ")");
+        item.title = result.table_name + (result.roll.empty() ? "" : "  (" + result.roll + i18n::tr(")"));
         item.subtitle = first_line(result.text);
         item.badge = clock_time(result.time);
         items.push_back(std::move(item));
     }
-    list_->set_empty_text("No results yet. Roll on a table and it shows up here.");
+    list_->set_empty_text(i18n::tr("No results yet. Roll on a table and it shows up here."));
     list_->set_items(std::move(items));
     list_->set_selected(mode_ == Mode::Result ? viewing_ : 0);
-    set_text(header_, "Log of results, newest first");
-    set_text(header_badge_, std::to_string(history_.size()) + " saved");
+    set_text(header_, i18n::tr("Log of results, newest first"));
+    set_text(header_badge_, std::to_string(history_.size()) + i18n::tr(" saved"));
     set_mode(Mode::Log);
 }
 
@@ -355,9 +356,9 @@ void TablesScreen::show_help() {
     if (mode_ != Mode::Help) {
         before_help_ = mode_;
     }
-    guide_->set_title("Roll tables");
+    guide_->set_title(i18n::tr("Roll tables"));
     std::string text = kGuide;
-    text += "\n\nCONTENT FOLDER\n" + (services().store.root() / "content").string();
+    text += i18n::tr("\n\nCONTENT FOLDER\n") + (services().store.root() / "content").string();
     std::vector<services::ContentIssue> problems;
     for (const auto& issue : services().content.issues()) {
         problems.push_back(issue);
@@ -366,7 +367,7 @@ void TablesScreen::show_help() {
         problems.push_back(issue);
     }
     if (!problems.empty()) {
-        text += "\n\nPROBLEMS IN CONTENT FILES\n";
+        text += i18n::tr("\n\nPROBLEMS IN CONTENT FILES\n");
         for (const auto& issue : problems) {
             text += "- " + issue.to_string() + "\n";
         }
@@ -386,15 +387,15 @@ void TablesScreen::show_result(std::size_t index, bool animate) {
     lv_obj_scroll_to_y(result_scroll_, 0, LV_ANIM_OFF);
     std::string footer;
     if (index == 0) {
-        footer = "Latest roll";
+        footer = i18n::tr("Latest roll");
     } else {
-        footer = std::to_string(index) + (index == 1 ? " roll ago" : " rolls ago");
+        footer = std::to_string(index) + (index == 1 ? i18n::tr(" roll ago") : i18n::tr(" rolls ago"));
     }
     if (const auto when = clock_time(result.time); !when.empty()) {
-        footer += ", " + when;
+        footer += i18n::tr(", ") + when;
     }
     if (history_.size() > 1) {
-        footer += "   Z older / C newer";
+        footer += i18n::tr("   Z older / C newer");
     }
     set_text(result_footer_, footer);
     anim_final_roll_ = result.roll;
@@ -415,7 +416,7 @@ void TablesScreen::show_result(std::size_t index, bool animate) {
 void TablesScreen::roll(const std::string& table_id) {
     auto result = library_.roll(table_id, services().random);
     if (!result) {
-        message("That table is gone. Press U to reload.", ToastTone::Error);
+        message(i18n::tr("That table is gone. Press U to reload."), ToastTone::Error);
         return;
     }
     result->time = model::table::wall_clock_now();
@@ -432,7 +433,7 @@ void TablesScreen::save_to_campaign(std::size_t index) {
     const auto& result = history_.at(index);
     std::string text = result.table_name;
     if (!result.roll.empty()) {
-        text += " (" + result.roll + ")";
+        text += i18n::tr(" (") + result.roll + i18n::tr(")");
     }
     std::string body = result.text;
     for (auto& ch : body) {
@@ -440,12 +441,12 @@ void TablesScreen::save_to_campaign(std::size_t index) {
             ch = ';';
         }
     }
-    text += ": " + body;
+    text += i18n::tr(": ") + body;
     const model::campaign::CampaignStore store(services().store);
     if (const auto session = store.log_to_current(text, model::table::wall_clock_now(), services().random)) {
-        message("Saved to the " + *session + " log", ToastTone::Success);
+        message(i18n::tr("Saved to the ") + *session + i18n::tr(" log"), ToastTone::Success);
     } else {
-        message("Could not save to the campaign", ToastTone::Error);
+        message(i18n::tr("Could not save to the campaign"), ToastTone::Error);
     }
 }
 
@@ -463,11 +464,11 @@ void TablesScreen::reload() {
         show_categories();
     }
     if (problems > 0) {
-        message(std::to_string(listed) + " tables, " + std::to_string(problems) +
-                    (problems == 1 ? " problem" : " problems") + ": H shows it",
+        message(std::to_string(listed) + i18n::tr(" tables, ") + std::to_string(problems) +
+                    (problems == 1 ? i18n::tr(" problem") : i18n::tr(" problems")) + i18n::tr(": H shows it"),
                 ToastTone::Warning);
     } else {
-        message(std::to_string(listed) + " tables loaded", ToastTone::Success);
+        message(std::to_string(listed) + i18n::tr(" tables loaded"), ToastTone::Success);
     }
 }
 
@@ -501,7 +502,7 @@ bool TablesScreen::confirm(const char* what) {
     }
     pending_confirm_ = what;
     pending_confirm_at_ = now;
-    message(std::string("Press again to ") + what, ToastTone::Warning);
+    message(std::string(i18n::tr("Press again to ")) + what, ToastTone::Warning);
     return false;
 }
 
@@ -524,7 +525,7 @@ void TablesScreen::tick_animation() {
             const auto dice = anim_final_roll_.substr(0, colon);
             const auto bounds = model::rolltable::dice_bounds(dice);
             const int value = bounds ? services().random.range(bounds->first, bounds->second) : 0;
-            set_text(result_roll_, dice + ": " + std::to_string(value));
+            set_text(result_roll_, dice + i18n::tr(": ") + std::to_string(value));
         } else {
             static const char* kDots[] = {".", "..", "..."};
             set_text(result_roll_, kDots[(elapsed / 90) % 3]);
@@ -610,7 +611,7 @@ bool TablesScreen::handle_key(uint32_t key, bool long_pressed) {
             return true;
         case 'm':
             services().sound.set_effects_enabled(model::settings::toggle_roll_sound(services().store));
-            message(services().sound.effects_enabled() ? "Roll sound on" : "Roll sound off");
+            message(services().sound.effects_enabled() ? i18n::tr("Roll sound on") : i18n::tr("Roll sound off"));
             return true;
         default:
             break;
@@ -658,7 +659,7 @@ bool TablesScreen::handle_key(uint32_t key, bool long_pressed) {
                 if (viewing_ + 1 < history_.size()) {
                     show_result(viewing_ + 1, false);
                 } else {
-                    message("That is the oldest result");
+                    message(i18n::tr("That is the oldest result"));
                 }
                 return true;
             }
@@ -666,7 +667,7 @@ bool TablesScreen::handle_key(uint32_t key, bool long_pressed) {
                 if (viewing_ > 0) {
                     show_result(viewing_ - 1, false);
                 } else {
-                    message("That is the newest result");
+                    message(i18n::tr("That is the newest result"));
                 }
                 return true;
             }
@@ -708,12 +709,12 @@ bool TablesScreen::handle_key(uint32_t key, bool long_pressed) {
                 return true;
             }
             if (key == LV_KEY_BACKSPACE || key == LV_KEY_DEL) {
-                if (!history_.empty() && confirm("clear the log")) {
+                if (!history_.empty() && confirm(i18n::tr("clear the log"))) {
                     history_.clear();
                     save_state();
                     before_log_ = before_log_ == Mode::Result ? Mode::Tables : before_log_;
                     show_log();
-                    message("Log cleared");
+                    message(i18n::tr("Log cleared"));
                 }
                 return true;
             }
@@ -728,17 +729,17 @@ bool TablesScreen::handle_key(uint32_t key, bool long_pressed) {
 view::KeyHints TablesScreen::hints() const {
     switch (mode_) {
         case Mode::Categories:
-            return {{"F/X", "Move"}, {"ENT", "Open"}, {"L", "Log"}, {"H", "Help"}};
+            return {{"F/X", i18n::tr("Move")}, {"ENT", i18n::tr("Open")}, {"L", i18n::tr("Log")}, {"H", i18n::tr("Help")}};
         case Mode::Tables:
-            return {{"ENT", "Roll"}, {"ESC", "Back"}, {"L", "Log"}, {"H", "Help"}};
+            return {{"ENT", i18n::tr("Roll")}, {"ESC", i18n::tr("Back")}, {"L", i18n::tr("Log")}, {"H", i18n::tr("Help")}};
         case Mode::Result:
-            return {{"ENT", "Again"}, {"Z/C", "Older/Newer"}, {"S", "To session"}, {"H", "Help"}};
+            return {{"ENT", i18n::tr("Again")}, {"Z/C", i18n::tr("Older/Newer")}, {"S", i18n::tr("To session")}, {"H", i18n::tr("Help")}};
         case Mode::Log:
-            return {{"ENT", "Open"}, {"S", "To session"}, {"BKSP x2", "Clear"}, {"ESC", "Back"}};
+            return {{"ENT", i18n::tr("Open")}, {"S", i18n::tr("To session")}, {"BKSP x2", i18n::tr("Clear")}, {"ESC", i18n::tr("Back")}};
         case Mode::Help:
             break;
     }
-    return {{"F/X", "Scroll"}, {"ESC", "Back"}};
+    return {{"F/X", i18n::tr("Scroll")}, {"ESC", i18n::tr("Back")}};
 }
 
 view::KeyHints TablesScreen::help() const {
@@ -746,46 +747,46 @@ view::KeyHints TablesScreen::help() const {
     switch (mode_) {
         case Mode::Categories:
             rows = {
-                {"F / X", "Choose a category"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"ENTER", "Open it"},
+                {"F / X", i18n::tr("Choose a category")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"ENTER", i18n::tr("Open it")},
             };
             break;
         case Mode::Tables:
             rows = {
-                {"F / X", "Choose a table"},
-                {"ENTER R SPACE", "Roll on it"},
-                {"ESC or Z", "Back to the categories"},
+                {"F / X", i18n::tr("Choose a table")},
+                {"ENTER R SPACE", i18n::tr("Roll on it")},
+                {i18n::tr("ESC or Z"), i18n::tr("Back to the categories")},
             };
             break;
         case Mode::Result:
             rows = {
-                {"ENTER R SPACE", "Roll again on this table"},
-                {"Z / C", "Older / newer result"},
-                {"F / X", "Scroll a long result"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"S", "Save it to the session log"},
-                {"ESC", "Back to the tables"},
+                {"ENTER R SPACE", i18n::tr("Roll again on this table")},
+                {"Z / C", i18n::tr("Older / newer result")},
+                {"F / X", i18n::tr("Scroll a long result")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"S", i18n::tr("Save it to the session log")},
+                {"ESC", i18n::tr("Back to the tables")},
             };
             break;
         case Mode::Log:
             rows = {
-                {"F / X", "Choose a result"},
-                {"ENTER", "Open it in full"},
-                {"S", "Save it to the session log"},
-                {"BKSP twice", "Clear the log"},
-                {"ESC", "Back"},
+                {"F / X", i18n::tr("Choose a result")},
+                {"ENTER", i18n::tr("Open it in full")},
+                {"S", i18n::tr("Save it to the session log")},
+                {i18n::tr("BKSP twice"), i18n::tr("Clear the log")},
+                {"ESC", i18n::tr("Back")},
             };
             break;
         case Mode::Help:
-            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
+            return {{"F / X", i18n::tr("Scroll")}, {"Fn+L / Fn+M", i18n::tr("Page up / down")}, {i18n::tr("ESC or H"), i18n::tr("Back")}};
     }
     const view::KeyHints common = {
-        {"", "Anywhere in roll tables"},
-        {"L", "Log of earlier results"},
-        {"U", "Reload tables from files"},
-        {"M", "Roll sound on / off"},
-        {"H or ?", "Full guide, your own tables"},
+        {"", i18n::tr("Anywhere in roll tables")},
+        {"L", i18n::tr("Log of earlier results")},
+        {"U", i18n::tr("Reload tables from files")},
+        {"M", i18n::tr("Roll sound on / off")},
+        {i18n::tr("H or ?"), i18n::tr("Full guide, your own tables")},
     };
     rows.insert(rows.end(), common.begin(), common.end());
     return rows;

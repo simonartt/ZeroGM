@@ -2,8 +2,8 @@
   "id": "names.sunward.given.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Sunward given names",
-  "category": "Names",
+  "name": "向阳名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

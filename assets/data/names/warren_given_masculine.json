@@ -2,8 +2,8 @@
   "id": "names.warren.given.masculine",
   "type": "roll_table",
   "version": 1,
-  "name": "Warren masculine given names",
-  "category": "Names",
+  "name": "巢穴男性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

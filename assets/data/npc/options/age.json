@@ -2,43 +2,43 @@
   "id": "npc.options.age",
   "type": "option_list",
   "version": 1,
-  "label": "Age",
+  "label": "年龄",
   "options": [
     {
       "id": "youth",
-      "name": "Youth",
+      "name": "少年",
       "weight": 1,
-      "description": "Barely grown, eager or reckless."
+      "description": "刚长成，热心或莽撞。"
     },
     {
       "id": "young",
-      "name": "Young adult",
+      "name": "青年",
       "weight": 3,
-      "description": "Grown, still finding their way."
+      "description": "已成年，还在找自己的路。"
     },
     {
       "id": "adult",
-      "name": "Adult",
+      "name": "壮年",
       "weight": 4,
-      "description": "In the prime of life."
+      "description": "正当人生最好的时候。"
     },
     {
       "id": "middle",
-      "name": "Middle-aged",
+      "name": "中年",
       "weight": 3,
-      "description": "Settled, with a past behind them."
+      "description": "安定下来，身后已有一段过往。"
     },
     {
       "id": "old",
-      "name": "Old",
+      "name": "老年",
       "weight": 2,
-      "description": "Grey, slower, full of stories."
+      "description": "头发灰白，动作慢了，故事很多。"
     },
     {
       "id": "ancient",
-      "name": "Ancient",
+      "name": "高龄",
       "weight": 1,
-      "description": "Far older than anyone around them."
+      "description": "比周围所有人都老得多。"
     }
   ]
 }

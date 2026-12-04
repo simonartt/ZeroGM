@@ -2,13 +2,13 @@
   "id": "dungeon.name.theme.mine",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: mine",
-  "category": "Dungeons",
+  "name": "地下城名：矿坑",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The {Old|Abandoned|Cursed|Deep|Flooded} {Silver|Iron|Copper|Gold|Gem} Mine",
-    "{@dungeon.founder}'s {Dig|Strike|Shaft|Folly}",
-    "The {Long|Black|Glittering|Singing} {Seam|Gallery|Workings}",
-    "{Dwarf|Widow|Hangman|Lucky} {Hill|Shaft|Pit}"
+    "{古老|废弃|受诅咒|深邃|被淹}的{银|铁|铜|金|宝石}矿",
+    "{@dungeon.founder}的{挖掘|矿脉|竖井|愚行}",
+    "{漫长|漆黑|闪光|呜唱}的{矿层|巷道|矿道}",
+    "{矮人|寡妇|绞刑吏|幸运}{丘|竖井|矿坑}"
   ]
 }

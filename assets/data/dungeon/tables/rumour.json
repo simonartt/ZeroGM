@@ -2,19 +2,19 @@
   "id": "dungeon.rumour",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon rumours",
-  "category": "Dungeons",
+  "name": "地下城传闻",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "\"There's a door down there that only opens for the dead.\" (true)",
-    "\"Gold enough for a king, they say.\" (half true)",
-    "\"The last group came back with no shadows.\" (false)",
-    "\"Don't trust anyone you meet inside.\" (true)",
-    "\"There's another way in, from the river.\" (true)",
-    "\"The thing inside is asleep, and must not be woken.\" (half true)",
-    "\"It's haunted by its founder.\" (false)",
-    "\"The traps are all in the first rooms.\" (false)",
-    "\"A friend of a friend got rich in there.\" (true)",
-    "\"Every full moon, the doors open by themselves.\" (half true)"
+    "“下面有一扇门，只为死人打开。”（真）",
+    "“他们说，那儿的金子够养一个国王。”（半真）",
+    "“上一队人回来时没了影子。”（假）",
+    "“在里面遇到的任何人，都别信。”（真）",
+    "“还有一条从河里进去的路。”（真）",
+    "“里面的东西睡着了，绝不能唤醒。”（半真）",
+    "“它被奠基者的鬼魂缠着。”（假）",
+    "“陷阱全在头几间房里。”（假）",
+    "“朋友的熟人，在那儿发了财。”（真）",
+    "“每逢满月，门会自己打开。”（半真）"
   ]
 }

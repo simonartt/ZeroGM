@@ -2,9 +2,9 @@
   "id": "names.warren",
   "type": "roll_table",
   "version": 1,
-  "name": "Warren names",
-  "category": "Names",
-  "description": "Scrappy goblin names, e.g. Nixa Lampsniffer, Snagbit Rustfinger",
+  "name": "巢穴人名",
+  "category": "人名",
+  "description": "机灵的地精名字，如 Nixa Lampsniffer、Snagbit Rustfinger",
   "entries": [
     {
       "text": "{@names.warren.given.$gender} {@names.warren.family}",

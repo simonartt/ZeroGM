@@ -3,7 +3,7 @@
   "type": "roll_table",
   "version": 1,
   "name": "Dungeon hooks",
-  "category": "Dungeons",
+  "category": "地下城",
   "hidden": true,
   "entries": [
     "a frightened villager offers everything they have",

@@ -2,19 +2,19 @@
   "id": "npc.attitude.helpful",
   "type": "roll_table",
   "version": 1,
-  "name": "Attitude: helpful",
-  "category": "NPCs",
+  "name": "态度：热心",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Helpful: offers directions, a meal and a warning",
-    "Helpful: knows someone who can help, and fetches them",
-    "Helpful: insists on lending something useful",
-    "Helpful: shares what they know, freely",
-    "Helpful: will vouch for the party",
-    "Helpful: puts their own work aside to help",
-    "Helpful: eager, sometimes too eager",
-    "Helpful: practical and quick to fix things",
-    "Helpful: offers a place to sleep",
-    "Helpful: expects nothing back, but remembers kindness"
+    "热心：指路，管一顿饭，还捎一句警告",
+    "热心：认识能帮忙的人，还把人领来",
+    "热心：非要借你一件用得上的东西",
+    "热心：知道什么就说什么",
+    "热心：愿意为队伍作保",
+    "热心：放下自己的活来帮忙",
+    "热心：急切，有时急切过头",
+    "热心：务实，修起东西来很快",
+    "热心：给你腾个睡觉的地方",
+    "热心：不求回报，但会记着这份情"
   ]
 }

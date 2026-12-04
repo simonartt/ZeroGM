@@ -2,8 +2,8 @@
   "id": "dungeon.hazard.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: any",
-  "category": "Dungeons",
+  "name": "地下城危险：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
     "{@dungeon.hazard.common}"

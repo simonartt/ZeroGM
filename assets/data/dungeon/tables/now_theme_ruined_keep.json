@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.ruined_keep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: ruined keep",
-  "category": "Dungeons",
+  "name": "地下城居民：废弃要塞",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "deserters who have made themselves lords of the ruin",
-    "a goblin war band using it as a fort",
-    "the ghosts of the garrison, still on duty",
-    "an ambitious mercenary captain and her company",
-    "a dragon's servants, preparing it for their master",
-    "squatters, and the thing in the dungeon they feed"
+    "自立为废堡之主的逃兵",
+    "把这里当堡垒的地精战团",
+    "守备队的鬼魂，仍在值勤",
+    "野心勃勃的佣兵队长和她的队伍",
+    "为巨龙主人打理此地的仆从",
+    "占屋者，以及他们在地牢里喂养的东西"
   ]
 }

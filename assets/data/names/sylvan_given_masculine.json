@@ -2,8 +2,8 @@
   "id": "names.sylvan.given.masculine",
   "type": "roll_table",
   "version": 1,
-  "name": "Sylvan masculine given names",
-  "category": "Names",
+  "name": "森语男性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     {

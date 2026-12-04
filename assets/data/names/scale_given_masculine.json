@@ -2,8 +2,8 @@
   "id": "names.scale.given.masculine",
   "type": "roll_table",
   "version": 1,
-  "name": "Scale masculine given names",
-  "category": "Names",
+  "name": "鳞族男性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     "{Ssa|Ixa|Tzi|Ka|Sha|Zor|Isa|Vash|Tlic|Szal|Xi|Hesh|Grra|Thak}{rith|kka|ssar|thix|lak|zek|tl|ssi|ruk|gor}"

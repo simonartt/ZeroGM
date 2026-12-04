@@ -2,9 +2,9 @@
   "id": "npc.hook.any",
   "type": "roll_table",
   "version": 1,
-  "name": "NPC hooks",
-  "category": "NPCs",
-  "description": "Why the party gets involved",
+  "name": "NPC 钩子",
+  "category": "NPC",
+  "description": "队伍为何会被卷进来",
   "entries": [
     "{@npc.hook.everyday}",
     "{@npc.hook.grim}",

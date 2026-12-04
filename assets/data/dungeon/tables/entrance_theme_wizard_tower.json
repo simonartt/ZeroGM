@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.wizard_tower",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: wizard tower",
-  "category": "Dungeons",
+  "name": "地下城入口：法师塔",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "A door with no handle that opens when you speak to it.",
-    "A broken window on the first floor, reached by climbing the ivy.",
-    "A cellar door hidden in the herb garden.",
-    "A spiral stair that starts outside the tower.",
-    "A gate guarded by a statue that asks a question."
+    "一扇没有门把的门，你对它说话它才开。",
+    "二层一扇破窗，得顺着常春藤爬上去。",
+    "药草园里藏着的酒窖门。",
+    "一段从塔外起头的螺旋阶梯。",
+    "一道由会提问的石像看守的大门。"
   ]
 }

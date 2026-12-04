@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.sewer",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: sewer",
-  "category": "Dungeons",
+  "name": "地下城守卫者：下水道",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the rat king, a knot of rats that thinks as one",
-    "the thieves' master in her dry throne room",
-    "a giant albino crocodile",
-    "the cult leader and the thing they feed",
-    "a sludge that has eaten a hundred people's things"
+    "鼠王，一团如同一体的老鼠",
+    "盗贼头子待在她干燥的堂屋里",
+    "一条白化巨鳄",
+    "邪教首领和他们喂养的东西",
+    "吞掉了上百人物件的污泥"
   ]
 }

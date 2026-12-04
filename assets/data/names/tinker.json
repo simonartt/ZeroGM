@@ -2,9 +2,9 @@
   "id": "names.tinker",
   "type": "roll_table",
   "version": 1,
-  "name": "Tinker names",
-  "category": "Names",
-  "description": "Gnomish-sounding names, e.g. Quilla Cogwobble, Sprocket Brasstwist",
+  "name": "巧匠人名",
+  "category": "人名",
+  "description": "带侏儒腔的名字，如 Quilla Cogwobble、Sprocket Brasstwist",
   "entries": [
     {
       "text": "{@names.tinker.given.$gender} {@names.tinker.family}",

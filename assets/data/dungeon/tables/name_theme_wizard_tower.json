@@ -2,13 +2,13 @@
   "id": "dungeon.name.theme.wizard_tower",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: wizard tower",
-  "category": "Dungeons",
+  "name": "地下城名：法师塔",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The {Leaning|Crooked|Glass|Starlit|Silent} Tower of {@dungeon.founder}",
-    "{@dungeon.founder}'s {Spire|Observatory|Sanctum|Folly}",
-    "The {Thousand Steps|Crooked Stair|Last Lesson}",
-    "The {Burning|Frozen|Shifting|Hollow} {Spire|Tower}"
+    "{@dungeon.founder}的{倾斜|歪斜|琉璃|星光|寂静}高塔",
+    "{@dungeon.founder}的{尖塔|观星台|圣所|愚行}",
+    "{千级阶|歪斜楼梯|最后一课}",
+    "{燃烧|封冻|浮动|空寂}的{尖塔|高塔}"
   ]
 }

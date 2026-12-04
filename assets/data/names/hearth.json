@@ -2,16 +2,16 @@
   "id": "names.hearth",
   "type": "roll_table",
   "version": 1,
-  "name": "Hearthland names",
-  "category": "Names",
-  "description": "Plain country names, e.g. Tobin Millcroft, Wren Ashby",
+  "name": "炉乡人名",
+  "category": "人名",
+  "description": "质朴的乡野名字，如 Tobin Millcroft、Wren Ashby",
   "entries": [
     {
       "text": "{@names.hearth.given.$gender} {@names.hearth.family}",
       "weight": 6
     },
     "{@names.hearth.given.$gender}",
-    "{@names.hearth.given.$gender} of {Hollow End|Mill Lane|the Crossroads|Fen Farm|Upper Wold|the Old Bridge|Rookery Hill|Bramble Cross}",
-    "{@names.hearth.given.$gender} {the Younger|the Elder|Half-Penny|Redhand|Longshanks|Quickstep}"
+    "{@names.hearth.given.$gender} of {空心巷|磨坊巷|十字路口|沼泽农庄|上沃尔德|旧桥|鸦巢丘|荆棘十字}",
+    "{@names.hearth.given.$gender} {小辈|长辈|半便士|红手|长腿|快步}"
   ]
 }

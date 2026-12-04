@@ -2,19 +2,19 @@
   "id": "npc.looks.people.mixed",
   "type": "roll_table",
   "version": 1,
-  "name": "People: mixed",
-  "category": "NPCs",
+  "name": "族类：混血",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Features from two peoples that never quite settle",
-    "Slightly pointed ears hidden under a hood",
-    "Small tusks they file down",
-    "Eyes of one people, smile of another",
-    "Taller than either parent's folk",
-    "A face strangers stare at, trying to place",
-    "Fine features and heavy bones",
-    "Skin with a faint green tinge",
-    "Hair that grows in two colours",
-    "Dresses to blend in, and never does"
+    "两种族的特征始终融不到一处",
+    "兜帽下藏着略尖的耳朵",
+    "被磨短的小獠牙",
+    "一族人的眼睛，另一族人的笑",
+    "比父母任何一族都高",
+    "一张让人盯着想辨认来历的脸",
+    "精细的五官配粗重的骨架",
+    "皮肤带一层淡淡的绿",
+    "长出两种颜色的头发",
+    "打扮得想融入人群，却从来融不进去"
   ]
 }

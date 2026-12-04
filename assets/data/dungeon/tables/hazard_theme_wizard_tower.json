@@ -2,14 +2,14 @@
   "id": "dungeon.hazard.theme.wizard_tower",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon hazards: wizard tower",
-  "category": "Dungeons",
+  "name": "地下城危险：法师塔",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "a ward that throws intruders across the room",
-    "an unstable potion that explodes when moved",
-    "gravity that pulls towards a wall",
-    "a time loop that repeats the last minute",
+    "把闯入者甩过整个房间的结界",
+    "一挪就炸的不稳定药水",
+    "朝墙壁拉扯的重力",
+    "不断重演最后一分钟的时间回环",
     "{@dungeon.hazard.common}"
   ]
 }

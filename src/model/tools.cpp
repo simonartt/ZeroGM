@@ -4,19 +4,21 @@
 
 #include "tools.h"
 
+#include "i18n.h"
+
 namespace model {
 namespace {
 
 const std::vector<ToolInfo>& all_tools() {
     static const std::vector<ToolInfo> tools = {
-        {AppPage::Dice, "Dice roller", "Roll any dice formula", "M1", true, '1'},
-        {AppPage::Timers, "Timers & counters", "Countdowns, trackers, initiative", "M2", true, '2'},
-        {AppPage::Tables, "Roll tables", "Encounters, events, rumours, loot", "M3", true, '3'},
-        {AppPage::Campaign, "Campaign hub", "Characters, NPCs, places, sessions", "M4", true, '4'},
-        {AppPage::Npcs, "NPC generator", "Names, looks, motives, secrets", "M5", true, '5'},
-        {AppPage::Dungeons, "Dungeon generator", "Rooms, threats and treasure", "M6", true, '6'},
-        {AppPage::Settings, "Settings", "Theme, sounds, dice, reset data", "M7", true, '7'},
-        {AppPage::Gallery, "Widget gallery", "Developer test bench", "M0", true, '0'},
+        {AppPage::Dice, i18n::tr("Dice roller"), i18n::tr("Roll any dice formula"), "M1", true, '1'},
+        {AppPage::Timers, i18n::tr("Timers & counters"), i18n::tr("Countdowns, trackers, initiative"), "M2", true, '2'},
+        {AppPage::Tables, i18n::tr("Roll tables"), i18n::tr("Encounters, events, rumours, loot"), "M3", true, '3'},
+        {AppPage::Campaign, i18n::tr("Campaign hub"), i18n::tr("Characters, NPCs, places, sessions"), "M4", true, '4'},
+        {AppPage::Npcs, i18n::tr("NPC generator"), i18n::tr("Names, looks, motives, secrets"), "M5", true, '5'},
+        {AppPage::Dungeons, i18n::tr("Dungeon generator"), i18n::tr("Rooms, threats and treasure"), "M6", true, '6'},
+        {AppPage::Settings, i18n::tr("Settings"), i18n::tr("Theme, sounds, dice, reset data"), "M7", true, '7'},
+        {AppPage::Gallery, i18n::tr("Widget gallery"), i18n::tr("Developer test bench"), "M0", true, '0'},
     };
     return tools;
 }

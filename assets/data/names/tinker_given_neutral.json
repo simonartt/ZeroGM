@@ -2,8 +2,8 @@
   "id": "names.tinker.given.neutral",
   "type": "roll_table",
   "version": 1,
-  "name": "Tinker neutral given names",
-  "category": "Names",
+  "name": "巧匠中性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     "{Cog|Dabble|Fidget|Gimble|Nib|Pip|Spark|Tinsel|Whistle|Widget|Bauble|Ratchet|Sprig|Twiddle}"

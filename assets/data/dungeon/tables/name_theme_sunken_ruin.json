@@ -2,13 +2,13 @@
   "id": "dungeon.name.theme.sunken_ruin",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: sunken ruin",
-  "category": "Dungeons",
+  "name": "地下城名：沉没遗迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The {Drowned|Sunken|Weeping|Silted} {Halls|City|Palace|Temple} of {@dungeon.founder}",
-    "{Tide|Salt|Mire|Lake} {Hall|Court|Throne|Deep}",
-    "The {Green|Grey|Murky|Pearl} {Deeps|Depths|Vaults}",
-    "The {Drowned|Last|Lost} {King's|Queen's|Prince's} {Court|Palace}"
+    "{@dungeon.founder}的{沉没|陷落|哀泣|淤积}{厅堂|之城|宫殿|神殿}",
+    "{潮|盐|泥|湖}{厅|庭院|王座|深处}",
+    "{碧绿|灰白|浑浊|珍珠}的{深海|深处|宝库}",
+    "{沉没|末代|失落}的{国王|女王|王子}{宫廷|宫殿}"
   ]
 }

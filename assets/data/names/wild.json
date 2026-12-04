@@ -2,9 +2,9 @@
   "id": "names.wild",
   "type": "roll_table",
   "version": 1,
-  "name": "Wild names",
-  "category": "Names",
-  "description": "Beastfolk names that describe, e.g. Rain-in-Grass, Swift-Tail of the Red Hills herd",
+  "name": "荒野人名",
+  "category": "人名",
+  "description": "会描摹本性的兽民名字，如 Rain-in-Grass、Swift-Tail of the Red Hills herd",
   "entries": [
     {
       "text": "{@names.wild.given.$gender} {@names.wild.family}",

@@ -2,10 +2,10 @@
   "id": "names.scale.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Scale family names",
-  "category": "Names",
+  "name": "鳞族姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
-    "of the {Warm Stone|Deep Pool|Sun Rock|Reed Bed|Black Mud|Green Shallows|Old Shell|Ninth Egg} clutch"
+    "of the {暖石|深潭|日岩|苇床|黑泥|绿浅滩|旧壳|第九枚蛋} clutch"
   ]
 }

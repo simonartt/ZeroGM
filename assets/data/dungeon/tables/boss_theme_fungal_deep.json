@@ -2,14 +2,14 @@
   "id": "dungeon.boss.theme.fungal_deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon bosses: fungal deep",
-  "category": "Dungeons",
+  "name": "地下城守卫者：真菌深窟",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "the heart of the fungus, which speaks through its servants",
-    "the druid, wearing the fungus like a crown",
-    "a fungus-ridden giant",
-    "the mushroom-folk king on his throne of caps",
-    "a beast made of a hundred spore-ridden bodies"
+    "真菌之心，借仆从之口说话",
+    "那位德鲁伊，把真菌当作王冠戴着",
+    "一个长满真菌的巨人",
+    "蘑菇人国王，坐在菌盖王座上",
+    "由上百具染菌躯体拼成的怪物"
   ]
 }

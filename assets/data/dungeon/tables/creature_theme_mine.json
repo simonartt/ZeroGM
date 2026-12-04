@@ -2,19 +2,19 @@
   "id": "dungeon.creature.theme.mine",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: mine",
-  "category": "Dungeons",
+  "name": "地下城生物：矿井",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{2d6} kobolds with picks and slings",
-    "{1d4} claim jumpers with crossbows",
-    "a rock-eating burrower",
-    "{1d6} ghostly miners",
-    "a cave bear living in the stope",
-    "{1d4} deep dwellers with eyes like lamps",
-    "a giant centipede",
-    "a stone golem the dwarves left behind",
-    "a living crystal growth",
-    "{1d6+1} outlaws"
+    "{2d6} 个带着镐和投石的狗头人",
+    "{1d4} 名持弩的抢矿者",
+    "一头吃石头的掘地兽",
+    "{1d6} 个鬼魂矿工",
+    "一头住在采空区的洞穴熊",
+    "{1d4} 名眼睛像灯的深居者",
+    "一条巨蜈蚣",
+    "矮人留下的一具石魔像",
+    "一丛活的水晶",
+    "{1d6+1} 名亡命徒"
   ]
 }

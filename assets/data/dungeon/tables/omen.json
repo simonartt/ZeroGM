@@ -2,17 +2,17 @@
   "id": "dungeon.omen",
   "type": "roll_table",
   "version": 1,
-  "name": "Signs of others",
-  "category": "Dungeons",
+  "name": "他人的踪迹",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "distant footsteps that stop when you stop",
-    "a scream, far off, cut short",
-    "a cold wind that blows out a torch",
-    "fresh blood on the floor, leading away",
-    "an echo of voices arguing",
-    "a dropped coin rolling out of the dark",
-    "the smell of cooking",
-    "a door slamming somewhere ahead"
+    "远处的脚步声，你一停它也停",
+    "一声尖叫，从很远处传来，又骤然中断",
+    "一阵冷风把火把吹灭",
+    "地上新鲜的血迹，一路延伸到别处",
+    "争吵声的回响",
+    "一枚掉落的钱币从黑暗里滚出来",
+    "煮食的气味",
+    "前方某处砰地关上一扇门"
   ]
 }

@@ -3,6 +3,7 @@
  */
 
 #include "content.h"
+#include "i18n.h"
 #include "random.h"
 #include "npc.h"
 #include "roll_tables.h"
@@ -251,9 +252,15 @@ TEST_CASE("built-in tables link up and roll cleanly") {
     for (const auto& issue : library.issues()) {
         FAIL_CHECK(issue.to_string());
     }
-    CHECK(library.categories() ==
-          std::vector<std::string>{"Encounters", "Events", "Travel", "Towns", "Rumours", "Loot", "NPCs", "Names", "Dungeons"});
-    CHECK(library.in_category("Encounters").size() == 10);
+    // Categories come from the content files, which are localised: expect the
+    // same names the app shows.
+    const std::vector<std::string> expected = {
+        i18n::tr("Encounters"), i18n::tr("Events"), i18n::tr("Travel"),   i18n::tr("Towns"),
+        i18n::tr("Rumours"),    i18n::tr("Loot"),   i18n::tr("NPCs"),     i18n::tr("Names"),
+        i18n::tr("Dungeons"),
+    };
+    CHECK(library.categories() == expected);
+    CHECK(library.in_category(i18n::tr("Encounters")).size() == 10);
 
     services::Random random(99);
     std::size_t tables = 0;

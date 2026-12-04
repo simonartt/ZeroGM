@@ -11,6 +11,7 @@
 #include "table_tools.h"
 #include "theme.h"
 #include "ui_const.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
@@ -100,7 +101,7 @@ void set_line(lv_obj_t* label, const std::string& text) {
 }
 
 const char* kGuide =
-    "N makes a new dungeon from your options. Walk the map with the arrow keys; "
+    i18n::tr("N makes a new dungeon from your options. Walk the map with the arrow keys; "
     "the line under the map says what is in the room. ENTER opens the room. "
     "S saves the whole dungeon to the campaign hub.\n"
     "\n"
@@ -165,7 +166,7 @@ const char* kGuide =
     "dungeon.room.theme.<theme> and dungeon.creature.theme.<theme> can be "
     "replaced or added for a new theme: copy dungeon/themes.json with the same "
     "id and add your theme. When a table for a theme is missing, the .any table "
-    "is used. Full details are in assets/data/README.md.";
+    "is used. Full details are in assets/data/README.md.");
 
 } // namespace
 
@@ -250,7 +251,7 @@ void DungeonScreen::build_content(lv_obj_t* content) {
                 room_ = 0;
                 show_map();
                 map_->reveal();
-                message("Opened " + engine_.name(*current()));
+                message(i18n::tr("Opened ") + engine_.name(*current()));
             }
         }
     });
@@ -441,7 +442,7 @@ std::string DungeonScreen::setting(const std::string& key) const {
 
 std::string DungeonScreen::choice_label(const std::string& option_key, const std::string& id) const {
     if (id.empty() || id == model::npc::kAny) {
-        return "Any";
+        return i18n::tr("Any");
     }
     return engine_.choice_name(option_key, id);
 }
@@ -475,12 +476,12 @@ void DungeonScreen::set_mode(Mode mode) {
 void DungeonScreen::show_map() {
     set_mode(Mode::Map);
     if (!engine_.ready()) {
-        set_line(header_, "No dungeon generator");
+        set_line(header_, i18n::tr("No dungeon generator"));
         set_line(badge_, "");
         map_->set_dungeon(nullptr);
         set_line(strip_title_, "");
         set_line(strip_info_, "");
-        message("Dungeon content is missing. H shows the problems", ToastTone::Error);
+        message(i18n::tr("Dungeon content is missing. H shows the problems"), ToastTone::Error);
         return;
     }
     refresh_map();
@@ -489,8 +490,8 @@ void DungeonScreen::show_map() {
 void DungeonScreen::refresh_map() {
     auto* dungeon = current();
     if (!dungeon) {
-        set_line(header_, "No dungeon yet");
-        set_line(badge_, "N makes one");
+        set_line(header_, i18n::tr("No dungeon yet"));
+        set_line(badge_, i18n::tr("N makes one"));
         map_->set_dungeon(nullptr);
         return;
     }
@@ -498,7 +499,7 @@ void DungeonScreen::refresh_map() {
     const auto name = engine_.name(*dungeon);
     std::string badge = engine_.summary(*dungeon);
     if (!dungeon->saved_id.empty()) {
-        badge = "Saved  " + badge;
+        badge = i18n::tr("Saved  ") + badge;
     }
     // The name gets the room it needs (up to 205 px), the badge the rest.
     const int32_t total = view::kScreenWidth - 2 * kPad - 8;
@@ -519,10 +520,10 @@ void DungeonScreen::refresh_strip() {
     if (!dungeon) return;
     const auto& room = dungeon->rooms[static_cast<std::size_t>(room_)];
     std::string title = engine_.room_title(*dungeon, room_);
-    if (room.role == RoomRole::Entrance) title += "  (way in)";
-    if (room.role == RoomRole::Goal) title += "  (goal)";
+    if (room.role == RoomRole::Entrance) title += i18n::tr("  (way in)");
+    if (room.role == RoomRole::Goal) title += i18n::tr("  (goal)");
     std::string info = engine_.room_summary(*dungeon, room_);
-    if (room.visited) info = "Visited.  " + info;
+    if (room.visited) info = i18n::tr("Visited.  ") + info;
     const int32_t total = view::kScreenWidth - 2 * kPad - 8;
     const int32_t title_width = std::min<int32_t>(190, text_width(strip_title_, title) + 2);
     lv_obj_set_width(strip_title_, title_width);
@@ -550,14 +551,14 @@ void DungeonScreen::show_room(int room) {
     const auto& r = dungeon->rooms[static_cast<std::size_t>(room)];
     set_text(room_title_, engine_.room_title(*dungeon, room));
     std::string badge;
-    if (r.role == RoomRole::Entrance) badge = "Way in";
-    if (r.role == RoomRole::Goal) badge = "Goal";
-    if (r.visited) badge += badge.empty() ? "Visited" : ", visited";
+    if (r.role == RoomRole::Entrance) badge = i18n::tr("Way in");
+    if (r.role == RoomRole::Goal) badge = i18n::tr("Goal");
+    if (r.visited) badge += badge.empty() ? i18n::tr("Visited") : i18n::tr(", visited");
     set_text(room_badge_, badge);
     set_text(room_text_, engine_.room_text(*dungeon, room));
     lv_obj_scroll_to_y(room_scroll_, 0, LV_ANIM_OFF);
-    set_text(room_footer_, std::to_string(room + 1) + " of " + std::to_string(dungeon->rooms.size()) +
-                               "   Z / C other rooms   F / X scroll");
+    set_text(room_footer_, std::to_string(room + 1) + i18n::tr(" of ") + std::to_string(dungeon->rooms.size()) +
+                               i18n::tr("   Z / C other rooms   F / X scroll"));
     if (mode_ != Mode::Room) {
         set_mode(Mode::Room);
     }
@@ -576,27 +577,27 @@ void DungeonScreen::show_rooms() {
         item.subtitle = engine_.room_summary(*dungeon, i);
         if (room.role == RoomRole::Entrance) {
             item.icon = view::ICON_SIGN_OUT;
-            item.badge = "way in";
+            item.badge = i18n::tr("way in");
         } else if (room.role == RoomRole::Goal) {
             item.icon = view::ICON_SKULL;
-            item.badge = "goal";
+            item.badge = i18n::tr("goal");
         }
         if (room.visited) {
-            item.badge = item.badge.empty() ? "visited" : item.badge + ", visited";
+            item.badge = item.badge.empty() ? i18n::tr("visited") : item.badge + i18n::tr(", visited");
             item.dimmed = true;
         }
         items.push_back(std::move(item));
     }
-    list_->set_empty_text("No rooms.");
+    list_->set_empty_text(i18n::tr("No rooms."));
     list_->set_items(std::move(items));
     list_->set_selected(static_cast<std::size_t>(room_));
     set_mode(Mode::Rooms);
-    set_line(header_, "Rooms");
+    set_line(header_, i18n::tr("Rooms"));
     lv_obj_set_width(header_, 150);
     lv_obj_set_width(badge_, 150);
     lv_obj_set_x(badge_, view::kScreenWidth - 150 - kPad - 4);
-    set_line(badge_, std::to_string(dungeon->visited_count()) + " of " + std::to_string(dungeon->rooms.size()) +
-                         " visited");
+    set_line(badge_, std::to_string(dungeon->visited_count()) + i18n::tr(" of ") + std::to_string(dungeon->rooms.size()) +
+                         i18n::tr(" visited"));
 }
 
 void DungeonScreen::show_overview() {
@@ -604,10 +605,10 @@ void DungeonScreen::show_overview() {
     if (!dungeon) return;
     guide_->set_title(engine_.name(*dungeon));
     std::string text = engine_.overview_text(*dungeon);
-    text += "\n\nPROGRESS\n" + std::to_string(dungeon->visited_count()) + " of " +
-            std::to_string(dungeon->rooms.size()) + " rooms visited.";
+    text += i18n::tr("\n\nPROGRESS\n") + std::to_string(dungeon->visited_count()) + i18n::tr(" of ") +
+            std::to_string(dungeon->rooms.size()) + i18n::tr(" rooms visited.");
     if (!dungeon->saved_id.empty()) {
-        text += " Saved to " + (dungeon->saved_campaign.empty() ? std::string("the campaign") : dungeon->saved_campaign) +
+        text += i18n::tr(" Saved to ") + (dungeon->saved_campaign.empty() ? std::string(i18n::tr("the campaign")) : dungeon->saved_campaign) +
                 ".";
     }
     guide_->set_body(text);
@@ -630,7 +631,7 @@ void DungeonScreen::show_options(std::size_t select) {
         const auto id = setting(option.key);
         item.title = option.label + ":  " + choice_label(option.key, id);
         if (id == model::npc::kAny) {
-            item.subtitle = "Picked at random";
+            item.subtitle = i18n::tr("Picked at random");
         } else if (const auto* choice = option.find(id)) {
             item.subtitle = choice->description;
         }
@@ -642,20 +643,20 @@ void DungeonScreen::show_options(std::size_t select) {
         view::widgets::ListItem item;
         item.icon = view::ICON_DICE;
         const auto* dungeon = current();
-        item.title = "Seed:  " + (dungeon ? model::dungeon::seed_code(dungeon->seed) : std::string("-"));
-        item.subtitle = "ENTER types a seed and builds that dungeon";
+        item.title = i18n::tr("Seed:  ") + (dungeon ? model::dungeon::seed_code(dungeon->seed) : std::string("-"));
+        item.subtitle = i18n::tr("ENTER types a seed and builds that dungeon");
         items.push_back(std::move(item));
     }
     const auto count = items.size();
-    list_->set_empty_text("No options.");
+    list_->set_empty_text(i18n::tr("No options."));
     list_->set_items(std::move(items));
     list_->set_selected(std::min(select, count - 1));
     set_mode(Mode::Options);
-    set_line(header_, "Options");
+    set_line(header_, i18n::tr("Options"));
     lv_obj_set_width(header_, 150);
     lv_obj_set_width(badge_, 150);
     lv_obj_set_x(badge_, view::kScreenWidth - 150 - kPad - 4);
-    set_line(badge_, "N new dungeon");
+    set_line(badge_, i18n::tr("N new dungeon"));
 }
 
 void DungeonScreen::show_choices(const std::string& option_key) {
@@ -667,9 +668,9 @@ void DungeonScreen::show_choices(const std::string& option_key) {
     std::size_t select = 0;
     if (option->any) {
         view::widgets::ListItem item;
-        item.title = "Any";
-        item.subtitle = "Picked at random";
-        item.badge = current_id == model::npc::kAny ? "now" : "";
+        item.title = i18n::tr("Any");
+        item.subtitle = i18n::tr("Picked at random");
+        item.badge = current_id == model::npc::kAny ? i18n::tr("now") : "";
         items.push_back(std::move(item));
     }
     for (const auto& choice : option->choices) {
@@ -677,14 +678,14 @@ void DungeonScreen::show_choices(const std::string& option_key) {
         view::widgets::ListItem item;
         item.title = choice.name;
         item.subtitle = choice.description;
-        item.badge = choice.id == current_id ? "now" : "";
+        item.badge = choice.id == current_id ? i18n::tr("now") : "";
         items.push_back(std::move(item));
     }
     list_->set_items(std::move(items));
     list_->set_selected(select);
     set_mode(Mode::Choices);
     set_line(header_, option->label);
-    set_line(badge_, "ENTER picks");
+    set_line(badge_, i18n::tr("ENTER picks"));
 }
 
 void DungeonScreen::show_earlier() {
@@ -694,33 +695,33 @@ void DungeonScreen::show_earlier() {
         view::widgets::ListItem item;
         item.icon = view::ICON_CASTLE;
         item.title = engine_.name(dungeon);
-        item.subtitle = engine_.summary(dungeon) + ", " + std::to_string(dungeon.rooms.size()) + " rooms, seed " +
+        item.subtitle = engine_.summary(dungeon) + i18n::tr(", ") + std::to_string(dungeon.rooms.size()) + i18n::tr(" rooms, seed ") +
                         model::dungeon::seed_code(dungeon.seed);
         if (i == viewing_) {
-            item.badge = "now";
+            item.badge = i18n::tr("now");
         } else if (!dungeon.saved_id.empty()) {
-            item.badge = "saved";
+            item.badge = i18n::tr("saved");
         }
         items.push_back(std::move(item));
     }
-    list_->set_empty_text("No dungeons yet. N makes one.");
+    list_->set_empty_text(i18n::tr("No dungeons yet. N makes one."));
     list_->set_items(std::move(items));
     list_->set_selected(viewing_);
     set_mode(Mode::Earlier);
-    set_line(header_, "Earlier dungeons");
+    set_line(header_, i18n::tr("Earlier dungeons"));
     lv_obj_set_width(header_, 150);
     lv_obj_set_width(badge_, 150);
     lv_obj_set_x(badge_, view::kScreenWidth - 150 - kPad - 4);
-    set_line(badge_, "ENTER opens");
+    set_line(badge_, i18n::tr("ENTER opens"));
 }
 
 void DungeonScreen::show_help() {
     if (mode_ != Mode::Help) {
         before_help_ = mode_;
     }
-    guide_->set_title("Dungeon generator");
+    guide_->set_title(i18n::tr("Dungeon generator"));
     std::string text = kGuide;
-    text += "\n\nCONTENT FOLDER\n" + (services().store.root() / "content").string();
+    text += i18n::tr("\n\nCONTENT FOLDER\n") + (services().store.root() / "content").string();
     std::vector<services::ContentIssue> problems = services().content.issues();
     const auto engine_issues = engine_.issues();
     problems.insert(problems.end(), engine_issues.begin(), engine_issues.end());
@@ -728,7 +729,7 @@ void DungeonScreen::show_help() {
         problems.insert(problems.end(), engine_.tables().issues().begin(), engine_.tables().issues().end());
     }
     if (!problems.empty()) {
-        text += "\n\nPROBLEMS IN CONTENT FILES\n";
+        text += i18n::tr("\n\nPROBLEMS IN CONTENT FILES\n");
         for (const auto& issue : problems) {
             text += "- " + issue.to_string() + "\n";
         }
@@ -768,7 +769,7 @@ void DungeonScreen::back_from_help() {
 
 void DungeonScreen::new_dungeon(std::optional<model::dungeon::Seed> seed) {
     if (!engine_.ready()) {
-        message("Dungeon content is missing. H shows the problems", ToastTone::Error);
+        message(i18n::tr("Dungeon content is missing. H shows the problems"), ToastTone::Error);
         return;
     }
     const auto use = seed.value_or(static_cast<model::dungeon::Seed>(
@@ -783,7 +784,7 @@ void DungeonScreen::new_dungeon(std::optional<model::dungeon::Seed> seed) {
     show_map();
     map_->reveal();
     if (seed) {
-        message("Built from seed " + model::dungeon::seed_code(use), ToastTone::Success);
+        message(i18n::tr("Built from seed ") + model::dungeon::seed_code(use), ToastTone::Success);
     }
 }
 
@@ -793,7 +794,7 @@ void DungeonScreen::walk(int dx, int dy) {
     const int next = dungeon->step(room_, dx, dy);
     if (next < 0) {
         if (dy > 0 && room_ == 0) {
-            message("That way is out of the dungeon");
+            message(i18n::tr("That way is out of the dungeon"));
         }
         return;
     }
@@ -812,7 +813,7 @@ void DungeonScreen::reroll_room(int room) {
     } else {
         refresh_map();
     }
-    message("Room " + std::to_string(room + 1) + " rerolled");
+    message(i18n::tr("Room ") + std::to_string(room + 1) + i18n::tr(" rerolled"));
 }
 
 void DungeonScreen::toggle_visited(int room) {
@@ -831,9 +832,9 @@ void DungeonScreen::toggle_visited(int room) {
         map_->refresh();
         refresh_strip();
     }
-    message(r.visited ? "Room " + std::to_string(room + 1) + " visited (" + std::to_string(dungeon->visited_count()) +
-                            " of " + std::to_string(dungeon->rooms.size()) + ")"
-                      : "Room " + std::to_string(room + 1) + " not visited");
+    message(r.visited ? i18n::tr("Room ") + std::to_string(room + 1) + i18n::tr(" visited (") + std::to_string(dungeon->visited_count()) +
+                            i18n::tr(" of ") + std::to_string(dungeon->rooms.size()) + i18n::tr(")")
+                      : i18n::tr("Room ") + std::to_string(room + 1) + i18n::tr(" not visited"));
 }
 
 void DungeonScreen::roll_wandering() {
@@ -843,9 +844,9 @@ void DungeonScreen::roll_wandering() {
     wander_result_ = engine_.roll_wandering(*dungeon, services().random);
     wander_start_ = lv_tick_get();
     wander_timer_ = lv_timer_create(wander_timer_cb, kWanderTickMs, this);
-    set_text(wander_title_, "Wandering encounter");
+    set_text(wander_title_, i18n::tr("Wandering encounter"));
     set_text(wander_text_, "");
-    set_text(wander_footer_, "W rolls again   ESC back");
+    set_text(wander_footer_, i18n::tr("W rolls again   ESC back"));
     tick_wander();
 }
 
@@ -873,7 +874,7 @@ void DungeonScreen::tick_wander() {
     lv_obj_set_y(die, 36);
     wander_die_->set_angle(0);
     wander_die_->set_text(std::to_string(wander_result_ + 1));
-    set_text(wander_title_, "Wandering encounter   d6: " + std::to_string(wander_result_ + 1));
+    set_text(wander_title_, i18n::tr("Wandering encounter   d6: ") + std::to_string(wander_result_ + 1));
     if (wander_result_ < dungeon->wandering.size()) {
         set_text(wander_text_, dungeon->wandering[wander_result_]);
     }
@@ -910,7 +911,7 @@ void DungeonScreen::save_to_campaign() {
     auto* dungeon = current();
     if (!dungeon || !engine_.ready()) return;
     if (!dungeon->saved_id.empty() &&
-        !confirm("save copy", "Already saved to " + dungeon->saved_campaign + ". S again saves a copy")) {
+        !confirm("save copy", i18n::tr("Already saved to ") + dungeon->saved_campaign + i18n::tr(". S again saves a copy"))) {
         return;
     }
     const model::campaign::CampaignStore store(services().store);
@@ -918,13 +919,13 @@ void DungeonScreen::save_to_campaign() {
     const auto id = store.add_to_current(engine_.to_entry(*dungeon), model::table::wall_clock_now(),
                                          services().random, &campaign_name);
     if (!id) {
-        message("Could not save to the campaign", ToastTone::Error);
+        message(i18n::tr("Could not save to the campaign"), ToastTone::Error);
         return;
     }
     dungeon->saved_id = *id;
     dungeon->saved_campaign = campaign_name;
     save_state();
-    message("Saved to " + campaign_name + " (Dungeons)", ToastTone::Success);
+    message(i18n::tr("Saved to ") + campaign_name + i18n::tr(" (Dungeons)"), ToastTone::Success);
     if (mode_ == Mode::Map) {
         refresh_map();
     } else if (mode_ == Mode::Overview) {
@@ -935,7 +936,7 @@ void DungeonScreen::save_to_campaign() {
 void DungeonScreen::step_option(std::size_t index, int delta) {
     const auto& options = engine_.generator().options;
     if (index >= options.size()) {
-        message("ENTER types a seed");
+        message(i18n::tr("ENTER types a seed"));
         return;
     }
     const auto& option = options[index];
@@ -961,22 +962,22 @@ void DungeonScreen::reset_option(std::size_t index) {
         save_state();
     }
     show_options(index);
-    message(options[index].label + ": " + choice_label(options[index].key, options[index].default_id()));
+    message(options[index].label + i18n::tr(": ") + choice_label(options[index].key, options[index].default_id()));
 }
 
 void DungeonScreen::enter_seed() {
     view::widgets::TextPromptOptions options;
-    options.title = "Seed: a code like K7Q2M9, or any word";
+    options.title = i18n::tr("Seed: a code like K7Q2M9, or any word");
     const auto* dungeon = current();
     options.text = dungeon ? model::dungeon::seed_code(dungeon->seed) : "";
-    options.placeholder = "Seed";
+    options.placeholder = i18n::tr("Seed");
     options.max_length = 40;
     prompt_->open(
         options,
         [this](const std::string& typed) {
             const auto seed = model::dungeon::parse_seed(typed);
             if (!seed) {
-                message("Type a seed, or ESC");
+                message(i18n::tr("Type a seed, or ESC"));
                 refresh_hints();
                 return;
             }
@@ -994,7 +995,7 @@ void DungeonScreen::change_zoom(int delta) {
     }
     g_zoom = zoom_;
     map_->set_zoom(zoom_);
-    message(std::string("Zoom: ") + view::widgets::DungeonMap::zoom_name(zoom_));
+    message(std::string(i18n::tr("Zoom: ")) + view::widgets::DungeonMap::zoom_name(zoom_));
 }
 
 void DungeonScreen::reload() {
@@ -1004,11 +1005,11 @@ void DungeonScreen::reload() {
     if (engine_.ready()) problems += engine_.tables().issues().size();
     show_map();
     if (problems > 0) {
-        message("Reloaded with " + std::to_string(problems) + (problems == 1 ? " problem" : " problems") +
-                    ": H shows it",
+        message(i18n::tr("Reloaded with ") + std::to_string(problems) + (problems == 1 ? i18n::tr(" problem") : i18n::tr(" problems")) +
+                    i18n::tr(": H shows it"),
                 ToastTone::Warning);
     } else if (engine_.ready()) {
-        message("Dungeon content reloaded. N uses it", ToastTone::Success);
+        message(i18n::tr("Dungeon content reloaded. N uses it"), ToastTone::Success);
     }
 }
 
@@ -1219,7 +1220,7 @@ bool DungeonScreen::handle_key(uint32_t key, bool long_pressed) {
             if (key == LV_KEY_ESC) {
                 show_map();
                 if (options_changed_) {
-                    message("N makes a new dungeon with these options");
+                    message(i18n::tr("N makes a new dungeon with these options"));
                 }
             } else if (c == 'n' || c == ' ') {
                 new_dungeon();
@@ -1261,120 +1262,120 @@ bool DungeonScreen::handle_key(uint32_t key, bool long_pressed) {
 
 view::KeyHints DungeonScreen::hints() const {
     if (prompt_ && prompt_->is_open()) {
-        return {{"ENT", "Build"}, {"ESC", "Cancel"}};
+        return {{"ENT", i18n::tr("Build")}, {"ESC", i18n::tr("Cancel")}};
     }
     switch (mode_) {
         case Mode::Map:
-            return {{"ENT", "Room"}, {"N", "New"}, {"M", "Zoom"}, {"S", "Save"}};
+            return {{"ENT", i18n::tr("Room")}, {"N", i18n::tr("New")}, {"M", i18n::tr("Zoom")}, {"S", i18n::tr("Save")}};
         case Mode::Room:
-            return {{"Z/C", "Rooms"}, {"V", "Visited"}, {"R", "Reroll"}, {"ESC", "Map"}};
+            return {{"Z/C", i18n::tr("Rooms")}, {"V", i18n::tr("Visited")}, {"R", i18n::tr("Reroll")}, {"ESC", i18n::tr("Map")}};
         case Mode::Rooms:
-            return {{"F/X", "Move"}, {"ENT", "Open"}, {"V", "Visited"}, {"ESC", "Map"}};
+            return {{"F/X", i18n::tr("Move")}, {"ENT", i18n::tr("Open")}, {"V", i18n::tr("Visited")}, {"ESC", i18n::tr("Map")}};
         case Mode::Overview:
-            return {{"F/X", "Scroll"}, {"W", "Wander"}, {"S", "Save"}, {"ESC", "Map"}};
+            return {{"F/X", i18n::tr("Scroll")}, {"W", i18n::tr("Wander")}, {"S", i18n::tr("Save")}, {"ESC", i18n::tr("Map")}};
         case Mode::Wander:
-            return {{"W", "Roll again"}, {"ESC", "Back"}};
+            return {{"W", i18n::tr("Roll again")}, {"ESC", i18n::tr("Back")}};
         case Mode::Options:
-            return {{"Z/C", "Change"}, {"ENT", "List"}, {"N", "New"}, {"ESC", "Back"}};
+            return {{"Z/C", i18n::tr("Change")}, {"ENT", i18n::tr("List")}, {"N", i18n::tr("New")}, {"ESC", i18n::tr("Back")}};
         case Mode::Choices:
-            return {{"F/X", "Move"}, {"ENT", "Pick"}, {"ESC", "Back"}};
+            return {{"F/X", i18n::tr("Move")}, {"ENT", i18n::tr("Pick")}, {"ESC", i18n::tr("Back")}};
         case Mode::Earlier:
-            return {{"F/X", "Move"}, {"ENT", "Open"}, {"ESC", "Back"}};
+            return {{"F/X", i18n::tr("Move")}, {"ENT", i18n::tr("Open")}, {"ESC", i18n::tr("Back")}};
         case Mode::Help:
             break;
     }
-    return {{"F/X", "Scroll"}, {"ESC", "Back"}};
+    return {{"F/X", i18n::tr("Scroll")}, {"ESC", i18n::tr("Back")}};
 }
 
 view::KeyHints DungeonScreen::help() const {
     if (prompt_ && prompt_->is_open()) {
-        return {{"ENTER", "Build the dungeon"}, {"ESC", "Cancel"}, {"Fn+Z / Fn+C", "Move the cursor"}};
+        return {{"ENTER", i18n::tr("Build the dungeon")}, {"ESC", i18n::tr("Cancel")}, {"Fn+Z / Fn+C", i18n::tr("Move the cursor")}};
     }
     view::KeyHints rows;
     switch (mode_) {
         case Mode::Map:
             rows = {
-                {"F X Z C", "Walk to the next room"},
-                {"0 - 9", "Jump to a room number"},
-                {"ENTER", "Open the room"},
-                {"N or SPACE", "New dungeon, same options"},
-                {"M", "Zoom: whole, near, close"},
-                {"+ / -", "Zoom in / out"},
-                {"R", "Reroll the room"},
-                {"V", "Mark the room visited"},
-                {"L", "Room list"},
-                {"I", "Overview of the dungeon"},
-                {"W", "Wandering encounter"},
-                {"S", "Save to the campaign hub"},
-                {"O", "Options and seed"},
-                {"D", "Earlier dungeons"},
+                {"F X Z C", i18n::tr("Walk to the next room")},
+                {"0 - 9", i18n::tr("Jump to a room number")},
+                {"ENTER", i18n::tr("Open the room")},
+                {i18n::tr("N or SPACE"), i18n::tr("New dungeon, same options")},
+                {"M", i18n::tr("Zoom: whole, near, close")},
+                {"+ / -", i18n::tr("Zoom in / out")},
+                {"R", i18n::tr("Reroll the room")},
+                {"V", i18n::tr("Mark the room visited")},
+                {"L", i18n::tr("Room list")},
+                {"I", i18n::tr("Overview of the dungeon")},
+                {"W", i18n::tr("Wandering encounter")},
+                {"S", i18n::tr("Save to the campaign hub")},
+                {"O", i18n::tr("Options and seed")},
+                {"D", i18n::tr("Earlier dungeons")},
             };
             break;
         case Mode::Room:
             rows = {
-                {"Z / C", "Previous / next room"},
-                {"F / X", "Scroll"},
-                {"V", "Mark visited"},
-                {"R", "Reroll the room"},
-                {"W", "Wandering encounter"},
-                {"S", "Save to the campaign hub"},
-                {"ESC or ENTER", "Back to the map"},
+                {"Z / C", i18n::tr("Previous / next room")},
+                {"F / X", i18n::tr("Scroll")},
+                {"V", i18n::tr("Mark visited")},
+                {"R", i18n::tr("Reroll the room")},
+                {"W", i18n::tr("Wandering encounter")},
+                {"S", i18n::tr("Save to the campaign hub")},
+                {i18n::tr("ESC or ENTER"), i18n::tr("Back to the map")},
             };
             break;
         case Mode::Rooms:
             rows = {
-                {"F / X", "Choose a room"},
-                {"ENTER", "Open the room"},
-                {"V", "Mark visited"},
-                {"ESC or L", "Back to the map"},
+                {"F / X", i18n::tr("Choose a room")},
+                {"ENTER", i18n::tr("Open the room")},
+                {"V", i18n::tr("Mark visited")},
+                {"ESC or L", i18n::tr("Back to the map")},
             };
             break;
         case Mode::Overview:
             rows = {
-                {"F / X", "Scroll"},
-                {"Fn+L / Fn+M", "Page up / down"},
-                {"W", "Wandering encounter"},
-                {"S", "Save to the campaign hub"},
-                {"ESC or I", "Back to the map"},
+                {"F / X", i18n::tr("Scroll")},
+                {"Fn+L / Fn+M", i18n::tr("Page up / down")},
+                {"W", i18n::tr("Wandering encounter")},
+                {"S", i18n::tr("Save to the campaign hub")},
+                {"ESC or I", i18n::tr("Back to the map")},
             };
             break;
         case Mode::Wander:
             rows = {
-                {"W ENTER SPACE", "Roll again"},
-                {"ESC", "Back"},
+                {"W ENTER SPACE", i18n::tr("Roll again")},
+                {"ESC", i18n::tr("Back")},
             };
             break;
         case Mode::Options:
             rows = {
-                {"F / X", "Choose an option"},
-                {"Z / C", "Change it"},
-                {"ENTER", "List choices, type a seed"},
-                {"BKSP", "Back to Any"},
-                {"N or SPACE", "New dungeon, these options"},
-                {"ESC", "Back to the map"},
+                {"F / X", i18n::tr("Choose an option")},
+                {"Z / C", i18n::tr("Change it")},
+                {"ENTER", i18n::tr("List choices, type a seed")},
+                {"BKSP", i18n::tr("Back to Any")},
+                {i18n::tr("N or SPACE"), i18n::tr("New dungeon, these options")},
+                {"ESC", i18n::tr("Back to the map")},
             };
             break;
         case Mode::Choices:
             rows = {
-                {"F / X", "Move"},
-                {"ENTER", "Pick it"},
-                {"ESC", "Back without changing"},
+                {"F / X", i18n::tr("Move")},
+                {"ENTER", i18n::tr("Pick it")},
+                {"ESC", i18n::tr("Back without changing")},
             };
             break;
         case Mode::Earlier:
             rows = {
-                {"F / X", "Choose a dungeon"},
-                {"ENTER", "Open the dungeon"},
-                {"ESC or D", "Back to the map"},
+                {"F / X", i18n::tr("Choose a dungeon")},
+                {"ENTER", i18n::tr("Open the dungeon")},
+                {"ESC or D", i18n::tr("Back to the map")},
             };
             break;
         case Mode::Help:
-            return {{"F / X", "Scroll"}, {"Fn+L / Fn+M", "Page up / down"}, {"ESC or H", "Back"}};
+            return {{"F / X", i18n::tr("Scroll")}, {"Fn+L / Fn+M", i18n::tr("Page up / down")}, {i18n::tr("ESC or H"), i18n::tr("Back")}};
     }
     const view::KeyHints common = {
-        {"", "Anywhere in the dungeon generator"},
-        {"U", "Reload content files"},
-        {"H or ?", "Full guide"},
+        {"", i18n::tr("Anywhere in the dungeon generator")},
+        {"U", i18n::tr("Reload content files")},
+        {i18n::tr("H or ?"), i18n::tr("Full guide")},
     };
     rows.insert(rows.end(), common.begin(), common.end());
     return rows;

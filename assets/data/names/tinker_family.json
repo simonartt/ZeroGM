@@ -2,10 +2,10 @@
   "id": "names.tinker.family",
   "type": "roll_table",
   "version": 1,
-  "name": "Tinker family names",
-  "category": "Names",
+  "name": "巧匠姓氏",
+  "category": "人名",
   "hidden": true,
   "entries": [
-    "{Cog|Spring|Gear|Copper|Fizz|Glim|Tinker|Whistle|Bellows|Sprocket|Gadget|Brass|Pepper|Bobbin}{wick|nozzle|spanner|bottle|bang|twist|ratchet|button|wobble|gimble|sprocket|fuse}"
+    "{齿轮|发条|机轮|铜|嘶响|微光|修补匠|哨|风箱|链轮|机关|黄铜|胡椒|线轴}{芯|喷嘴|扳手|瓶|爆响|旋|棘轮|钮|晃|螺|链轮|引信}"
   ]
 }

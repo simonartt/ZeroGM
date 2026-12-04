@@ -2,15 +2,15 @@
   "id": "dungeon.now.theme.fungal_deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon inhabitants: fungal deep",
-  "category": "Dungeons",
+  "name": "地下城居民：真菌深渊",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "mushroom-folk who serve the great fungus",
-    "people who have breathed too many spores",
-    "a druid gone strange, who calls it her garden",
-    "spore-ridden beasts that do not die",
-    "a colony of cave insects farming the fungus",
-    "the fungus itself, which is learning"
+    "侍奉巨型菌类的蘑菇人",
+    "吸进太多孢子的人",
+    "变得古怪的德鲁伊，称这里是她的花园",
+    "满身孢子、死不了的野兽",
+    "一群在栽种真菌的洞穴昆虫",
+    "真菌本身，它正在学习"
   ]
 }

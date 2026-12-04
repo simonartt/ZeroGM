@@ -2,13 +2,13 @@
   "id": "dungeon.name.theme.fungal_deep",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: fungal deep",
-  "category": "Dungeons",
+  "name": "地下城名：真菌深渊",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The {Glowing|Breathing|Whispering|Pale|Spore} {Deep|Gardens|Grotto|Halls}",
-    "{Mould|Spore|Cap|Gill} {Hollow|Warren|Deep|Garden}",
-    "The {Soft|Sweet|Rotting} {Dark|Kingdom|Underneath}",
-    "{@dungeon.founder}'s {Garden|Rot|Bloom}"
+    "{发光|呼吸|低语|苍白|孢子}的{深渊|花园|岩窟|厅堂}",
+    "{霉|孢子|菌盖|菌褶}{空窟|巢穴|深渊|花园}",
+    "{柔软|甜腐|腐烂}的{黑暗|王国|下层}",
+    "{@dungeon.founder}的{花园|腐土|花绽}"
   ]
 }

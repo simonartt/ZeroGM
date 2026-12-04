@@ -2,9 +2,9 @@
   "id": "npc.voice",
   "type": "roll_table",
   "version": 1,
-  "name": "Voices and habits",
-  "category": "NPCs",
-  "description": "How they talk, and a mannerism",
+  "name": "嗓音与习惯",
+  "category": "NPC",
+  "description": "说话方式，以及一个小动作",
   "entries": [
     {
       "text": "{@npc.voice.speech}; {@npc.voice.habit}",

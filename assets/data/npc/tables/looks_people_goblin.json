@@ -2,19 +2,19 @@
   "id": "npc.looks.people.goblin",
   "type": "roll_table",
   "version": 1,
-  "name": "People: goblin",
-  "category": "NPCs",
+  "name": "族类：地精",
+  "category": "NPC",
   "hidden": true,
   "entries": [
-    "Huge ears that twitch with every sound",
-    "Sharp little teeth",
-    "Yellow eyes that shine in the dark",
-    "A nose long enough to hang a hat on",
-    "Mottled green skin",
-    "Wears a stolen ring as an earring",
-    "Constantly scratching",
-    "Sharp, clever fingers",
-    "A grin far too wide",
-    "Smaller than most of their kind, and sore about it"
+    "一对大耳朵随每个声响抽动",
+    "尖细小牙",
+    "一双在暗处发亮的黄眼",
+    "鼻子长得能挂帽子",
+    "斑驳的绿皮肤",
+    "把偷来的戒指当耳环戴",
+    "一直在挠",
+    "尖利灵巧的手指",
+    "一口咧得过分的笑",
+    "比同类都矮小，为此耿耿于怀"
   ]
 }

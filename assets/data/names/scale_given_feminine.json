@@ -2,8 +2,8 @@
   "id": "names.scale.given.feminine",
   "type": "roll_table",
   "version": 1,
-  "name": "Scale feminine given names",
-  "category": "Names",
+  "name": "鳞族女性名",
+  "category": "人名",
   "hidden": true,
   "entries": [
     "{Ssa|Ixa|Tzi|Ka|Sha|Zor|Isa|Vash|Tlic|Szal|Xi|Hesh|Ree|Ish}{rith|kka|ssar|thix|lak|zek|ssi|ruk|sha|li}"

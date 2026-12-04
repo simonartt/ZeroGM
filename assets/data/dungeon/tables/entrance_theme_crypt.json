@@ -2,14 +2,14 @@
   "id": "dungeon.entrance.theme.crypt",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon entrances: crypt",
-  "category": "Dungeons",
+  "name": "地下城入口：墓穴",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "Iron gates in a hillside, rusted half open.",
-    "A collapsed mausoleum, with steps down under the rubble.",
-    "A trapdoor behind the altar of a ruined chapel.",
-    "A sinkhole in the graveyard that broke into the vaults.",
-    "A heavy stone door with a keyhole shaped like a hand."
+    "山坡上的铁门，锈得半开。",
+    "塌掉的陵墓，瓦砾下有向下的台阶。",
+    "废弃小教堂祭坛后的活板门。",
+    "墓地里的塌陷坑，直通墓室。",
+    "一扇沉重的石门，锁孔是手的形状。"
   ]
 }

@@ -2,13 +2,13 @@
   "id": "dungeon.name.theme.sewer",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon names: sewer",
-  "category": "Dungeons",
+  "name": "地下城名：下水道",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "The {Old|Deep|King's|Drowned} {Drains|Sewers|Culverts|Cisterns}",
-    "{Rat|Rot|Mire|Gutter} {Run|Warren|Under|Halls}",
-    "The {Undercity|Underway|Overflow} of {@dungeon.founder}",
-    "{Low|Black|Bitter} {Water|Tunnels|Channel}"
+    "{古老|深沉|国王|淹没}的{排水道|下水道|暗渠|蓄水池}",
+    "{鼠|腐|泥|沟}{道|窟|下城|厅堂}",
+    "{@dungeon.founder}的{地下城|地下通道|溢流道}",
+    "{低|黑|苦}{水|隧洞|水渠}"
   ]
 }

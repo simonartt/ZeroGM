@@ -2,15 +2,15 @@
   "id": "dungeon.creature.theme.any",
   "type": "roll_table",
   "version": 1,
-  "name": "Dungeon creatures: any",
-  "category": "Dungeons",
+  "name": "地下城生物：任意",
+  "category": "地下城",
   "hidden": true,
   "entries": [
-    "{1d6+1} scavengers",
-    "a hungry beast",
-    "{2d4} giant rats",
-    "{1d4} rival adventurers",
-    "a guardian that has outlived its masters",
-    "a giant spider"
+    "{1d6+1} 个拾荒者",
+    "一头饥饿的野兽",
+    "{2d4} 只巨鼠",
+    "{1d4} 名对头冒险者",
+    "一位活过主人的守卫",
+    "一只巨蜘蛛"
   ]
 }
