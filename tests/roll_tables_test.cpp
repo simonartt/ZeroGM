@@ -74,19 +74,19 @@ TEST_CASE("valid weighted and dice tables pass the schema") {
 TEST_CASE("schema reports clear problems") {
     const auto base = std::string(R"({"id":"t.a","type":"roll_table","version":1,"name":"A",)");
     CHECK(mentions(check(base + R"("entries":[]})"), "entries must be a non-empty list"));
-    CHECK(mentions(check(base + R"("entries":["a {oops"]})"), i18n::tr("has a } without a matching {")));
+    CHECK(mentions(check(base + R"("entries":["a {oops"]})"), i18n::tr("has a { without a matching }")));
     CHECK(mentions(check(base + R"("entries":["a {} b"]})"), i18n::tr("has an empty {}")));
     CHECK(mentions(check(base + R"("entries":["a {3q7} b"]})"), i18n::tr("} is not dice (")));
-    CHECK(mentions(check(base + R"("entries":[{"text":"x","range":"1-2"}]})"), "only works when the table has"));
+    CHECK(mentions(check(base + R"("entries":[{"text":"x","range":"1-2"}]})"), i18n::tr("only works when the table has \"dice\"")));
     CHECK(mentions(check(base + R"("entries":[{"text":"","roll_again":2}]})"), i18n::tr("needs at least one entry that is not roll_again")));
     CHECK(mentions(check(base + R"("entries":[{"text":"x","roll_again":9}]})"), std::string(i18n::tr("can be at most ")) + "5"));
     CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-3","text":"a"},{"range":"5-6","text":"b"}]})"),
                    std::string(i18n::tr("no entry covers a roll of ")) + "4"));
     CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-4","text":"a"},{"range":"4-6","text":"b"}]})"),
-                   "overlaps entries[0] at 4"));
-    CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-7","text":"a"}]})"), "goes outside 1-6"));
-    CHECK(mentions(check(base + R"("dice":"d6","entries":["plain"]})"), "needs a range"));
-    CHECK(mentions(check(base + R"("dice":"d6!","entries":[{"range":"1-6","text":"a"}]})"), "only plain dice"));
+                   std::string(i18n::tr("overlaps entries[")) + "0" + i18n::tr("] at ") + "4"));
+    CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-7","text":"a"}]})"), std::string(i18n::tr("goes outside ")) + "1-6"));
+    CHECK(mentions(check(base + R"("dice":"d6","entries":["plain"]})"), i18n::tr("needs a range because the table uses dice, e.g. \"range\": \"4-6\"")));
+    CHECK(mentions(check(base + R"("dice":"d6!","entries":[{"range":"1-6","text":"a"}]})"), i18n::tr("only plain dice work for a table, like d20, 2d6 or d100")));
 }
 
 TEST_CASE("dice bounds") {
@@ -116,8 +116,13 @@ TEST_CASE("dice tables use ranges and show the roll") {
     services::Random random(7);
     for (int i = 0; i < 200; ++i) {
         const auto result = model::rolltable::roll(table, random, kNoTables);
-        REQUIRE(result.roll.rfind("d6: ", 0) == 0);
-        const int value = std::stoi(result.roll.substr(4));
+        REQUIRE(result.roll.rfind("d6", 0) == 0);
+        std::string digits;
+        for (auto it = result.roll.rbegin();
+             it != result.roll.rend() && std::isdigit(static_cast<unsigned char>(*it)); ++it) {
+            digits.insert(digits.begin(), *it);
+        }
+        const int value = std::stoi(digits);
         CHECK(result.text == (value <= 3 ? "low" : "high"));
     }
 }
@@ -146,7 +151,8 @@ TEST_CASE("nested tables, missing tables and loops") {
         return nullptr;
     };
     services::Random random(1);
-    CHECK(model::rolltable::roll(outer, random, lookup).text == "It is rain and (no table t.nope).");
+    CHECK(model::rolltable::roll(outer, random, lookup).text ==
+          std::string("It is rain and ") + i18n::tr("(no table ") + "t.nope" + i18n::tr(")") + ".");
     const auto looped = model::rolltable::roll(loop, random, lookup).text;
     CHECK(looped == std::string(model::rolltable::kMaxDepth + 1, 'x') + "Loop");
 }
@@ -213,7 +219,7 @@ TEST_CASE("library lists categories, hides helpers and reports missing reference
     services::Random random(2);
     const auto result = library.roll("t.city", random);
     REQUIRE(result.has_value());
-    CHECK(result->text == "A cat (no table t.gone)");
+    CHECK(result->text == std::string("A cat ") + i18n::tr("(no table ") + "t.gone" + i18n::tr(")"));
     CHECK(result->table_name == "City");
     CHECK_FALSE(library.roll("t.none", random).has_value());
 }
@@ -280,7 +286,9 @@ TEST_CASE("built-in tables link up and roll cleanly") {
                 CHECK(result->text.find('{') == std::string::npos);
                 CHECK(result->text.find("(no table") == std::string::npos);
                 for (const char ch : result->text) {
-                    CHECK(static_cast<unsigned char>(ch) < 128);
+                    // Localised content is UTF-8: only reject control bytes.
+                    const auto byte = static_cast<unsigned char>(ch);
+                    CHECK(byte >= 32 || byte == '\n');
                 }
             }
         }
