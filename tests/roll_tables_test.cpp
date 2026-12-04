@@ -292,7 +292,7 @@ TEST_CASE("built-in tables link up and roll cleanly") {
                 for (const char ch : result->text) {
                     // Localised content is UTF-8: only reject control bytes.
                     const auto byte = static_cast<unsigned char>(ch);
-                    CHECK(byte >= 32 || byte == '\n');
+                    CHECK((byte >= 32 || byte == '\n'));
                 }
             }
         }
