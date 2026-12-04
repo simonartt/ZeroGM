@@ -147,7 +147,7 @@ void DiceScreen::build_content(lv_obj_t* content) {
     notation_->build();
     notation_->set_title(i18n::tr("Dice notation"));
     notation_->set_body(
-        i18n::tr("2d6+3  -  two six-sided dice plus 3\n") +
+        std::string(i18n::tr("2d6+3  -  two six-sided dice plus 3\n")) +
         i18n::tr("d20  -  one die, the count defaults to 1\n") +
         i18n::tr("2d6+1d4-1  -  mix groups and numbers\n") +
         i18n::tr("d%  or  d100  -  percentile, 1 to 100\n") +
