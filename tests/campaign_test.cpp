@@ -297,8 +297,17 @@ TEST_CASE("store: create, list, current, delete to the deleted folder") {
 
     auto all = store.list();
     REQUIRE(all.size() == 2);
-    CHECK(all[0].name == i18n::tr("My campaign"));
-    CHECK(all[1].entries == 1);
+    // The list order depends on the names, which are localised now: look each
+    // campaign up instead of relying on the sort order.
+    const auto mine = std::find_if(all.begin(), all.end(), [](const auto& summary) {
+        return summary.name == i18n::tr("My campaign");
+    });
+    const auto other = std::find_if(all.begin(), all.end(), [](const auto& summary) {
+        return summary.name == "Second Wind";
+    });
+    REQUIRE(mine != all.end());
+    REQUIRE(other != all.end());
+    CHECK(other->entries == 1);
 
     store.set_current(second.id);
     CHECK(store.open_current(kNow, random).name == "Second Wind");
