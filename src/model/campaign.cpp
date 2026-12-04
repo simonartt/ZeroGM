@@ -3,6 +3,7 @@
  */
 
 #include "campaign.h"
+#include "i18n.h"
 
 #include <algorithm>
 #include <cctype>
