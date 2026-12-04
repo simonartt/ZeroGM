@@ -219,7 +219,7 @@ TEST_CASE("generate, lock and reroll") {
         CHECK(entry.type == model::campaign::EntryType::Npc);
         CHECK(entry.name == npc.value("name"));
         CHECK(entry.field("looks") == npc.value("looks"));
-        CHECK(entry.notes == "People" + i18n::tr(": ") + "Alpha\nExtra" + i18n::tr(": ") + "More");
+        CHECK(entry.notes == std::string("People") + i18n::tr(": ") + "Alpha\nExtra" + i18n::tr(": ") + "More");
         CHECK(entry.tags == std::vector<std::string>{"alpha"});
         CHECK(engine.summary(npc) == "Alpha");
     }
@@ -356,6 +356,6 @@ TEST_CASE("saving a generated NPC to the campaign hub") {
     CHECK(entry->field("role") == npc.value("role"));
     CHECK(entry->field("attitude") == npc.value("attitude"));
     CHECK(entry->field("secret") == npc.value("secret"));
-    CHECK(entry->notes.find("Hook" + i18n::tr(": ")) != std::string::npos);
+    CHECK(entry->notes.find(std::string("Hook") + i18n::tr(": ")) != std::string::npos);
     CHECK(entry->tags.size() == 2);
 }

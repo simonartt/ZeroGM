@@ -252,7 +252,7 @@ TEST_CASE("a dungeon becomes a campaign hub entry") {
     CHECK(!entry.field("theme").empty());
     CHECK(entry.field("difficulty") == i18n::tr("Tough"));
     CHECK(entry.field("seed").rfind(model::dungeon::seed_code(555), 0) == 0);
-    CHECK(entry.field("status").find("1" + i18n::tr(" of ")) != std::string::npos);
+    CHECK(entry.field("status").find(std::string("1") + i18n::tr(" of ")) != std::string::npos);
     CHECK(entry.has_tag("ruined-keep"));
     CHECK(entry.notes.find(i18n::tr("\n\nROOMS")) != std::string::npos);
     CHECK(entry.notes.find(i18n::tr("\n\nWANDERING (d")) != std::string::npos);
