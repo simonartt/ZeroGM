@@ -108,6 +108,10 @@ python i18n/tools/verify_content.py
 
 ## 已知限制
 
+0. **版式是按字体行高算的**：中文（Noto Sans CJK）的行框约为 1.45 em，比原版 Montserrat 的 1.2 高不少，
+   所以列表行高、副标题位置、帮助弹层行高都改成 `lv_font_get_line_height()` 推导，不再用固定像素。
+   改译文时仍要记住屏幕只有 320×170：标题 ≤8 字、副标题 ≤16 字，超了会被 `LV_LABEL_LONG_DOT` 截断。
+
 1. **内容文件校验提示仍是英文**：用户自己写的 JSON 出错时，`roll tables` / `dungeon generator`
    的帮助页会列出问题（`services/content.cpp` 里的 `must be a string` 之类）。
    那层库在 `i18n` 之下，改它要动依赖方向，本次没做。
