@@ -1227,7 +1227,7 @@ services::StoreResult CampaignStore::save(Campaign& campaign, Millis now) const 
 
 Campaign CampaignStore::create(const std::string& name, Millis now, services::Random& random) const {
     Campaign campaign;
-    campaign.name = trim(name).empty() ? "My campaign" : trim(name);
+    campaign.name = trim(name).empty() ? std::string(i18n::tr("My campaign")) : trim(name);
     auto base = slugify(campaign.name);
     if (base.empty()) {
         base = "campaign";
@@ -1298,7 +1298,7 @@ Campaign CampaignStore::open_current(Millis now, services::Random& random) const
             return std::move(*campaign);
         }
     }
-    auto campaign = create("My campaign", now, random);
+    auto campaign = create(i18n::tr("My campaign"), now, random);
     set_current(campaign.id);
     return campaign;
 }

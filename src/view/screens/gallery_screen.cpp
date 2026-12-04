@@ -280,7 +280,7 @@ void GalleryScreen::theme_cb(lv_observer_t* observer, lv_subject_t*) {
 }
 
 view::KeyHints GalleryScreen::hints() const {
-    return {{"Z/C", i18n::tr("Change")}, {"ENT", i18n::tr("Edit / Roll")}, {"ESC", i18n::tr("Home")}};
+    return {{"Z/C", i18n::tr("Change")}, {"ENT", i18n::tr("Edit / Roll")}, {"ESC", i18n::tr("Home screen")}};
 }
 
 view::KeyHints GalleryScreen::help() const {

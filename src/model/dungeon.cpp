@@ -874,7 +874,7 @@ void Engine::stock_room(Dungeon& dungeon, int index) const {
         if (!attitude.empty()) text += "\n" + sentence(attitude);
         const auto wants = npcs_.display(person, "wants");
         if (!wants.empty()) text += i18n::tr("\nWants: ") + lower(wants.substr(0, 1)) + sentence(wants).substr(1);
-        add("npc", i18n::tr("NPC"), text, npcs_.name(person));
+        add("npc", i18n::tr("Person"), text, npcs_.name(person));
     }
 }
 

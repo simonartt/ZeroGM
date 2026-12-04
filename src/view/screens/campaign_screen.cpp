@@ -199,7 +199,7 @@ void CampaignScreen::build_hub(lv_obj_t* parent) {
         lv_obj_align(tile.icon, LV_ALIGN_LEFT_MID, 6, 0);
 
         tile.name = lv_label_create(tile.obj);
-        lv_label_set_text(tile.name, model::campaign::type_plural(types[i]));
+        lv_label_set_text(tile.name, i18n::tr(model::campaign::type_plural(types[i])));
         lv_obj_set_style_text_font(tile.name, bold12, 0);
         lv_obj_set_pos(tile.name, 32, 5);
 
@@ -394,9 +394,9 @@ void CampaignScreen::render_list() {
         items.push_back(std::move(item));
         rows.push_back({RowKind::Entry, entry->id, 0});
     }
-    set_header(model::campaign::type_plural(type), std::to_string(rows.size()) + i18n::tr(" in ") + campaign_.name);
+    set_header(i18n::tr(model::campaign::type_plural(type)), std::to_string(rows.size()) + i18n::tr(" in ") + campaign_.name);
     set_list(std::move(items), std::move(rows),
-             std::string(i18n::tr("No ")) + model::campaign::type_plural(type) + i18n::tr(" yet. Press N to add one."));
+             std::string(i18n::tr("No ")) + i18n::tr(model::campaign::type_plural(type)) + i18n::tr(" yet. Press N to add one."));
 }
 
 void CampaignScreen::render_entry() {
@@ -407,7 +407,7 @@ void CampaignScreen::render_entry() {
     }
     show_parts(false, false, false, true, false, false);
     set_label(card_title_, entry->name);
-    std::string badge = model::campaign::type_name(entry->type);
+    std::string badge = i18n::tr(model::campaign::type_name(entry->type));
     if (entry->id == campaign_.active_session) {
         badge = i18n::tr("LIVE");
     }
@@ -510,7 +510,7 @@ void CampaignScreen::render_edit() {
         return;
     }
     show_parts(true, true, false, false, false, false);
-    set_header(i18n::tr("Edit ") + entry->name, model::campaign::type_name(entry->type));
+    set_header(i18n::tr("Edit ") + entry->name, i18n::tr(model::campaign::type_name(entry->type)));
     std::vector<ListItem> items;
     std::vector<Row> rows;
 
@@ -629,7 +629,7 @@ void CampaignScreen::render_search() {
         }
         for (const auto* entry : recent) {
             items.push_back({type_icon(entry->type), entry->name, i18n::tr("Changed ") + model::campaign::format_date(entry->updated),
-                             model::campaign::type_name(entry->type), false});
+                             i18n::tr(model::campaign::type_name(entry->type)), false});
             rows.push_back({RowKind::Entry, entry->id, 0});
         }
         set_list(std::move(items), std::move(rows), i18n::tr("Nothing in this campaign yet."));
@@ -774,7 +774,7 @@ void CampaignScreen::render_picker() {
         return lower_copy(a->name) < lower_copy(b->name);
     });
     for (const auto* entry : matches) {
-        items.push_back({type_icon(entry->type), entry->name, "", model::campaign::type_name(entry->type), false});
+        items.push_back({type_icon(entry->type), entry->name, "", i18n::tr(model::campaign::type_name(entry->type)), false});
         rows.push_back({RowKind::Entry, entry->id, 0});
     }
     if (!query.empty() && !exact && picker_->on_text) {
@@ -783,7 +783,7 @@ void CampaignScreen::render_picker() {
         rows.push_back({RowKind::UseText, "", 0});
     }
     if (!query.empty() && !exact && prefer) {
-        items.push_back({view::ICON_PLUS, std::string(i18n::tr("New ")) + model::campaign::type_name(*prefer) + i18n::tr(": ") +
+        items.push_back({view::ICON_PLUS, std::string(i18n::tr("New ")) + i18n::tr(model::campaign::type_name(*prefer)) + i18n::tr(": ") +
                                               trim_copy(picker_query_), "", "", false});
         rows.push_back({RowKind::NewEntry, "", 0});
     }

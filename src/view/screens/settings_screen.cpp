@@ -335,12 +335,12 @@ bool SettingsScreen::handle_key(uint32_t key, bool long_pressed) {
 view::KeyHints SettingsScreen::hints() const {
     const auto* info = selected_row();
     if (info && info->row == Row::Reset) {
-        return {{"F/X", i18n::tr("Move")}, {"ENT x2", i18n::tr("Erase")}, {"ESC", i18n::tr("Home")}};
+        return {{"F/X", i18n::tr("Move")}, {"ENT x2", i18n::tr("Erase")}, {"ESC", i18n::tr("Home screen")}};
     }
     if (info && info->row == Row::About) {
-        return {{"F/X", i18n::tr("Move")}, {"ESC", i18n::tr("Home")}};
+        return {{"F/X", i18n::tr("Move")}, {"ESC", i18n::tr("Home screen")}};
     }
-    return {{"F/X", i18n::tr("Move")}, {"Z/C ENT", i18n::tr("Change")}, {"ESC", i18n::tr("Home")}};
+    return {{"F/X", i18n::tr("Move")}, {"Z/C ENT", i18n::tr("Change")}, {"ESC", i18n::tr("Home screen")}};
 }
 
 view::KeyHints SettingsScreen::help() const {

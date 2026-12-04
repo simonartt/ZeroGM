@@ -65,7 +65,7 @@ bool BaseScreen::handle_key(uint32_t, bool) {
 }
 
 view::KeyHints BaseScreen::hints() const {
-    return {{"ESC", i18n::tr("Home")}};
+    return {{"ESC", i18n::tr("Home screen")}};
 }
 
 view::KeyHints BaseScreen::help() const {

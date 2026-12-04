@@ -608,7 +608,7 @@ void CampaignScreen::new_entry(EntryType type) {
     if (type == EntryType::Session) {
         suggestion = i18n::tr("Session ") + std::to_string(campaign_.next_session_number());
     }
-    prompt(std::string(i18n::tr("New ")) + model::campaign::type_name(type), suggestion, i18n::tr("Name"), [this, type](const std::string& text) {
+    prompt(std::string(i18n::tr("New ")) + i18n::tr(model::campaign::type_name(type)), suggestion, i18n::tr("Name"), [this, type](const std::string& text) {
         const auto name = trim_copy(text);
         if (name.empty()) {
             message(i18n::tr("Nothing added: it needs a name"));
