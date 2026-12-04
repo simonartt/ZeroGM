@@ -82,9 +82,11 @@ TEST_CASE("schema reports clear problems") {
     CHECK(mentions(check(base + R"("entries":[{"text":"x","roll_again":9}]})"), std::string(i18n::tr("can be at most ")) + "5"));
     CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-3","text":"a"},{"range":"5-6","text":"b"}]})"),
                    std::string(i18n::tr("no entry covers a roll of ")) + "4"));
+    const std::string overlaps = std::string(i18n::tr("overlaps entries[")) + "0" + i18n::tr("] at ") + "4";
     CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-4","text":"a"},{"range":"4-6","text":"b"}]})"),
-                   std::string(i18n::tr("overlaps entries[")) + "0" + i18n::tr("] at ") + "4"));
-    CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-7","text":"a"}]})"), std::string(i18n::tr("goes outside ")) + "1-6"));
+                   overlaps));
+    const std::string outside = std::string(i18n::tr("goes outside ")) + "1-6";
+    CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-7","text":"a"}]})"), outside));
     CHECK(mentions(check(base + R"("dice":"d6","entries":["plain"]})"), i18n::tr("needs a range because the table uses dice, e.g. \"range\": \"4-6\"")));
     CHECK(mentions(check(base + R"("dice":"d6!","entries":[{"range":"1-6","text":"a"}]})"), i18n::tr("only plain dice work for a table, like d20, 2d6 or d100")));
 }
@@ -151,8 +153,9 @@ TEST_CASE("nested tables, missing tables and loops") {
         return nullptr;
     };
     services::Random random(1);
-    CHECK(model::rolltable::roll(outer, random, lookup).text ==
-          std::string("It is rain and ") + i18n::tr("(no table ") + "t.nope" + i18n::tr(")") + ".");
+    const std::string missing_outer =
+        std::string("It is rain and ") + i18n::tr("(no table ") + "t.nope" + i18n::tr(")") + ".";
+    CHECK(model::rolltable::roll(outer, random, lookup).text == missing_outer);
     const auto looped = model::rolltable::roll(loop, random, lookup).text;
     CHECK(looped == std::string(model::rolltable::kMaxDepth + 1, 'x') + "Loop");
 }
@@ -219,7 +222,8 @@ TEST_CASE("library lists categories, hides helpers and reports missing reference
     services::Random random(2);
     const auto result = library.roll("t.city", random);
     REQUIRE(result.has_value());
-    CHECK(result->text == std::string("A cat ") + i18n::tr("(no table ") + "t.gone" + i18n::tr(")"));
+    const std::string missing_gone = std::string("A cat ") + i18n::tr("(no table ") + "t.gone" + i18n::tr(")");
+    CHECK(result->text == missing_gone);
     CHECK(result->table_name == "City");
     CHECK_FALSE(library.roll("t.none", random).has_value());
 }
