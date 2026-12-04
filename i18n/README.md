@@ -1,5 +1,9 @@
 # ZeroGM 汉化说明 / Chinese localisation
 
+> **构建状态**：GitHub Actions 已跑通——`Build`（桌面编译 + 全部单元测试，含 338 个内容文件的校验）
+> 与 `Device package`（aarch64 交叉编译 + `ZeroGM_1.0.0_rev1_arm64.deb`）均通过，产物在 Action 的
+> `zerogm-deb` artifact 里。
+
 这个仓库是 [ZeroGM](https://github.com/Dagamant/ZeroGM) 的简体中文分支。原版是给 Cardputer Zero
 掌机做的桌游主持人（GM）工具集：掷骰、计时器、掷骰表、战役笔记、NPC 生成器、地下城生成器。
 
