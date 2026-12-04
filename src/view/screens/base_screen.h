@@ -46,7 +46,7 @@ public:
     virtual view::KeyHints hints() const;
     // Rows for the help popup (up to five). Defaults to hints().
     virtual view::KeyHints help() const;
-    // Badge shown in the help popup, e.g. tr(i18n::tr("HOME")).
+    // Badge shown in the help popup, e.g. i18n::tr("HOME").
     virtual std::string help_badge() const;
 
 protected:

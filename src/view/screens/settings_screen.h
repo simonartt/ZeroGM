@@ -28,7 +28,7 @@ public:
     bool handle_key(uint32_t key, bool long_pressed) override;
     view::KeyHints hints() const override;
     view::KeyHints help() const override;
-    std::string help_badge() const override { return tr(i18n::tr("SETTINGS")); }
+    std::string help_badge() const override { return i18n::tr("SETTINGS"); }
 
 private:
     enum class Row {

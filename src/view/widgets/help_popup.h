@@ -32,7 +32,7 @@ public:
               app::AssetManager& assets);
 
     void build() override;
-    // Shows every key for the current screen, with a short badge such as tr(i18n::tr("DICE")).
+    // Shows every key for the current screen, with a short badge such as i18n::tr("DICE").
     // Five rows fit at once; F/X (or the arrows) scroll, Fn+L / Fn+M page.
     // A row with an empty key is drawn as a section heading. The keys that
     // work everywhere are added at the end.

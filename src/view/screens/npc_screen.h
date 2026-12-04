@@ -41,7 +41,7 @@ public:
     bool text_entry_active() const override;
     view::KeyHints hints() const override;
     view::KeyHints help() const override;
-    std::string help_badge() const override { return tr(i18n::tr("NPC")); }
+    std::string help_badge() const override { return i18n::tr("NPC"); }
 
 private:
     enum class Mode { Sheet, Field, Read, Options, Choices, Names, Help };

@@ -147,22 +147,22 @@ void DiceScreen::build_content(lv_obj_t* content) {
     notation_->build();
     notation_->set_title(i18n::tr("Dice notation"));
     notation_->set_body(
-        i18n::tr("2d6+3  -  two six-sided dice plus 3\n")
-        i18n::tr("d20  -  one die, the count defaults to 1\n")
-        i18n::tr("2d6+1d4-1  -  mix groups and numbers\n")
-        i18n::tr("d%  or  d100  -  percentile, 1 to 100\n")
-        i18n::tr("4dF  -  Fudge dice, each -1, 0 or +1\n")
-        i18n::tr("4d6kh3  -  keep the 3 highest (k3 also works)\n")
-        i18n::tr("2d20kl1  -  keep the lowest (disadvantage)\n")
-        i18n::tr("4d6dl1  -  drop the lowest; dh drops the highest\n")
-        i18n::tr("3d6!  -  exploding: a 6 adds another die\n")
-        i18n::tr("d10!>=9  -  explode on 9 or more\n")
-        i18n::tr("2d6r1  -  reroll 1s once; r<3 rerolls 1 and 2\n")
-        i18n::tr("6d10>=8  -  count hits: dice showing 8 or more\n")
-        i18n::tr("5d6<=2  -  count dice showing 2 or less\n")
-        "\n"
-        i18n::tr("On the dice: green is the highest face, red is a 1, grey was dropped, ")
-        i18n::tr("an amber outline is an extra die from an explosion and a blue outline ")
+        i18n::tr("2d6+3  -  two six-sided dice plus 3\n") +
+        i18n::tr("d20  -  one die, the count defaults to 1\n") +
+        i18n::tr("2d6+1d4-1  -  mix groups and numbers\n") +
+        i18n::tr("d%  or  d100  -  percentile, 1 to 100\n") +
+        i18n::tr("4dF  -  Fudge dice, each -1, 0 or +1\n") +
+        i18n::tr("4d6kh3  -  keep the 3 highest (k3 also works)\n") +
+        i18n::tr("2d20kl1  -  keep the lowest (disadvantage)\n") +
+        i18n::tr("4d6dl1  -  drop the lowest; dh drops the highest\n") +
+        i18n::tr("3d6!  -  exploding: a 6 adds another die\n") +
+        i18n::tr("d10!>=9  -  explode on 9 or more\n") +
+        i18n::tr("2d6r1  -  reroll 1s once; r<3 rerolls 1 and 2\n") +
+        i18n::tr("6d10>=8  -  count hits: dice showing 8 or more\n") +
+        i18n::tr("5d6<=2  -  count dice showing 2 or less\n") +
+        "\n" +
+        i18n::tr("On the dice: green is the highest face, red is a 1, grey was dropped, ") +
+        i18n::tr("an amber outline is an extra die from an explosion and a blue outline ") +
         i18n::tr("was rerolled. History (H) shows every die of every roll."));
     lv_obj_add_flag(notation_->root(), LV_OBJ_FLAG_HIDDEN);
 

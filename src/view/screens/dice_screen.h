@@ -39,7 +39,7 @@ public:
     bool text_entry_active() const override;
     view::KeyHints hints() const override;
     view::KeyHints help() const override;
-    std::string help_badge() const override { return tr(i18n::tr("DICE")); }
+    std::string help_badge() const override { return i18n::tr("DICE"); }
 
 private:
     enum class Mode { Roller, Editing, History, Presets, Notation };
