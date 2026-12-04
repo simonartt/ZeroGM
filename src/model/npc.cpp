@@ -238,7 +238,7 @@ std::optional<Generator> load_generator(const services::ContentLibrary& content,
         const auto* list = content.find(option.list);
         if (!list || list->type != "option_list") {
             issues.push_back({label, Validator::join("options", i),
-                              i18n::tr("list \"")) + option.list + i18n::tr("\" is not an option_list file")});
+                              i18n::tr("list \"") + option.list + i18n::tr("\" is not an option_list file")});
             continue;
         }
         for (const auto& item : list->data["options"]) {
