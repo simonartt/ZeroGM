@@ -87,32 +87,38 @@ void HelpPopup::build() {
     lv_obj_set_style_pad_ver(page_badge_, 2, 0);
     lv_obj_align(page_badge_, LV_ALIGN_TOP_RIGHT, -10, 7);
 
+    auto* key_font = assets_.load_standard_font(11);
+    auto* action_font = assets_.load_standard_font(12, app::StandardFontWeight::Regular);
+    // CJK line boxes are taller than the Latin fallback: size the rows and the
+    // two labels from the metrics so nothing is clipped or overlapping.
+    const int32_t key_line = lv_font_get_line_height(key_font ? key_font : &lv_font_montserrat_12);
+    const int32_t action_line = lv_font_get_line_height(action_font ? action_font : &lv_font_montserrat_12);
+    const int32_t row_height = std::max(kRowHeight, std::max(key_line, action_line) + 2);
+
     auto* rows = lv_obj_create(panel_);
     lv_obj_remove_style_all(rows);
-    lv_obj_set_size(rows, kRowsWidth, kRowHeight * static_cast<int32_t>(kVisibleRows));
+    lv_obj_set_size(rows, kRowsWidth, row_height * static_cast<int32_t>(kVisibleRows));
     lv_obj_align(rows, LV_ALIGN_TOP_LEFT, 12, 33);
     lv_obj_set_flex_flow(rows, LV_FLEX_FLOW_COLUMN);
     lv_obj_set_flex_align(rows, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_START);
     lv_obj_set_style_pad_row(rows, 0, 0);
     lv_obj_clear_flag(rows, LV_OBJ_FLAG_SCROLLABLE);
 
-    auto* key_font = assets_.load_standard_font(11);
-    auto* action_font = assets_.load_standard_font(12, app::StandardFontWeight::Regular);
     for (auto& widgets : rows_) {
         widgets.row = lv_obj_create(rows);
         lv_obj_remove_style_all(widgets.row);
-        lv_obj_set_size(widgets.row, LV_PCT(100), kRowHeight);
+        lv_obj_set_size(widgets.row, LV_PCT(100), row_height);
         lv_obj_clear_flag(widgets.row, LV_OBJ_FLAG_SCROLLABLE);
 
         widgets.key = lv_label_create(widgets.row);
-        lv_obj_set_size(widgets.key, kKeyWidth, 15);
+        lv_obj_set_size(widgets.key, kKeyWidth, key_line);
         lv_label_set_long_mode(widgets.key, LV_LABEL_LONG_DOT);
         lv_obj_set_style_text_font(widgets.key, key_font ? key_font : &lv_font_montserrat_12, 0);
         lv_obj_set_style_text_align(widgets.key, LV_TEXT_ALIGN_LEFT, 0);
         lv_obj_align(widgets.key, LV_ALIGN_LEFT_MID, 0, 0);
 
         widgets.action = lv_label_create(widgets.row);
-        lv_obj_set_size(widgets.action, kRowsWidth - kKeyWidth - 4, 15);
+        lv_obj_set_size(widgets.action, kRowsWidth - kKeyWidth - 4, action_line);
         lv_label_set_long_mode(widgets.action, LV_LABEL_LONG_DOT);
         lv_obj_set_style_text_font(widgets.action,
                                    action_font ? action_font : &lv_font_montserrat_12,
@@ -123,7 +129,7 @@ void HelpPopup::build() {
     // Scroll bar on the right edge of the rows.
     scroll_track_ = lv_obj_create(panel_);
     lv_obj_remove_style_all(scroll_track_);
-    lv_obj_set_size(scroll_track_, 3, kRowHeight * static_cast<int32_t>(kVisibleRows));
+    lv_obj_set_size(scroll_track_, 3, row_height * static_cast<int32_t>(kVisibleRows));
     lv_obj_align(scroll_track_, LV_ALIGN_TOP_RIGHT, -5, 33);
     lv_obj_set_style_radius(scroll_track_, 2, 0);
     lv_obj_set_style_bg_opa(scroll_track_, LV_OPA_COVER, 0);

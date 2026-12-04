@@ -34,7 +34,8 @@ void ListView::build() {
     lv_obj_remove_style_all(core_obj_);
     lv_obj_set_size(core_obj_, LV_PCT(100), LV_PCT(100));
     lv_obj_set_flex_flow(core_obj_, LV_FLEX_FLOW_COLUMN);
-    lv_obj_set_style_pad_all(core_obj_, 2, 0);
+    lv_obj_set_style_pad_hor(core_obj_, 2, 0);
+    lv_obj_set_style_pad_ver(core_obj_, 0, 0);
     lv_obj_set_style_pad_row(core_obj_, 1, 0);
     lv_obj_set_scroll_dir(core_obj_, LV_DIR_VER);
     lv_obj_set_scrollbar_mode(core_obj_, LV_SCROLLBAR_MODE_AUTO);
@@ -82,18 +83,26 @@ void ListView::rebuild_rows() {
     const bool two_line = std::any_of(items_.begin(), items_.end(), [](const ListItem& item) {
         return !item.subtitle.empty();
     });
-    const auto* title_font = or_default(assets_.load_standard_font(14), &lv_font_montserrat_14);
+    const auto* title_font = or_default(assets_.load_standard_font(12), &lv_font_montserrat_14);
     const auto* subtitle_font =
-        or_default(assets_.load_standard_font(11, app::StandardFontWeight::Regular), &lv_font_montserrat_12);
+        or_default(assets_.load_standard_font(10, app::StandardFontWeight::Regular), &lv_font_montserrat_12);
     const auto* badge_font = or_default(assets_.load_standard_font(11), &lv_font_montserrat_12);
     const auto* icon_font = or_default(assets_.load_font("Phosphor-Fill.ttf", 20), &lv_font_montserrat_14);
+
+    // CJK fonts have much taller line boxes than the Latin fallback (about 1.45
+    // em against 1.2), so both the row height and the two label positions come
+    // from the real font metrics instead of the fixed constants above.
+    const int32_t title_line = lv_font_get_line_height(title_font);
+    const int32_t subtitle_line = lv_font_get_line_height(subtitle_font);
+    const int32_t two_line_height = std::max(kRowHeightTwoLine, title_line + subtitle_line + 2);
+    const int32_t one_line_height = std::max(kRowHeightOneLine, title_line + 6);
 
     for (std::size_t i = 0; i < items_.size(); ++i) {
         const auto& item = items_[i];
         Row row;
         row.obj = lv_obj_create(core_obj_);
         lv_obj_remove_style_all(row.obj);
-        lv_obj_set_size(row.obj, LV_PCT(100), two_line ? kRowHeightTwoLine : kRowHeightOneLine);
+        lv_obj_set_size(row.obj, LV_PCT(100), two_line ? two_line_height : one_line_height);
         lv_obj_set_style_radius(row.obj, 4, 0);
         lv_obj_set_style_pad_hor(row.obj, 6, 0);
         lv_obj_clear_flag(row.obj, LV_OBJ_FLAG_SCROLLABLE);
@@ -131,14 +140,15 @@ void ListView::rebuild_rows() {
         lv_obj_set_height(row.title, lv_font_get_line_height(title_font));
 
         if (two_line) {
-            lv_obj_align(row.title, LV_ALIGN_TOP_LEFT, text_x, 2);
+            lv_obj_align(row.title, LV_ALIGN_TOP_LEFT, text_x, 1);
             row.subtitle = lv_label_create(row.obj);
             lv_label_set_text(row.subtitle, item.subtitle.c_str());
             lv_label_set_long_mode(row.subtitle, LV_LABEL_LONG_DOT);
             lv_obj_set_width(row.subtitle, view::kScreenWidth - 24 - text_x - badge_width);
             lv_obj_set_style_text_font(row.subtitle, subtitle_font, 0);
-            lv_obj_set_height(row.subtitle, lv_font_get_line_height(subtitle_font));
-            lv_obj_align(row.subtitle, LV_ALIGN_BOTTOM_LEFT, text_x, -3);
+            lv_obj_set_height(row.subtitle, subtitle_line);
+            // Directly under the title's line box: no overlap whatever the font.
+            lv_obj_align(row.subtitle, LV_ALIGN_TOP_LEFT, text_x, 1 + title_line);
         }
         else {
             lv_obj_align(row.title, LV_ALIGN_LEFT_MID, text_x, 0);
@@ -183,7 +193,7 @@ void ListView::apply_theme() {
         lv_obj_set_style_text_opa(row.title, text_opa, 0);
         if (row.subtitle) {
             lv_obj_set_style_text_color(row.subtitle, colors.text, 0);
-            lv_obj_set_style_text_opa(row.subtitle, LV_OPA_70, 0);
+            lv_obj_set_style_text_opa(row.subtitle, LV_OPA_80, 0);
         }
         if (row.badge) {
             lv_obj_set_style_text_color(row.badge, colors.text, 0);
