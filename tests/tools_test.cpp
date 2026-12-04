@@ -1,4 +1,5 @@
 #include "base_model.h"
+#include "i18n.h"
 #include "tools.h"
 
 #include <doctest/doctest.h>
@@ -28,5 +29,5 @@ TEST_CASE("page title follows the current page") {
     model::BaseModel model;
     CHECK(std::string(model.page_title()) == "ZeroGM");
     model.set_current_page(model::AppPage::Dice);
-    CHECK(std::string(model.page_title()) == "Dice roller");
+    CHECK(std::string(model.page_title()) == i18n::tr("Dice roller"));
 }

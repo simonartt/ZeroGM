@@ -87,7 +87,7 @@ TEST_CASE("schema reports clear problems") {
                    overlaps));
     const std::string outside = std::string(i18n::tr("goes outside ")) + "1-6";
     CHECK(mentions(check(base + R"("dice":"d6","entries":[{"range":"1-7","text":"a"}]})"), outside));
-    CHECK(mentions(check(base + R"("dice":"d6","entries":["plain"]})"), i18n::tr("needs a range because the table uses dice, e.g. \"range\": \"4-6\"")));
+    CHECK(mentions(check(base + R"("dice":"d6","entries":["plain"]})"), i18n::tr("needs a range because the table uses dice; write {\"range\": \"1-3\", \"text\": ...}")));
     CHECK(mentions(check(base + R"("dice":"d6!","entries":[{"range":"1-6","text":"a"}]})"), i18n::tr("only plain dice work for a table, like d20, 2d6 or d100")));
 }
 
